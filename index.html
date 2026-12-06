@@ -225,22 +225,22 @@ const MODS = [
   {id:"tv-radio", game:"minecraft", name:"TV Radio",
    desc:{sk:"Rádio a televízne vysielanie v Minecrafte pre Fabric aj NeoForge: vysielače, veže, antény a televízory.",en:"Radio and TV broadcasting in Minecraft for Fabric and NeoForge: transmitters, towers, antennas and televisions."},
    mc:"Fabric / NeoForge 26.2",
-   icon:"images/banner-tv-radio.png",   // jedna profilovka (náhľad na karte)
+   icon:"mods/tv-radio/icon-banner-tv-radio.png",   // jedna profilovka (náhľad na karte)
    prefix:"tv-radio-mod",
    // súbory pre každý loader: názov súboru musí začínať týmto prefixom (napr. tv-radio-neoforge-6.3.8-mc26.2.jar)
    prefixes:[{p:"tv-radio-mod",loader:"fabric"},{p:"tv-radio-neoforge",loader:"neoforge"}],
    zaloha:["https://github.com/tajiii8095/tajiii8095.github.io/releases/download/tvradio/tv-radio-mod-6.2.2.jar"],
-   readme:{sk:"README.sk.md", en:"README (2).md"},
+   readme:{sk:"mods/tv-radio/README.sk.md", en:"mods/tv-radio/README.md"},
    gallery:[
-     {src:"images/modern-tv.png",
+     {src:"mods/tv-radio/modern-tv.png",
       cap:{sk:"Moderný televízor",en:"Modern Television"}},
-     {src:"images/radio-transmitter.webp",
+     {src:"mods/tv-radio/radio-transmitter.webp",
       cap:{sk:"Rádiový vysielač",en:"Radio Transmitter"}},
-     {src:"images/control-panel.png",
+     {src:"mods/tv-radio/control-panel.png",
       cap:{sk:"Ovládací panel vysielačov",en:"Transmitter Control Panel"}},
-     {src:"images/digital-transmitter.png",
+     {src:"mods/tv-radio/digital-transmitter.png",
       cap:{sk:"Digitálny (DVB-T) vysielač",en:"Digital (DVB-T) transmitter"}},
-     {src:"images/analog-transmitter.png",
+     {src:"mods/tv-radio/analog-transmitter.png",
       cap:{sk:"Analógový vysielač",en:"Analog transmitter"}}
    ]}
 ];
@@ -1062,7 +1062,7 @@ function applyMerge(list){
     list.splice(Math.min(at,list.length), 0, merged);
   }
   list.forEach(m => { if (!m.icon && (m.prefixes||[]).length > 1) m.icon = MERGED_BUILTIN.icon; });
-  /* anglický popis modu TV Radio je vždy súbor zo zoznamu vyššie (README (2).md), aj keď mods.json ešte uvádza README.md */
+  /* anglický popis modu TV Radio je vždy súbor zo zoznamu vyššie (mods/tv-radio/README.md), aj keď mods.json ešte uvádza iný súbor */
   list.forEach(m => { if (isTvRadio(m)) m.readme = Object.assign({}, m.readme, {en: MERGED_BUILTIN.readme.en}); });
   return list;
 }

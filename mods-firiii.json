@@ -1,0 +1,28 @@
+[
+  {
+    "id": "firitest",
+    "game": "hearts-of-iron-iv",
+    "name": "Test",
+    "desc": {
+      "sk": "d",
+      "en": "d"
+    },
+    "mc": "",
+    "prefix": "firitest",
+    "zaloha": [],
+    "sharemods": [
+      {
+        "v": "4.0",
+        "url": "https://sharemods.com",
+        "date": "2026-6-12"
+      }
+    ],
+    "readme": {
+      "en": "mods/firitest/README.md",
+      "sk": "mods/firitest/README.sk.md"
+    },
+    "icon": "",
+    "prefixes": [],
+    "gallery": []
+  }
+]

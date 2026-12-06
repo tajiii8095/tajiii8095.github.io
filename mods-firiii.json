@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "id": "placeholder",
+    "game": "hearts-of-iron-iv",
+    "name": "Placeholder",
+    "desc": {
+      "sk": "Placeholder",
+      "en": "Placeholder"
+    },
+    "mc": "Placeholder",
+    "prefix": "placeholder",
+    "zaloha": [],
+    "sharemods": [
+      {
+        "v": "Placeholder",
+        "url": "https://sharemods.com",
+        "date": "Placeholder"
+      }
+    ],
+    "readme": {
+      "en": "mods/placeholder/README.md",
+      "sk": "mods/placeholder/README.sk.md"
+    },
+    "icon": "",
+    "prefixes": [],
+    "gallery": []
+  }
+]

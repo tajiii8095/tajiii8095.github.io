@@ -74,6 +74,8 @@
       "sk": "FIX for Sogard3 Krone mega liner mod",
       "en": "FIX for Sogard3 Krone mega liner mod"
     },
+    "icon": "",
+    "prefixes": [],
     "mc": "ETS2 1.62",
     "prefix": "krone_mega_kdlc",
     "zaloha": [],
@@ -92,8 +94,6 @@
     "readme": {
       "en": "mods/krone-mega-kdlc/README.md"
     },
-    "icon": "",
-    "prefixes": [],
     "gallery": [
       {
         "src": "mods/krone-mega-kdlc/profile-adaptation-162-16x9.png",
@@ -119,6 +119,8 @@
       "sk": "Adds various dirty skins for Volvo FH series",
       "en": "Adds various dirty skins for Volvo FH series"
     },
+    "icon": "mods/volvofhskin/icon-ets2-20261206-143115-00-1dyc.png",
+    "prefixes": [],
     "mc": "ETS2 1.62",
     "prefix": "volvofhskin",
     "zaloha": [],
@@ -132,8 +134,6 @@
     "readme": {
       "en": "mods/volvofhskin/README.md"
     },
-    "icon": "mods/volvofhskin/icon-ets2-20261206-143115-00-1dyc.png",
-    "prefixes": [],
     "gallery": [
       {
         "src": "mods/volvofhskin/ets2-20261205-223430-00-miww.png",
@@ -157,5 +157,30 @@
         }
       }
     ]
+  },
+  {
+    "id": "transdatavesna",
+    "game": "ets2",
+    "name": "Coachline Bus System addon",
+    "desc": {
+      "sk": "Plugin",
+      "en": "Plugin"
+    },
+    "mc": "ETS2 1.62",
+    "prefix": "transdatavesna",
+    "zaloha": [],
+    "sharemods": [
+      {
+        "v": "Rel",
+        "url": "https://sharemods.com/e4oh4k8a9hu6/coachline_nav_display.zip.html",
+        "date": "2026-12-6"
+      }
+    ],
+    "readme": {
+      "en": "mods/transdatavesna/README.md"
+    },
+    "icon": "mods/transdatavesna/icon-snímka-obrazovky-2026-12-06-165451-41k6.png",
+    "prefixes": [],
+    "gallery": []
   }
 ]

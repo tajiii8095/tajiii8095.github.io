@@ -177,7 +177,8 @@
       }
     ],
     "readme": {
-      "en": "mods/transdatavesna/README.md"
+      "en": "mods/transdatavesna/README.md",
+      "sk": "mods/transdatavesna/README.sk.md"
     },
     "icon": "mods/transdatavesna/icon-snímka-obrazovky-2026-12-06-165451-41k6.png",
     "prefixes": [],

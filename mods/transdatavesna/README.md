@@ -1,0 +1,102 @@
+# Coachline NAV panel
+
+Panel s informáciami o linke pre **Scania Touring** v Euro Truck Simulator 2. Na navigačnom displeji ukazuje číslo linky, cieľ, meškanie, čas do odchodu, zostávajúce kilometre a zoznam zastávok. Údaje berie z Coachline telemetrie.
+
+> **Toto je doplnok k módu [Coachline: LED destination board](https://github.com/dima-au/ets2-coachline-led) od dima-au.**
+> Je na ňom postavený a bez neho nefunguje: telemetria, ktorú panel zobrazuje, pochádza z jeho pluginu `coachline_telemetry.dll`. Najprv si nainštaluj pôvodný mód (pozri Požiadavky).
+
+Balík má **1 plugin a 2 módy**:
+
+| Súbor | Typ | Verzia | Čo robí |
+|---|---|---|---|
+| `coachline_nav.dll` | Plugin | 0.8.0 | Prijíma telemetriu, počíta meškanie a vykresľuje panel do textúry displeja |
+| `coachline_nav_display.scs` | Mód 1 | 0.1 | Mení GPS displej Scanie Touring 2023 a vkladá doň textúru `coachline_nav` |
+| `drvterm_mod_NEW.zip` | Mód 2 | 0.4 | Pridáva 7" terminál vodiča, na ktorom je panel tiež vidieť |
+
+---
+
+## Čo panel ukazuje
+
+- číslo linky (`Line …`) a cieľovú zastávku,
+- meškanie: **ahead** (pred plánom), **on time** (načas), **delayed** (mešká), vrátane počtu minút,
+- `Departs in … min`, teda koľko minút zostáva do odchodu,
+- `… km left`, teda zostávajúce kilometre,
+- zoznam zastávok s plánovanými časmi príchodu a odchodu,
+- stavové ikony,
+- text `No bus job`, keď nemáš aktívnu autobusovú zákazku, a `Waiting for Coachline telemetry...`, kým nepríde prvý paket.
+
+## Požiadavky
+
+- Euro Truck Simulator 2 s DLC **Coaches**, vozidlo **Scania Touring**.
+- Beh hry cez **DirectX 11**. Pri OpenGL sa hooky nenainštalujú a panel sa nezobrazí.
+- **Povinné: pôvodný mód [dima-au/ets2-coachline-led](https://github.com/dima-au/ets2-coachline-led)** (ETS2 1.62, Coaches DLC), ktorý obsahuje:
+  - mód `coachline_led_panel.scs` (LED tabuľa cieľa),
+  - plugin `coachline_telemetry.dll`, ktorý posiela dáta o aktuálnej zákazke. Plugin `coachline_nav.dll` z nich číta UDP port, ktorý nájde v `game.log.txt`.
+  - Stiahnuť ho môžeš z [Releases](https://github.com/dima-au/ets2-coachline-led/releases/latest) alebo zo [Steam Workshopu](https://steamcommunity.com/sharedfiles/filedetails/?id=3842891585).
+
+## Inštalácia
+
+0. Najprv nainštaluj pôvodný mód [Coachline LED](https://github.com/dima-au/ets2-coachline-led) a jeho plugin `coachline_telemetry.dll` podľa jeho návodu (plugin patrí do `…\bin\win_x64\plugins\`).
+1. **Plugin:** skopíruj `coachline_nav.dll` do priečinka `plugins` pri hre:
+   `…\Euro Truck Simulator 2\bin\win_x64\plugins\`
+   (ak priečinok `plugins` neexistuje, vytvor ho).
+2. **Mód 1:** skopíruj `coachline_nav_display.scs` do
+   `Documents\Euro Truck Simulator 2\mod\`
+3. **Mód 2:** skopíruj `drvterm_mod_NEW.zip` do rovnakého priečinka `mod`. Je to už hotový balík, nerozbaľuj ho.
+4. V hre si v správcovi módov zapni oba módy. `coachline_nav_display` daj **nad** ostatné módy, ktoré menia displej Scanie Touring.
+5. Spusti hru a potvrď načítanie pluginu. Ak všetko prebehlo správne, vznikne log `coachline_nav.log` (pozri Riešenie problémov).
+
+## Použitie
+
+1. Vezmi si autobusovú zákazku a nastav linku (pozri Nastavenia).
+2. **Mód 2:** v obchode s doplnkami kúp **Driver terminal (Coachline)** za 250 € do slotu *Hanging items (toyhang)*. Nepotrebuje žiadny samostatný slot.
+3. Panel sa zobrazuje na navigačnom displeji a na termináli vodiča.
+
+## Nastavenia
+
+Súbor `coachline_nav.ini` je v `Documents\Euro Truck Simulator 2\`. Všetky položky sú voliteľné.
+
+| Kľúč | Význam |
+|---|---|
+| `hooks` | `0` úplne vypne D3D11 hooky (panel sa potom nevykresľuje) |
+| `createtex`, `present`, `present1`, `mt` | zapínajú a vypínajú jednotlivé hooky a ochranu viacvláknového D3D11 (`mt`) |
+| `show_delay` | zobrazí alebo skryje údaj o meškaní |
+| `delay_nav` | meškanie sa počíta z navigácie (čas jazdy do cieľa) namiesto plánu |
+| `delay_offset` | posun meškania v minútach |
+| `speed_factor` | korekcia priemernej rýchlosti pri odhade |
+| `later_km_adjust` | korekcia kilometrov na neskoršie úseky trasy |
+| `line` | ručné prepísanie čísla linky |
+
+Číslo linky sa inak hľadá v týchto zdrojoch (v tomto poradí podľa logu pluginu):
+`Documents\Euro Truck Simulator 2\coachline\settings.txt` (`own_line=`, `line=`), `live_trace.txt` a `game.log.txt`.
+
+## Riešenie problémov
+
+- **Logy:** `Documents\Euro Truck Simulator 2\coachline_nav.log`. Obsahuje verziu pluginu, stav hookov, nájdený telemetrický port a počet prijatých paketov.
+- **„Waiting for Coachline telemetry…“** — telemetria sa nenašla. Skontroluj, či je nainštalovaný pôvodný mód Coachline LED a jeho plugin `coachline_telemetry.dll`, a v `game.log.txt` hľadaj jej port.
+- **Panel sa nezobrazí** — over, že hra beží na DirectX 11, a že v logu je `nav texture captured`. Ak nie, skús vypnúť jednotlivé hooky v `coachline_nav.ini`.
+- **Displej zostáva pôvodný** — iný mód prepisuje `ui/dashboard/scania_touring_23_gps.sii`. Presuň `coachline_nav_display` vyššie v poradí.
+- **Terminál je prázdny** — jeho obrazovka používa textúru `coachline_nav` z módu 1, takže musia byť zapnuté oba módy aj plugin.
+
+## Obsah balíkov
+
+**`coachline_nav_display.scs`**
+- `ui/dashboard/scania_touring_23_gps.sii`: rozloženie displeja (mapa, limit rýchlosti, kamera pri parkovaní a nová vrstva `nav_panel`),
+- `material/ui/dashboard/coachline_nav.(dds|tobj|mat)`: textúra panelu 1024×576, do ktorej plugin kreslí,
+- `manifest.sii`, `description.txt`.
+
+**`drvterm_mod_NEW.zip`**
+- `def/vehicle/bus/scania.touring_23/accessory/toyhang/drvterm.sii`: definícia doplnku (250 €, aftermarket),
+- `vehicle/bus/scania_touring_23/accessory/drvterm/drvterm_int.(pmd|pmg)`: 3D model terminálu,
+- `automat/…`: materiály (obrazovka s textúrou `coachline_nav`, kov, plast),
+- `manifest.sii`, `description.txt`.
+
+## Poznámky
+
+- Popis módu 1 spomína aj `coachline_overlay.py --nav` (externý overlay). Tento súbor v balíku nie je.
+- Verzia pluginu: 0.8.0 (zostavená 29. 11. 2026).
+
+## Poďakovanie
+
+- **dima-au**: autor pôvodného módu a telemetrického pluginu [ets2-coachline-led](https://github.com/dima-au/ets2-coachline-led), na ktorom je tento balík postavený (Telegram: [t.me/Dima_au](https://t.me/Dima_au)).
+- Tento balík nie je spojený so SCS Software ani s FlixBusom.

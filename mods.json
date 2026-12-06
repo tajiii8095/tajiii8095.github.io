@@ -74,8 +74,6 @@
       "sk": "FIX for Sogard3 Krone mega liner mod",
       "en": "FIX for Sogard3 Krone mega liner mod"
     },
-    "icon": "",
-    "prefixes": [],
     "mc": "ETS2 1.62",
     "prefix": "krone_mega_kdlc",
     "zaloha": [],
@@ -84,11 +82,18 @@
         "v": "1.0",
         "url": "https://sharemods.com/8xwdwbxrakgd/krone_mega_kdlc_1_62_fix.zip.html",
         "date": "2026-11-26"
+      },
+      {
+        "v": "1.3",
+        "url": "https://sharemods.com/7ygihc5m4jqe/krone_mega_kdlc_1_63_fix_only.zip.html",
+        "date": "2026-12-6"
       }
     ],
     "readme": {
       "en": "mods/krone-mega-kdlc/README.md"
     },
+    "icon": "",
+    "prefixes": [],
     "gallery": [
       {
         "src": "mods/krone-mega-kdlc/profile-adaptation-162-16x9.png",

@@ -166,6 +166,8 @@
       "sk": "Plugin",
       "en": "Plugin"
     },
+    "icon": "mods/transdatavesna/icon-snímka-obrazovky-2026-12-06-165451-41k6.png",
+    "prefixes": [],
     "mc": "ETS2 1.62",
     "prefix": "transdatavesna",
     "zaloha": [],
@@ -180,8 +182,61 @@
       "en": "mods/transdatavesna/README.md",
       "sk": "mods/transdatavesna/README.sk.md"
     },
-    "icon": "mods/transdatavesna/icon-snímka-obrazovky-2026-12-06-165451-41k6.png",
-    "prefixes": [],
     "gallery": []
+  },
+  {
+    "id": "volvolngchs",
+    "game": "ets2",
+    "name": "Volvo FH4 Chassis Pack",
+    "desc": {
+      "sk": "Volvo chassis pack",
+      "en": "Volvo chassis pack"
+    },
+    "mc": "ETS2 1.62",
+    "prefix": "volvolngchs",
+    "zaloha": [],
+    "sharemods": [
+      {
+        "v": "4.3",
+        "url": "https://sharemods.com/z2mny4wvlyq1/volvo_fh4_lng_1_62.zip.html",
+        "date": "2026-12-10"
+      }
+    ],
+    "readme": {
+      "en": "mods/volvolngchs/README.md",
+      "sk": "mods/volvolngchs/README.sk.md"
+    },
+    "icon": "mods/volvolngchs/icon-designer-2-2qli.jpg",
+    "prefixes": [],
+    "gallery": [
+      {
+        "src": "mods/volvolngchs/ets2-20261210-190815-00-3tru.png",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      },
+      {
+        "src": "mods/volvolngchs/ets2-20261210-190835-00-kwmh.png",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      },
+      {
+        "src": "mods/volvolngchs/ets2-20261210-190856-00-qkyb.png",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      },
+      {
+        "src": "mods/volvolngchs/ets2-20261210-190920-00-m5rn.png",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      }
+    ]
   }
 ]

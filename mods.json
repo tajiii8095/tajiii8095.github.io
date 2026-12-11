@@ -159,32 +159,6 @@
     ]
   },
   {
-    "id": "transdatavesna",
-    "game": "ets2",
-    "name": "Coachline Bus System addon",
-    "desc": {
-      "sk": "Plugin",
-      "en": "Plugin"
-    },
-    "icon": "mods/transdatavesna/icon-snímka-obrazovky-2026-12-06-165451-41k6.png",
-    "prefixes": [],
-    "mc": "ETS2 1.62",
-    "prefix": "transdatavesna",
-    "zaloha": [],
-    "sharemods": [
-      {
-        "v": "Rel",
-        "url": "https://sharemods.com/e4oh4k8a9hu6/coachline_nav_display.zip.html",
-        "date": "2026-12-6"
-      }
-    ],
-    "readme": {
-      "en": "mods/transdatavesna/README.md",
-      "sk": "mods/transdatavesna/README.sk.md"
-    },
-    "gallery": []
-  },
-  {
     "id": "volvolngchs",
     "game": "ets2",
     "name": "Volvo FH4 Chassis Pack",
@@ -247,6 +221,8 @@
       "sk": "Addon for Sogard3 lowdeck mod",
       "en": "Addon for Sogard3 lowdeck mod"
     },
+    "icon": "mods/volvolowdeck/icon-designer-2-3elx.png",
+    "prefixes": [],
     "mc": "ETS2 1.62",
     "prefix": "volvolowdeck",
     "zaloha": [],
@@ -261,8 +237,6 @@
       "en": "mods/volvolowdeck/README.md",
       "sk": "mods/volvolowdeck/README.sk.md"
     },
-    "icon": "mods/volvolowdeck/icon-designer-2-3elx.png",
-    "prefixes": [],
     "gallery": [
       {
         "src": "mods/volvolowdeck/ets2-20261211-184540-00-fywe.png",

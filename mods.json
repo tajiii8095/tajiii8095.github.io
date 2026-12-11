@@ -253,5 +253,46 @@
         }
       }
     ]
+  },
+  {
+    "id": "vectra",
+    "game": "ets2",
+    "name": "Vectra System",
+    "desc": {
+      "sk": "Bus Line + Terminal system",
+      "en": "Bus Line + Terminal system"
+    },
+    "mc": "ETS2 1.62",
+    "prefix": "vectra",
+    "zaloha": [],
+    "sharemods": [
+      {
+        "v": "1.1",
+        "url": "https://sharemods.com/ih3z36521bcs/Vectra_Systems.zip.html",
+        "date": "2026-12-11"
+      }
+    ],
+    "readme": {
+      "en": "mods/vectra/README.md",
+      "sk": "mods/vectra/README.sk.md"
+    },
+    "icon": "mods/vectra/icon-iconstranka-17dx.jpg",
+    "prefixes": [],
+    "gallery": [
+      {
+        "src": "mods/vectra/557ad94c-6013-4a38-9541-6845f1bd1106-5dbw.jpg",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      },
+      {
+        "src": "mods/vectra/whatsapp-image-2026-12-11-at-19-38-03-2wgj.jpg",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      }
+    ]
   }
 ]

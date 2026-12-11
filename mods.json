@@ -192,6 +192,8 @@
       "sk": "Volvo chassis pack",
       "en": "Volvo chassis pack"
     },
+    "icon": "mods/volvolngchs/icon-designer-2-2qli.jpg",
+    "prefixes": [],
     "mc": "ETS2 1.62",
     "prefix": "volvolngchs",
     "zaloha": [],
@@ -206,8 +208,6 @@
       "en": "mods/volvolngchs/README.md",
       "sk": "mods/volvolngchs/README.sk.md"
     },
-    "icon": "mods/volvolngchs/icon-designer-2-2qli.jpg",
-    "prefixes": [],
     "gallery": [
       {
         "src": "mods/volvolngchs/ets2-20261210-190815-00-3tru.png",
@@ -232,6 +232,47 @@
       },
       {
         "src": "mods/volvolngchs/ets2-20261210-190920-00-m5rn.png",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "volvolowdeck",
+    "game": "ets2",
+    "name": "Volvo FH456 Lowdeck",
+    "desc": {
+      "sk": "Addon for Sogard3 lowdeck mod",
+      "en": "Addon for Sogard3 lowdeck mod"
+    },
+    "mc": "ETS2 1.62",
+    "prefix": "volvolowdeck",
+    "zaloha": [],
+    "sharemods": [
+      {
+        "v": "1.4",
+        "url": "https://sharemods.com/gkdd9hgn3s8z/fh456_ld_raised_5th_wheel.zip.html",
+        "date": "2026-12-11"
+      }
+    ],
+    "readme": {
+      "en": "mods/volvolowdeck/README.md",
+      "sk": "mods/volvolowdeck/README.sk.md"
+    },
+    "icon": "mods/volvolowdeck/icon-designer-2-3elx.png",
+    "prefixes": [],
+    "gallery": [
+      {
+        "src": "mods/volvolowdeck/ets2-20261211-184540-00-fywe.png",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      },
+      {
+        "src": "mods/volvolowdeck/ets2-20261211-184623-00-nfrv.png",
         "cap": {
           "sk": "",
           "en": ""

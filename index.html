@@ -200,7 +200,7 @@ body.gate-open nav a,body.gate-open footer .adm{display:none}
    Stránka si sama načíta súbory z GitHub Releases a zoradí ich
    podľa verzie. Najnovšia je na karte, ostatné idu do archívu.
    Staci nahrat novy .jar do Releases, index.html menit netreba.
-   Mody sa spravuju v admin paneli (ukladaju sa do mods.json). Zoznam nizsie je len zaloha, kym mods.json neexistuje.
+   Mody sa spravujú v admin paneli a ukladajú sa do Cloudflare Workera (KV). Zoznam nižšie je len záloha.
    ============================================================ */
 const REPO = "tajiii8095/tajiii8095.github.io";   // repozitár, kde sú Releases
 const WORKER = "https://prihlasovanie.taii.workers.dev";   // URL Cloudflare Workera (bez lomky na konci): admin + úložisko modov
@@ -366,7 +366,7 @@ async function loadVersions(){
   /* súbory nahraté do Workera (admin panel) */
   for (const m of MODS) for (const f of m.files||[])
     m.versions.push({file:f.name, v:verOf(f.name), date:f.date||"", note:"", url:asset(f.path), dc:(f.dc0||0) + (COUNTS[f.path]||0), kv:true});
-  try {
+  if (SRC === "gh") try {   // GitHub Releases sa čítajú len pred prenosom do Workera
     for (const a of await getReleases()){
       {
         for (const m of MODS) if (relMatch(m, a) && !(m.files||[]).some(f => f.name.toLowerCase() === a.name.toLowerCase()))
@@ -376,7 +376,7 @@ async function loadVersions(){
   } catch(e){}
   for (const m of MODS){
     if ((m.sharemods||[]).length) m.versions = m.sharemods.map(x => ({file:"", v:(String(x.v).match(/\d+(?:\.\d+)*/)||[String(x.v)])[0], date:x.date||"", note:"", url:x.url, sm:true}));
-    if (!m.versions.length) m.versions = (m.zaloha||[]).map(u=>({file:baseName(u), v:verOf(u), date:"", note:"", url:u}));
+    if (!m.versions.length && SRC === "gh") m.versions = (m.zaloha||[]).map(u=>({file:baseName(u), v:verOf(u), date:"", note:"", url:u}));
     for (const x of m.versions){ x.loader = prefLoader(m, x.file||"") || loaderOf(x.file||"", m); x.mc = gameOf(x.file||"", m); }
     m.versions.sort((a,b)=>cmp(a.v,b.v));
     m.downloads = m.versions.some(x=>x.dc!==undefined) ? m.versions.reduce((n,x)=>n+(x.dc||0),0) : null;
@@ -546,13 +546,10 @@ document.getElementById("detail").addEventListener("click", e => {
    ktorý heslo overí a až potom za teba volá GitHub API. Panel dostane len dočasnú reláciu (platí 12 hodín).
    Webhook zostáva v GitHub Secrets. Test posiela GitHub Actions workflow cez workflow_dispatch. */
 const ADMIN_USERS = [].concat(B.admin).map(x => x.toLowerCase());            // len tento GitHub účet sa dostane dnu
-const WORKFLOW   = B.workflow;   // súbor v .github/workflows/
 const TKEY = "gh_admin_token" + (BID && BID !== "tajiii" ? "_" + BID : "");
 const adm = { token:"", user:"", branch:"main", state:"out", msg:"", prev:{} };   // state: out | checking | in | denied
 try { adm.token = sessionStorage.getItem(TKEY) || localStorage.getItem(TKEY) || ""; } catch(e){}
 
-const ghApi = (path, opt) => fetch(WORKER+"/gh"+path, Object.assign({}, opt, {
-  headers: Object.assign({"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Authorization":"Bearer "+adm.token}, (opt&&opt.headers)||{})}));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const $id = id => document.getElementById(id);
 
@@ -568,12 +565,10 @@ async function verifyAdmin(){
     const me = await m.json();
     adm.user = me.user || "";
     if (!me.kv) { adm.state = "out"; adm.msg = tm("kNoKv"); drawAdmin(); return; }
-    /* GitHub je už potrebný len na Discord test a Releases; keď nefunguje, admin aj tak ide */
-    try { const r = await ghApi("/repos/" + REPO); if (r.ok) adm.branch = (await r.json()).default_branch || "main"; } catch(e){}
     adm.state = "in";
   } catch(e){ adm.state = "out"; adm.msg = (e instanceof TypeError) ? t("admNetErr") : String((e && e.message) || e); clearToken(); }
   drawAdmin();
-  if (adm.state === "in") { loadRuns(); loadAdminMods(); }
+  if (adm.state === "in") loadAdminMods();
 }
 
 function drawAdmin(){
@@ -591,8 +586,6 @@ function drawAdmin(){
          <label class="chk"><input type="checkbox" id="admp"> ${t("admPre")}</label>
          <div class="arow"><button class="abtn" id="admsend" data-a="send">${t("admSend")}</button></div>
          <div class="astat" id="admstat"></div></div>
-       <div class="acard"><h3>${t("admRuns")}</h3><div id="admruns"></div>
-         <div class="arow"><button class="abtn ghost" data-a="runs">${t("admRefresh")}</button></div></div>
        <p class="anote">${t("admNote")}</p>`;
     if (adm.mods) drawMods();
     return;
@@ -615,66 +608,22 @@ function admStatus(kind, text){
   el.className = "astat show " + (kind||""); el.textContent = text;
 }
 
-function runIcon(r){
-  if (r.status !== "completed") return "⏳";
-  return r.conclusion === "success" ? "✅" : "❌";
-}
-function runsHtml(list){
-  if (!list.length) return `<p style="margin:0">${t("admNoRuns")}</p>`;
-  return `<table class="runs">` + list.map(r =>
-    `<tr><td>${runIcon(r)}</td><td>${esc((r.created_at||"").replace("T"," ").slice(0,16))}</td><td>${esc(r.event === "workflow_dispatch" ? "TEST" : r.event)}</td>
-     <td style="text-align:right"><a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--purple);font-weight:600">${t("admOpen")}</a></td></tr>`).join("") + `</table>`;
-}
-async function fetchRuns(n){
-  const r = await ghApi(`/repos/${REPO}/actions/workflows/${WORKFLOW}/runs?per_page=${n}`);
-  if (!r.ok) return null;
-  return (await r.json()).workflow_runs || [];
-}
-async function loadRuns(){
-  const el = $id("admruns"); if (!el) return;
-  const list = await fetchRuns(5);
-  el.innerHTML = list ? runsHtml(list) : `<p style="margin:0">–</p>`;
-}
-
+/* testovací oznam na Discord posiela priamo Worker (bez GitHub Actions) */
 async function sendTest(){
   const title = $id("admt").value.trim(), body = $id("admb").value, pre = $id("admp").checked;
   if (!title) { admStatus("err", t("admNeedTitle")); return; }
-  const btn = $id("admsend"); btn.disabled = true;
-  const started = Date.now();
+  const btn = $id("admsend"); btn.disabled = true; admStatus("", t("admQueued"));
   try {
-    const r = await ghApi(`/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`, {
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({ref: adm.branch, inputs:{title, body, prerelease: String(pre)}})});
-    if (r.status !== 204) {
-      let m = ""; try { m = (await r.json()).message || ""; } catch(e){}
-      const hint = r.status === 404 ? t("admFail404") : r.status === 422 ? t("admFail422") : "";
-      admStatus("err", `${t("admFail")} (${r.status}). ${hint} ${m}`.trim());
-      return;
-    }
-    admStatus("", t("admQueued"));
-    for (let i = 0; i < 25; i++) {                       // ~75 s
-      await sleep(3000);
-      const list = await fetchRuns(5);
-      if (!list) continue;
-      const run = list.find(x => x.event === "workflow_dispatch" && Date.parse(x.created_at) >= started - 60000);
-      if (!run) continue;
-      if (run.status !== "completed") { admStatus("", t("admRun")); continue; }
-      admStatus(run.conclusion === "success" ? "ok" : "err", run.conclusion === "success" ? t("admOk") : t("admRunFail"));
-      const el = $id("admruns"); if (el) el.innerHTML = runsHtml(list);
-      return;
-    }
-    admStatus("", t("admRun"));
-    loadRuns();
-  } catch(e){
-    admStatus("err", t("admFail") + ": " + String((e && e.message) || e));
-  } finally { btn.disabled = false; }
+    await wApi("/api/test", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({title, body, prerelease: pre})});
+    admStatus("ok", t("admOk"));
+  } catch(e){ admStatus("err", t("admFail") + ": " + String((e && e.message) || e)); }
+  finally { btn.disabled = false; }
 }
 
 $id("admin").addEventListener("click", e => {
   const b = e.target.closest("button[data-a]"); if (!b) return;
   const a = b.dataset.a;
   if (a === "send") sendTest();
-  else if (a === "runs") loadRuns();
   else if (a === "madd") { adm.edit = {isNew:true, index:-1, mod:{id:"",game:(CATS[0]||{}).id||"minecraft",name:"",desc:{sk:"",en:""},mc:"",prefix:"",zaloha:[],readme:{},gallery:[],files:[]}, files:[], newFiles:[], delFiles:[]}; drawMods(); }
   else if (a === "medit") startEdit(+b.dataset.i);
   else if (a === "mdel") delMod(+b.dataset.i);
@@ -772,8 +721,12 @@ Object.assign(TXM.sk,{mSm:"Stiahnutie cez ShareMods (ETS2)",mSmH:"Pridaj odkazy 
 Object.assign(TXM.en,{mSm:"Download via ShareMods (ETS2)",mSmH:"Add a ShareMods link for each version. The newest is on the card, older ones go to the archive.",mSmV:"Version (e.g. 1.2)",mSmU:"ShareMods link (https://sharemods.com/…)",mSmD:"Date (optional, YYYY-MM-DD)",mSmAdd:"+ Add link",mSmBad:"Each ShareMods link needs a version and a URL starting with https://",mGalH:"Drop images into the box or pick them from your disk (several at once). Reorder with the arrows. Large images are downscaled to 1920 px before uploading.",
   mUrl:"Image URL (or upload a file below)",mDrop:"📷 Drop images here or click to choose",mWill:"uploads on save",
   mIcon:"Mod card icon",mIconH:"The thumbnail on the home page. If left empty, the first gallery image is used.",mIconUrl:"Icon URL (or upload a file)"});
+Object.assign(TX.sk,{admTestP:"Pošle skúšobný oznam do Discordu (s označením TEST), aby si videl, že webhook vo Workeri funguje.",admQueued:"Posielam…",
+  admNote:"Stránka je verejná, ale bez správneho mena a hesla sa nikto nedostane dnu ani nič neodošle. Heslá a webhooky sú uložené vo Workeri, nie na stránke."});
+Object.assign(TX.en,{admTestP:"Sends a trial announcement to Discord (marked TEST) so you can check that the webhook in the Worker works.",admQueued:"Sending…",
+  admNote:"The page is public, but nobody gets in or sends anything without the right username and password. Passwords and webhooks are kept in the Worker, not on the page."});
 Object.assign(TXM.sk,{mP:"Pridaj, uprav alebo odstráň mod. Zmeny sa uložia do Cloudflare Workera a stránka sa aktualizuje približne do minúty.",
-  mHowDl:"Súbor modu (.jar) nahraj v úprave modu do sekcie Súbory modu. Súbory z GitHub Releases (podľa začiatku názvu súboru) sa zobrazujú naďalej.",
+  mHowDl:"Nový súbor modu (.jar) nahraj cez Upraviť → Súbory modu. Po uložení sa hneď objaví na stránke a na Discord ide oznam.",
   mGalH:"Obrázky môžeš presunúť do rámika, alebo vybrať z disku (aj viac naraz). Poradie meníš šípkami. Veľké obrázky sa pred nahratím zmenšia na max. 1920 px. Ukladajú sa do Workera.",
   kNoKv:"Worker nemá pripojené úložisko KV. V Cloudflare otvor Worker > Settings > Bindings > Add > KV namespace a ako Variable name zadaj DATA.",
   kT:"Prenos z GitHubu do Cloudflare",kP:"Úložisko vo Workeri je pre túto značku zatiaľ prázdne a stránka ešte číta súbory z repozitára. Tlačidlo skopíruje do Workera zoznam modov, kategórie, popisy a obrázky. V repozitári sa nič nezmení, staré súbory zmažeš až potom.",
@@ -783,7 +736,7 @@ Object.assign(TXM.sk,{mP:"Pridaj, uprav alebo odstráň mod. Zmeny sa uložia do
   fT:"Súbory modu (.jar, .zip, .scs)",fH:"Súbory na stiahnutie sa uložia vo Workeri (max. 25 MB na súbor). Verziu a loader stránka zistí z názvu, napr. tv-radio-neoforge-6.3.8.jar. Nový súbor pošle oznam na Discord.",
   fDrop:"📦 Presuň sem súbory modu alebo klikni a vyber",fBig:"Súbor je väčší ako 25 MB, Worker ho neuloží:",fWill:"nahrá sa pri uložení"});
 Object.assign(TXM.en,{mP:"Add, edit or remove a mod. Changes are saved to the Cloudflare Worker and the site updates within about a minute.",
-  mHowDl:"Upload the mod file (.jar) in the Mod files section when editing a mod. Files in GitHub Releases (matched by the start of the file name) are still shown.",
+  mHowDl:"Upload a new mod file (.jar) via Edit → Mod files. After saving it appears on the site right away and an announcement goes to Discord.",
   mGalH:"Drop images into the box or pick them from your disk (several at once). Reorder with the arrows. Large images are downscaled to 1920 px before uploading. They are stored in the Worker.",
   kNoKv:"The Worker has no KV storage bound. In Cloudflare open the Worker > Settings > Bindings > Add > KV namespace and use DATA as the variable name.",
   kT:"Move from GitHub to Cloudflare",kP:"The Worker storage is still empty for this brand and the site still reads files from the repository. The button copies the mod list, categories, descriptions and images to the Worker. Nothing in the repository changes; delete the old files afterwards.",
@@ -932,7 +885,6 @@ function formHtml(m, isNew){
     <div id="m_smbox"${CATSM.has(m.game)?"":" hidden"}><label>${tm("mSm")}</label><p class="hint" style="margin:0 0 .6rem">${tm("mSmH")}</p>
       <div id="m_sm">${(m.sharemods||[]).map(smRow).join("")}</div>
       <button type="button" class="abtn ghost" data-a="smadd">${tm("mSmAdd")}</button></div>
-    <label for="m_prefix">${tm("mPrefix")}</label><input type="text" id="m_prefix" value="${esc(m.prefix)}" maxlength="80"><p class="hint">${tm("mPrefixH")}</p>
     <label for="m_dsk">${tm("mDsk")}</label><textarea id="m_dsk" maxlength="400">${esc(m.desc.sk)}</textarea>
     <label for="m_den">${tm("mDen")}</label><textarea id="m_den" maxlength="400">${esc(m.desc.en)}</textarea>
     ${["sk","en"].map(l => `<label for="m_readme_${l}">${tm(l==="sk"?"mRdSk":"mRdEn")}</label>
@@ -1003,7 +955,7 @@ async function migrate(){
       catch(e){ if (e.status === 401) throw e; fails.push(`${j.path} (${e.message})`); if (j.file) j.file.bad = true; }
       st("", `${tm("kCopy")} ${++done}/${total}`); } };
     await Promise.all([run(), run(), run(), run()]);
-    for (const m of list) m.files = m.files.filter(f => !f.bad);
+    for (const m of list) { m.files = m.files.filter(f => !f.bad); m.zaloha = []; }
     await putData("cats", cats);
     await putData("mods", list.map(cleanMod), true);   // bez Discord oznamu
     await loadAdminMods();
@@ -1063,7 +1015,7 @@ async function saveMod(){
   }
   const btn = $id("msave"); btn.disabled = true; mStatus("", tm("mSaving"));
   try {
-    const mod = {id, game, name, desc:{sk:dsk||den, en:den||dsk}, mc:v("m_mc"), prefix:(v("m_prefix")||id).toLowerCase(),
+    const mod = {id, game, name, desc:{sk:dsk||den, en:den||dsk}, mc:v("m_mc"), prefix:(e.mod.prefix||id).toLowerCase(),
                  zaloha:e.mod.zaloha||[], sharemods, readme:Object.assign({}, e.mod.readme||{}), icon:"", prefixes:e.mod.prefixes||[], gallery:[], files:[]};
     /* súbory modu (.jar …) – len pri kategóriách bez ShareMods */
     if (!CATSM.has(game)) {

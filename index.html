@@ -585,6 +585,9 @@ function drawAdmin(){
          <label for="admb">${tm("mNotes")}</label><textarea id="admb" maxlength="1000" placeholder="${esc(tm("mNotesPh"))}"></textarea>
          <div class="arow"><button class="abtn" id="admsend" data-a="send">${t("admSend")}</button></div>
          <div class="astat" id="admstat"></div></div>
+       <div class="acard"><h3>${t("admAllT")}</h3><p>${t("admAllP")}</p>
+         <div class="arow"><button class="abtn" id="admall" data-a="sendall">${t("admAllBtn")}</button></div>
+         <div class="astat" id="admallstat" style="white-space:pre-line"></div></div>
        <p class="anote">${t("admNote")}</p>`;
     if (adm.mods) drawMods();
     return;
@@ -605,6 +608,20 @@ function drawAdmin(){
 function admStatus(kind, text){
   const el = $id("admstat"); if (!el) return;
   el.className = "astat show " + (kind||""); el.textContent = text;
+}
+
+/* hromadný oznam: najnovšia verzia každého modu, jeden po druhom */
+async function sendAll(){
+  const list = (adm.mods||[]).filter(m => (m.sharemods||[]).length || (m.files||[]).length);
+  if (!list.length || !confirm(`${t("admAllQ")} (${list.length})\n\n` + list.map(m => "• " + m.name).join("\n"))) return;
+  const btn = $id("admall"), el = $id("admallstat"); btn.disabled = true;
+  el.className = "astat show"; el.textContent = t("admAllWait").replace("{s}", Math.ceil(list.length * 1.5));
+  try {
+    const r = await wApi("/api/announce-all", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ids: list.map(m => m.id)})});
+    el.className = "astat show " + (r.failed.length ? "err" : "ok");
+    el.textContent = `✅ ${t("admAllSent")}: ${r.sent.length}` + (r.failed.length ? `\n❌ ${t("admAllFail")}: ${r.failed.join(", ")}` : "") + (r.skipped.length ? `\n${t("admAllSkip")}: ${r.skipped.join(", ")}` : "");
+  } catch(e){ el.className = "astat show err"; el.textContent = t("admFail") + ": " + String((e && e.message) || e); }
+  finally { btn.disabled = false; }
 }
 
 /* testovací oznam na Discord posiela priamo Worker (bez GitHub Actions) */
@@ -629,6 +646,7 @@ $id("admin").addEventListener("click", e => {
   else if (a === "mcancel") { adm.edit = null; drawMods(); }
   else if (a === "msave") saveMod();
   else if (a === "migrate") migrate();
+  else if (a === "sendall") sendAll();
   else if (a === "fdel") { const e = adm.edit; if (e) { e.delFiles.push(b.dataset.p); e.files = e.files.filter(x => x.path !== b.dataset.p); $id("m_flist").innerHTML = filesHtml(); } }
   else if (a === "fdelnew") { const e = adm.edit; if (e) { e.newFiles.splice(+b.dataset.i, 1); $id("m_flist").innerHTML = filesHtml(); } }
   else if (a === "cadd") addCat();
@@ -725,7 +743,9 @@ Object.assign(TX.sk,{admTestP:"Pošle skúšobný oznam do Discordu (s označen�
 Object.assign(TX.en,{admTestP:"Sends a trial announcement to Discord (marked TEST) so you can check that the webhook in the Worker works.",admQueued:"Sending…",
   admNote:"The page is public, but nobody gets in or sends anything without the right username and password. Passwords and webhooks are kept in the Worker, not on the page."});
 Object.assign(TX.sk,{admTestP:"Pošle do Discordu presne taký oznam, aký príde pri novej verzii vybraného modu (s označením TEST).",admTestMod:"Mod",admSend:"Poslať test na Discord"});
-Object.assign(TX.sk,{admFail:"Odoslanie zlyhalo"});Object.assign(TX.en,{admFail:"Sending failed"});
+Object.assign(TX.sk,{admFail:"Odoslanie zlyhalo",admAllT:"Hromadný oznam na Discord",admAllP:"Pošle normálny oznam (bez označenia TEST) o najnovšej verzii každého modu, jeden po druhom. Hodí sa, keď v Discorde zmažeš staré oznamy a chceš ich nahradiť novými.",
+  admAllBtn:"Poslať oznam o všetkých modoch",admAllQ:"Naozaj poslať na Discord oznam o všetkých týchto modoch?",admAllWait:"Posielam… potrvá to asi {s} s, nezatváraj stránku.",admAllSent:"Odoslané",admAllFail:"Nepodarilo sa",admAllSkip:"Bez verzie (vynechané)"});Object.assign(TX.en,{admFail:"Sending failed",admAllT:"Bulk Discord announcement",admAllP:"Sends a normal announcement (not marked TEST) about the latest version of every mod, one after another. Useful after deleting the old announcements in Discord.",
+  admAllBtn:"Announce all mods",admAllQ:"Really post an announcement about all of these mods to Discord?",admAllWait:"Sending… this takes about {s} s, keep the page open.",admAllSent:"Sent",admAllFail:"Failed",admAllSkip:"No version (skipped)"});
 Object.assign(TX.en,{admTestP:"Sends exactly the announcement a new version of the chosen mod would get (marked TEST).",admTestMod:"Mod",admSend:"Send test to Discord"});
 Object.assign(TXM.sk,{mNotes:"Čo je nové (do Discord oznamu)",mNotesPh:"- opravené …\n- pridané …",mNotesH:"Nepovinné. Zobrazí sa v Discord oznamoch pri ďalšej verzii. Pred nahratím novej verzie ho prepíš."});
 Object.assign(TXM.en,{mNotes:"What's new (for the Discord announcement)",mNotesPh:"- fixed …\n- added …",mNotesH:"Optional. Shown in the Discord announcement of the next version. Update it before uploading a new version."});

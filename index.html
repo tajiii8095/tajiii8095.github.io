@@ -97,7 +97,7 @@ body.detail-open .hero,body.detail-open #mody,body.detail-open .about{display:no
 /* admin */
 #admin{display:none;max-width:var(--w);margin:0 auto;padding:1rem 1.2rem 3rem}body.admin-open #admin{display:block}
 .alogin{max-width:560px}
-.adm{display:grid;grid-template-columns:250px minmax(0,1fr);gap:1.4rem;align-items:start}
+.apanel{display:grid;grid-template-columns:250px minmax(0,1fr);gap:1.4rem;align-items:start}
 .anav{position:sticky;top:5.5rem;display:flex;flex-direction:column;gap:.2rem;padding:.9rem;border:1px solid var(--line);border-radius:22px;background:var(--s1)}
 .ame{display:flex;align-items:center;gap:.7rem;padding:.3rem .4rem .9rem;margin-bottom:.4rem;border-bottom:1px solid var(--line)}.ame b{display:block;line-height:1.2}.ame small{color:var(--muted);font-size:.8rem}
 .av{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:700 1.05rem var(--hf);color:#fff;background:linear-gradient(135deg,var(--purple),var(--purple3))}
@@ -120,7 +120,7 @@ body.detail-open .hero,body.detail-open #mody,body.detail-open .about{display:no
 body.admin-open .banner{display:none!important}
 .banner{max-width:calc(var(--w) - 2.4rem);margin:.2rem auto 0;padding:.75rem 1.1rem;border-radius:14px;border:1px solid rgba(var(--acc2r),.35);background:rgba(var(--accr),.14);color:var(--ink);font-weight:500;text-align:center}.banner a{color:var(--purple2);font-weight:700;margin-left:.4rem}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.agrid2{grid-template-columns:1fr}}
-@media(max-width:860px){.adm{grid-template-columns:1fr}.anav{position:static;flex-direction:row;overflow-x:auto;padding:.5rem}.ame,.asep{display:none}.tab{width:auto;white-space:nowrap;flex:0 0 auto}.tab .cnt{display:none}
+@media(max-width:860px){.apanel{grid-template-columns:1fr}.anav{position:static;flex-direction:row;overflow-x:auto;padding:.5rem}.ame,.asep{display:none}.tab{width:auto;white-space:nowrap;flex:0 0 auto}.tab .cnt{display:none}
   .mrow{grid-template-columns:52px minmax(0,1fr)}.mimg{width:52px;height:38px}.mact{grid-column:1/-1;justify-content:flex-start}}
 body.admin-open .hero,body.admin-open #mody,body.admin-open .about,body.admin-open #detail{display:none}
 #admin h1{margin:.2rem 0 1.2rem;font:700 clamp(1.6rem,4.5vw,2.3rem) var(--hf);letter-spacing:-.03em}
@@ -616,7 +616,7 @@ function drawAdmin(){
   if (adm.state === "checking") { box.innerHTML = `<div class="acard alogin"><p style="margin:0">${t("admChecking")}</p></div>`; return; }
   if (adm.state === "in") {
     const n = {mods: (adm.mods||[]).length, cats: CATS.length};
-    box.innerHTML = `<div class="adm"><aside class="anav">
+    box.innerHTML = `<div class="apanel"><aside class="anav">
         <div class="ame"><span class="av">${esc((adm.user||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(adm.user)}</b><small>${esc(B.name)}</small></div></div>
         ${TABS.map(([id, ico]) => `<button class="tab${adm.tab===id?" on":""}" data-tab="${id}"><span>${ico}</span>${ta("t_"+id)}${n[id]!=null?`<i class="cnt">${n[id]}</i>`:""}</button>`).join("")}
         <div class="asep"></div>

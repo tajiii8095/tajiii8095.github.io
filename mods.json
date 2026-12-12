@@ -280,6 +280,13 @@
     "prefixes": [],
     "gallery": [
       {
+        "src": "mods/vectra/ets2-20261210-225038-00-uaqf.png",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      },
+      {
         "src": "mods/vectra/557ad94c-6013-4a38-9541-6845f1bd1106-5dbw.jpg",
         "cap": {
           "sk": "",
@@ -288,13 +295,6 @@
       },
       {
         "src": "mods/vectra/whatsapp-image-2026-12-11-at-19-38-03-2wgj.jpg",
-        "cap": {
-          "sk": "",
-          "en": ""
-        }
-      },
-      {
-        "src": "mods/vectra/ets2-20261210-225038-00-uaqf.png",
         "cap": {
           "sk": "",
           "en": ""
@@ -344,6 +344,20 @@
       },
       {
         "src": "mods/vectra/ets2-20261212-091355-00-57ls.png",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      },
+      {
+        "src": "mods/vectra/snímka-obrazovky-2026-12-12-092425-najz.png",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      },
+      {
+        "src": "mods/vectra/snímka-obrazovky-2026-12-12-092516-qggo.png",
         "cap": {
           "sk": "",
           "en": ""

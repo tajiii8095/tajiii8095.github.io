@@ -581,9 +581,8 @@ function drawAdmin(){
       `<div class="acard who"><span>${t("admAs")} <b>${esc(adm.user)}</b></span><button class="abtn ghost" data-a="logout">${t("admSignOut")}</button></div>
        <div id="admmods"></div>
        <div class="acard"><h3>${t("admTestT")}</h3><p>${t("admTestP")}</p>
-         <label for="admt">${t("admRelTitle")}</label><input type="text" id="admt" value="${esc(defTitle)}" maxlength="100">
-         <label for="admb">${t("admRelBody")}</label><textarea id="admb" maxlength="1500"></textarea>
-         <label class="chk"><input type="checkbox" id="admp"> ${t("admPre")}</label>
+         <label for="admt">${t("admTestMod")}</label><select id="admt">${(adm.mods||MODS).map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("")}</select>
+         <label for="admb">${tm("mNotes")}</label><textarea id="admb" maxlength="1000" placeholder="${esc(tm("mNotesPh"))}"></textarea>
          <div class="arow"><button class="abtn" id="admsend" data-a="send">${t("admSend")}</button></div>
          <div class="astat" id="admstat"></div></div>
        <p class="anote">${t("admNote")}</p>`;
@@ -610,11 +609,11 @@ function admStatus(kind, text){
 
 /* testovací oznam na Discord posiela priamo Worker (bez GitHub Actions) */
 async function sendTest(){
-  const title = $id("admt").value.trim(), body = $id("admb").value, pre = $id("admp").checked;
-  if (!title) { admStatus("err", t("admNeedTitle")); return; }
+  const id = $id("admt").value, notes = $id("admb").value.trim();
+  if (!id) return;
   const btn = $id("admsend"); btn.disabled = true; admStatus("", t("admQueued"));
   try {
-    await wApi("/api/test", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({title, body, prerelease: pre})});
+    await wApi("/api/test", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({id, notes})});
     admStatus("ok", t("admOk"));
   } catch(e){ admStatus("err", t("admFail") + ": " + String((e && e.message) || e)); }
   finally { btn.disabled = false; }
@@ -725,6 +724,11 @@ Object.assign(TX.sk,{admTestP:"Pošle skúšobný oznam do Discordu (s označen�
   admNote:"Stránka je verejná, ale bez správneho mena a hesla sa nikto nedostane dnu ani nič neodošle. Heslá a webhooky sú uložené vo Workeri, nie na stránke."});
 Object.assign(TX.en,{admTestP:"Sends a trial announcement to Discord (marked TEST) so you can check that the webhook in the Worker works.",admQueued:"Sending…",
   admNote:"The page is public, but nobody gets in or sends anything without the right username and password. Passwords and webhooks are kept in the Worker, not on the page."});
+Object.assign(TX.sk,{admTestP:"Pošle do Discordu presne taký oznam, aký príde pri novej verzii vybraného modu (s označením TEST).",admTestMod:"Mod",admSend:"Poslať test na Discord"});
+Object.assign(TX.sk,{admFail:"Odoslanie zlyhalo"});Object.assign(TX.en,{admFail:"Sending failed"});
+Object.assign(TX.en,{admTestP:"Sends exactly the announcement a new version of the chosen mod would get (marked TEST).",admTestMod:"Mod",admSend:"Send test to Discord"});
+Object.assign(TXM.sk,{mNotes:"Čo je nové (do Discord oznamu)",mNotesPh:"- opravené …\n- pridané …",mNotesH:"Nepovinné. Zobrazí sa v Discord oznamoch pri ďalšej verzii. Pred nahratím novej verzie ho prepíš."});
+Object.assign(TXM.en,{mNotes:"What's new (for the Discord announcement)",mNotesPh:"- fixed …\n- added …",mNotesH:"Optional. Shown in the Discord announcement of the next version. Update it before uploading a new version."});
 Object.assign(TXM.sk,{mP:"Pridaj, uprav alebo odstráň mod. Zmeny sa uložia do Cloudflare Workera a stránka sa aktualizuje približne do minúty.",
   mHowDl:"Nový súbor modu (.jar) nahraj cez Upraviť → Súbory modu. Po uložení sa hneď objaví na stránke a na Discord ide oznam.",
   mGalH:"Obrázky môžeš presunúť do rámika, alebo vybrať z disku (aj viac naraz). Poradie meníš šípkami. Veľké obrázky sa pred nahratím zmenšia na max. 1920 px. Ukladajú sa do Workera.",
@@ -753,7 +757,7 @@ const prevSrc = u => (u && adm.prev && adm.prev[u]) || asset(u) || "";
 
 const cleanMod = m => ({id:m.id, game:m.game, name:m.name,
   desc:{sk:(m.desc&&m.desc.sk)||(m.desc&&m.desc.en)||"", en:(m.desc&&m.desc.en)||(m.desc&&m.desc.sk)||""},
-  icon:m.icon||"", prefixes:(m.prefixes||[]).filter(x=>x&&x.p).map(x=>({p:String(x.p).toLowerCase(),loader:x.loader||""})), mc:m.mc||"", prefix:(m.prefix||m.id||"").toLowerCase(), zaloha:m.zaloha||[],
+  icon:m.icon||"", notes:m.notes||"", prefixes:(m.prefixes||[]).filter(x=>x&&x.p).map(x=>({p:String(x.p).toLowerCase(),loader:x.loader||""})), mc:m.mc||"", prefix:(m.prefix||m.id||"").toLowerCase(), zaloha:m.zaloha||[],
   files:(m.files||[]).filter(x=>x&&x.path).map(x=>({name:String(x.name||baseName(x.path)), path:String(x.path), date:x.date||"", size:+x.size||0, dc0:+x.dc0||0})), sharemods:(m.sharemods||[]).filter(x=>x&&x.url).map(x=>({v:String(x.v||""),url:String(x.url),date:x.date||""})), readme:m.readme||{},
   gallery:(m.gallery||[]).filter(g=>g&&g.src).map(g=>({src:g.src, cap:{sk:(g.cap&&g.cap.sk)||"", en:(g.cap&&g.cap.en)||""}}))});
 
@@ -785,6 +789,7 @@ async function loadAdminMods(){
   } catch(e){}
   if (!adm.mods) { adm.needMig = true; adm.mods = []; }   // vo Workeri ešte nič nie je: najprv prenos z GitHubu
   applyMerge(adm.mods);
+  const ts = $id("admt"); if (ts) ts.innerHTML = adm.mods.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("");
   drawMods();
 }
 async function refreshLive(){
@@ -887,6 +892,7 @@ function formHtml(m, isNew){
       <button type="button" class="abtn ghost" data-a="smadd">${tm("mSmAdd")}</button></div>
     <label for="m_dsk">${tm("mDsk")}</label><textarea id="m_dsk" maxlength="400">${esc(m.desc.sk)}</textarea>
     <label for="m_den">${tm("mDen")}</label><textarea id="m_den" maxlength="400">${esc(m.desc.en)}</textarea>
+    <label for="m_notes">${tm("mNotes")}</label><textarea id="m_notes" maxlength="1000" placeholder="${esc(tm("mNotesPh"))}">${esc(m.notes||"")}</textarea><p class="hint">${tm("mNotesH")}</p>
     ${["sk","en"].map(l => `<label for="m_readme_${l}">${tm(l==="sk"?"mRdSk":"mRdEn")}</label>
     <label class="mdrop" data-l="${l}">${tm("mMdDrop")}<input type="file" class="m_mdfile" data-l="${l}" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden></label><span class="gtag" id="m_mdtag_${l}" hidden></span>
     <textarea id="m_readme_${l}" class="tall mdta" data-l="${l}" spellcheck="false"></textarea>`).join("")}<p class="hint">${tm("mReadmeH")}</p>
@@ -1015,7 +1021,7 @@ async function saveMod(){
   }
   const btn = $id("msave"); btn.disabled = true; mStatus("", tm("mSaving"));
   try {
-    const mod = {id, game, name, desc:{sk:dsk||den, en:den||dsk}, mc:v("m_mc"), prefix:(e.mod.prefix||id).toLowerCase(),
+    const mod = {id, game, name, desc:{sk:dsk||den, en:den||dsk}, notes:$id("m_notes").value.trim(), mc:v("m_mc"), prefix:(e.mod.prefix||id).toLowerCase(),
                  zaloha:e.mod.zaloha||[], sharemods, readme:Object.assign({}, e.mod.readme||{}), icon:"", prefixes:e.mod.prefixes||[], gallery:[], files:[]};
     /* súbory modu (.jar …) – len pri kategóriách bez ShareMods */
     if (!CATSM.has(game)) {

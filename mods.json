@@ -370,8 +370,8 @@
     "game": "ets2",
     "name": "Volvo FH456 Compatibility layer",
     "desc": {
-      "sk": "A compatibility patch that makes these Volvo FH4 / FH5 / FH6 mods work together without editing any of them",
-      "en": "A compatibility patch that makes these Volvo FH4 / FH5 / FH6 mods work together without editing any of them:"
+      "sk": "A compatibility patch that makes my Volvo FH4 / FH5 / FH6 mods work together without editing any of them",
+      "en": "A compatibility patch that makes my Volvo FH4 / FH5 / FH6 mods work together without editing any of them"
     },
     "mc": "ETS2 1.62",
     "prefix": "volvofh456comp",

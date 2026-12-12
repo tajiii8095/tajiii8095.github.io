@@ -262,6 +262,8 @@
       "sk": "Bus Line + Terminal system",
       "en": "Bus Line + Terminal system"
     },
+    "icon": "mods/vectra/icon-iconstranka-17dx.jpg",
+    "prefixes": [],
     "mc": "ETS2 1.62",
     "prefix": "vectra",
     "zaloha": [],
@@ -276,8 +278,6 @@
       "en": "mods/vectra/README.md",
       "sk": "mods/vectra/README.sk.md"
     },
-    "icon": "mods/vectra/icon-iconstranka-17dx.jpg",
-    "prefixes": [],
     "gallery": [
       {
         "src": "mods/vectra/ets2-20261210-225038-00-uaqf.png",
@@ -358,6 +358,47 @@
       },
       {
         "src": "mods/vectra/snímka-obrazovky-2026-12-12-092516-qggo.png",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      }
+    ]
+  },
+  {
+    "id": "volvofh456comp",
+    "game": "ets2",
+    "name": "Volvo FH456 Compatibility layer",
+    "desc": {
+      "sk": "A compatibility patch that makes these Volvo FH4 / FH5 / FH6 mods work together without editing any of them",
+      "en": "A compatibility patch that makes these Volvo FH4 / FH5 / FH6 mods work together without editing any of them:"
+    },
+    "mc": "ETS2 1.62",
+    "prefix": "volvofh456comp",
+    "zaloha": [],
+    "sharemods": [
+      {
+        "v": "2.1x1.1",
+        "url": "https://sharemods.com/81h9gnw29k68/volvo_compatibility_layer.zip.html",
+        "date": "2026-12-11"
+      }
+    ],
+    "readme": {
+      "en": "mods/volvofh456comp/README.md",
+      "sk": "mods/volvofh456comp/README.sk.md"
+    },
+    "icon": "mods/volvofh456comp/icon-iconpatch-iov8.jpg",
+    "prefixes": [],
+    "gallery": [
+      {
+        "src": "mods/volvofh456comp/snímka-obrazovky-2026-12-12-181233-yw8w.png",
+        "cap": {
+          "sk": "",
+          "en": ""
+        }
+      },
+      {
+        "src": "mods/volvofh456comp/snímka-obrazovky-2026-12-12-181258-se9v.png",
         "cap": {
           "sk": "",
           "en": ""

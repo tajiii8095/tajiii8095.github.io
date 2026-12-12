@@ -1,4 +1,4 @@
----
+
 VECTRA Systems je informačný systém pre cestujúcich v autobusoch v Euro Truck Simulator 2, všetko v jednom mode. Pridáva funkčné LED cieľové tabule, terminál vodiča a navigačný displej. Všetky ukazujú živé údaje z tvojho aktuálneho autobusového jobu. Mod je určený hlavne pre mod **Iveco Evadys** a funguje aj s autobusmi z **Coaches DLC**.
  
 ### Funkcie

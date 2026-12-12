@@ -1,8 +1,3 @@
----
-layout: default
-title: VECTRA Systems
-description: Passenger information system for Euro Truck Simulator 2
----
 
 # VECTRA Systems
 

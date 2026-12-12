@@ -308,7 +308,7 @@ if (lang !== "sk" && lang !== "en") lang = "en";
 const t = k => TX[lang][k];
 function applyLang(){
   document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i]").forEach(e => e.textContent = t(e.dataset.i));
+  document.querySelectorAll("[data-i]").forEach(e => { if (e.dataset.i in TX[lang]) e.textContent = t(e.dataset.i); });   // data-i je aj číslo modu pri tlačidlách v admine
   document.querySelectorAll("[data-ih]").forEach(e => e.innerHTML = t(e.dataset.ih));
   document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
 }
@@ -610,6 +610,63 @@ function admStatus(kind, text){
   el.className = "astat show " + (kind||""); el.textContent = text;
 }
 
+/* ---------- Download pack: ZIP s popismi a fotkami modu (vytvorí sa priamo v prehliadači) ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u8 => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+/* jednoduchý ZIP bez kompresie (fotky sú už skomprimované), názvy v UTF-8 */
+function makeZip(files){
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const d = new Date(), dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF, dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+  for (const f of files) {
+    const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, dt, true); h.setUint16(12, dd, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+    h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(h, name, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, dt, true); c.setUint16(14, dd, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true);
+    c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    cen.push(c, name);
+    off += 30 + name.length + data.length;
+  }
+  const size = cen.reduce((n, x) => n + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, e], {type: "application/zip"});
+}
+async function downloadPack(i, btn){
+  const m = adm.mods[i]; if (!m) return;
+  const old = btn.textContent; btn.disabled = true; btn.textContent = "⏳";
+  const files = [], miss = [], used = new Set(), enc = new TextEncoder();
+  const uniq = n => { let x = n, k = 2; while (used.has(x)) x = n.replace(/(\.[^.]+)?$/, `-${k++}$1`); used.add(x); return x; };
+  const grab = async (src, name) => {
+    if (!src) return;
+    try { const r = await fetch(prevSrc(src), {cache: "no-store"}); if (!r.ok) throw 0;
+      files.push({name: uniq(name), data: new Uint8Array(await r.arrayBuffer())}); }
+    catch(e){ miss.push(name); }
+  };
+  const ext = u => ((String(u).split("?")[0].match(/\.([a-z0-9]{2,5})$/i) || [, "png"])[1]).toLowerCase();
+  const base = u => decodeURIComponent(String(u).split("?")[0].split("/").pop());
+  try {
+    const rd = m.readme || {};
+    if (rd.en) await grab(rd.en, "README.md");
+    if (rd.sk && rd.sk !== rd.en) await grab(rd.sk, "README.sk.md");
+    if (m.icon) await grab(m.icon, "icon." + ext(m.icon));
+    const gal = m.gallery || [];
+    for (let k = 0; k < gal.length; k++) await grab(gal[k].src, `gallery/${String(k + 1).padStart(2, "0")}-${base(gal[k].src)}`);
+    const info = {id: m.id, name: m.name, category: GAMES[m.game] ? plain(GAMES[m.game]) : m.game, game: m.mc, description: m.desc, whats_new: m.notes || "",
+      gallery: gal.map((g, k) => ({file: `gallery/${String(k + 1).padStart(2, "0")}-${base(g.src)}`, caption: g.cap})),
+      sharemods: m.sharemods || [], files: (m.files || []).map(f => ({name: f.name, date: f.date, size: f.size})), page: `${location.origin}${location.pathname}?brand=${BID || "tajiii"}#mod/${m.id}`};
+    files.push({name: uniq("mod.json"), data: enc.encode(JSON.stringify(info, null, 2) + "\n")});
+    if (miss.length) files.push({name: uniq("CHYBA-chybajuce-subory.txt"), data: enc.encode(miss.join("\n") + "\n")});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(makeZip(files)); a.download = `${m.id}-pack.zip`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    mStatus(miss.length ? "err" : "ok", `📦 ${m.name}: ${files.length - 1} ${tm("pkFiles")}` + (miss.length ? ` · ${tm("pkMiss")}: ${miss.join(", ")}` : ""));
+  } catch(e){ mStatus("err", tm("mFail") + ": " + String((e && e.message) || e)); }
+  finally { btn.disabled = false; btn.textContent = old; }
+}
+
 /* hromadný oznam: najnovšia verzia každého modu, jeden po druhom */
 async function sendAll(){
   const list = (adm.mods||[]).filter(m => (m.sharemods||[]).length || (m.files||[]).length);
@@ -647,6 +704,7 @@ $id("admin").addEventListener("click", e => {
   else if (a === "msave") saveMod();
   else if (a === "migrate") migrate();
   else if (a === "sendall") sendAll();
+  else if (a === "mpack") downloadPack(+b.dataset.i, b);
   else if (a === "fdel") { const e = adm.edit; if (e) { e.delFiles.push(b.dataset.p); e.files = e.files.filter(x => x.path !== b.dataset.p); $id("m_flist").innerHTML = filesHtml(); } }
   else if (a === "fdelnew") { const e = adm.edit; if (e) { e.newFiles.splice(+b.dataset.i, 1); $id("m_flist").innerHTML = filesHtml(); } }
   else if (a === "cadd") addCat();
@@ -747,6 +805,8 @@ Object.assign(TX.sk,{admFail:"Odoslanie zlyhalo",admAllT:"Hromadný oznam na Dis
   admAllBtn:"Poslať oznam o všetkých modoch",admAllQ:"Naozaj poslať na Discord oznam o všetkých týchto modoch?",admAllWait:"Posielam… potrvá to asi {s} s, nezatváraj stránku.",admAllSent:"Odoslané",admAllFail:"Nepodarilo sa",admAllSkip:"Bez verzie (vynechané)"});Object.assign(TX.en,{admFail:"Sending failed",admAllT:"Bulk Discord announcement",admAllP:"Sends a normal announcement (not marked TEST) about the latest version of every mod, one after another. Useful after deleting the old announcements in Discord.",
   admAllBtn:"Announce all mods",admAllQ:"Really post an announcement about all of these mods to Discord?",admAllWait:"Sending… this takes about {s} s, keep the page open.",admAllSent:"Sent",admAllFail:"Failed",admAllSkip:"No version (skipped)"});
 Object.assign(TX.en,{admTestP:"Sends exactly the announcement a new version of the chosen mod would get (marked TEST).",admTestMod:"Mod",admSend:"Send test to Discord"});
+Object.assign(TXM.sk,{pkBtn:"Pack",pkH:"Stiahnuť ZIP so všetkými popismi a fotkami modu",pkFiles:"súborov v ZIP",pkMiss:"nepodarilo sa stiahnuť"});
+Object.assign(TXM.en,{pkBtn:"Pack",pkH:"Download a ZIP with all descriptions and photos of the mod",pkFiles:"files in the ZIP",pkMiss:"could not download"});
 Object.assign(TXM.sk,{mNotes:"Čo je nové (do Discord oznamu)",mNotesPh:"- opravené …\n- pridané …",mNotesH:"Nepovinné. Zobrazí sa v Discord oznamoch pri ďalšej verzii. Pred nahratím novej verzie ho prepíš."});
 Object.assign(TXM.en,{mNotes:"What's new (for the Discord announcement)",mNotesPh:"- fixed …\n- added …",mNotesH:"Optional. Shown in the Discord announcement of the next version. Update it before uploading a new version."});
 Object.assign(TXM.sk,{mP:"Pridaj, uprav alebo odstráň mod. Zmeny sa uložia do Cloudflare Workera a stránka sa aktualizuje približne do minúty.",
@@ -998,7 +1058,7 @@ function drawMods(){
   box.innerHTML = `<div class="acard"><h3>${tm("mTitle")}</h3><p>${tm("mP")}</p>`
     + (adm.mods.length
       ? `<table class="runs">` + adm.mods.map((m,i) => `<tr><td><b>${esc(m.name)}</b><br><small>${esc(GAMES[m.game]||m.game)} · ${esc(m.mc)}</small></td>
-          <td style="text-align:right;white-space:nowrap"><button class="abtn ghost" data-a="medit" data-i="${i}">${tm("mEdit")}</button> <button class="abtn ghost" data-a="mdel" data-i="${i}" aria-label="Delete">✕</button></td></tr>`).join("") + `</table>`
+          <td style="text-align:right;white-space:nowrap"><button class="abtn ghost" data-a="mpack" data-i="${i}" title="${esc(tm("pkH"))}">📦 ${tm("pkBtn")}</button> <button class="abtn ghost" data-a="medit" data-i="${i}">${tm("mEdit")}</button> <button class="abtn ghost" data-a="mdel" data-i="${i}" aria-label="Delete">✕</button></td></tr>`).join("") + `</table>`
       : `<p>${tm("mEmpty")}</p>`)
     + `<div class="arow"><button class="abtn" data-a="madd">${tm("mAdd")}</button></div>
        <p class="anote">${tm("mHowDl")}</p><div class="astat" id="mstat"></div></div>` + catsHtml();

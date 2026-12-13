@@ -10,5 +10,5 @@ When you open it, pick a brand (**TajiiiMods** or **FiriiiMods**) and browse its
 ## Credits
 
 - Developed by tajiii8095 and partially by firiii8095
-- AI assistance provided by Claude (Anthropic)
+- AI assistance provided by Claude (Anthropic) & Copilot (Microsoft)
 

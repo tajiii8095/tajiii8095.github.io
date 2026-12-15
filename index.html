@@ -156,6 +156,23 @@ body.gate-open nav a,body.gate-open footer .adm{display:none}
 .gcard i{font-style:normal;font-weight:600;color:var(--purple2)}
 .gcard:hover{border-color:var(--purple);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.5),var(--glow)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.rev{border:1px solid var(--line);border-radius:22px;padding:1.2rem;background:var(--s1)}
+.rev-sum{display:flex;align-items:baseline;gap:.7rem;color:var(--muted);margin-bottom:1rem;flex-wrap:wrap}
+.rev-big{font:700 1.8rem var(--hf);color:#fbbf24}
+.rev-form{display:grid;gap:.6rem;position:relative;margin-bottom:1.2rem}
+.rev-in{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.rev-stars button{background:none;border:0;font-size:1.8rem;line-height:1;cursor:pointer;color:var(--line);padding:0 .1rem;transition:.15s}
+.rev-stars button.on{color:#fbbf24}.rev-stars button:hover{transform:scale(1.15)}
+.rev-form input[type=text],.rev-form textarea{width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--black);color:var(--ink);font:inherit}
+.rev-form textarea{min-height:80px;resize:vertical}
+.rev-act{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}.rev-act small{color:var(--muted)}
+.rev-act .btn{border:0;cursor:pointer;font-family:inherit}.rev-act .btn:disabled{opacity:.6;cursor:default}
+.rev-msg{min-height:1.2em;font-size:.88rem}.rev-msg.ok{color:#34d399}.rev-msg.err{color:#f87171}
+.rev-c{padding:.8rem .9rem;border:1px solid var(--line);border-radius:14px;margin-top:.5rem;background:var(--black)}
+.rev-h{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.rev-h small{color:var(--muted);margin-left:auto}
+.rev-s{color:#fbbf24;letter-spacing:.05em}
+.rev-c p{margin:.4rem 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.rev-c.adm .rev-h small{margin-left:0}.rev-c.adm .abtn{margin-left:auto}
 </style>
 </head>
 <body>
@@ -234,6 +251,7 @@ const WORKER = "https://prihlasovanie.taii.workers.dev";   // URL Cloudflare Wor
 /* Mody, kategórie, popisy, obrázky aj súbory .jar sú uložené v Cloudflare Workers KV (cez WORKER).
    Kým tam ešte nič nie je (pred prenosom v admin paneli), stránka číta staré súbory z GitHubu. */
 let SRC = "gh";      // "kv" = dáta z Workera, "gh" = staré súbory v repozitári
+let RATES = {};      // priemerné hodnotenia modov z Workera: {id: {a, n}}
 let COUNTS = {};     // počty stiahnutí súborov uložených vo Workeri
 let SETTINGS = {};   // texty stránky z admin panelu (sekcia Stránka)
 
@@ -437,7 +455,7 @@ function thumbOf(m){ const g=(m.gallery||[])[0], src=m.icon||(g&&g.src);
 function card(m){
   const [latest] = m.versions;
   const cat = GAMES[m.game] ? plain(GAMES[m.game]) : "";
-  const meta = [m.mc, latest ? "v" + latest.v : t("na")].filter(Boolean).map(esc).join(" · ");
+  const meta = [m.mc, latest ? "v" + latest.v : t("na"), RATES[m.id] && RATES[m.id].n ? "★ " + RATES[m.id].a.toFixed(1) + " (" + RATES[m.id].n + ")" : ""].filter(Boolean).map(esc).join(" · ");
   return `<a class="card" href="#mod/${esc(m.id)}">
     <div class="cimg">${cat?`<span class="cbadge">${esc(cat)}</span>`:""}${thumbOf(m)}</div>
     <div class="cbody"><h3>${esc(m.name)}</h3><p>${esc(m.desc[lang])}</p>
@@ -562,9 +580,11 @@ function renderDetail(m){
      <div class="dl-box">${dl}</div></div>`
     + `<div id="pkbox">${(m.sharemods||[]).length ? smListHtml(m) : pickerHtml(m)}</div>`
     + galHtml(m)
-    + `<div class="sec-title">${t("descr")}</div><div class="md" id="mdbox"></div>`;
+    + `<div class="sec-title">${t("descr")}</div><div class="md" id="mdbox"></div>`
+    + revHtml();
   document.title = B.name + " – " + m.name;
   loadReadme(m);
+  loadReviews(m);
 }
 document.getElementById("detail").addEventListener("change", e => {
   const s = e.target.closest("select[data-pk]"); if (!s || !curMod) return;
@@ -609,7 +629,7 @@ async function verifyAdmin(){
   if (adm.state === "in") loadAdminMods();
 }
 
-const TABS = [["dash","📊"],["mods","🧩"],["cats","🗂️"],["discord","📣"],["site","⚙️"],["stats","📈"],["backup","💾"]];
+const TABS = [["dash","📊"],["mods","🧩"],["reviews","⭐"],["cats","🗂️"],["discord","📣"],["site","⚙️"],["stats","📈"],["backup","💾"]];
 const ta = k => (TXA[lang] || TXA.en)[k] || k;
 function drawAdmin(){
   const box = $id("admbody"); if (!box) return;
@@ -657,6 +677,7 @@ function drawPane(){
   if (tab === "dash") { p.innerHTML = head("dash") + dashHtml(); return; }
   if (tab === "discord") { p.innerHTML = head("discord") + discordHtml(); return; }
   if (tab === "site") { p.innerHTML = head("site") + siteHtml(); return; }
+  if (tab === "reviews") { p.innerHTML = head("reviews") + rvAdmHtml(); loadAdminReviews(); return; }
   if (tab === "stats") { p.innerHTML = head("stats") + statsHtml(); return; }
   if (tab === "backup") { p.innerHTML = head("backup") + backupHtml(); return; }
 }
@@ -889,6 +910,8 @@ $id("admin").addEventListener("click", e => {
   else if (a === "mpack") downloadPack(+b.dataset.i, b);
   else if (a === "mhide") { const l = adm.mods.slice(), i = +b.dataset.i; l[i] = Object.assign({}, l[i], {hidden: !l[i].hidden}); modsPut(l); }
   else if (a === "mup" || a === "mdown") { const l = adm.mods.slice(), i = +b.dataset.i, j = i + (a === "mup" ? -1 : 1); if (l[j]) { [l[i], l[j]] = [l[j], l[i]]; modsPut(l); } }
+  else if (a === "rvdel") rvDel(b);
+  else if (a === "rvreset") rvReset(b);
   else if (a === "stsave") saveSettings();
   else if (a === "bexp") saveBlob(new Blob([JSON.stringify(backupObj(), null, 2) + "\n"], {type: "application/json"}), `${BID || "tajiii"}-zaloha-${stamp()}.json`);
   else if (a === "ball") zipAll(b);
@@ -1446,6 +1469,97 @@ document.querySelector(".lang").addEventListener("click", e => {
   if (curMod) { renderDetail(curMod); lbClose(); }
   if (document.body.classList.contains("admin-open")) drawAdmin();
 });
+/* ---------- hodnotenia a komentáre (ukladá Worker, KV) ---------- */
+Object.assign(TX.sk,{revTitle:"Hodnotenia a komentáre",revNone:"Zatiaľ žiadne hodnotenia. Buď prvý!",revVotes:"hodnotení",revYour:"Tvoje hodnotenie",revName:"Meno (nepovinné)",revText:"Komentár (nepovinný, max. 300 znakov)",revSend:"Odoslať",revPickStar:"Najprv vyber počet hviezdičiek.",revThanks:"✅ Ďakujeme za hodnotenie!",revSlow:"Počkaj chvíľu pred ďalším hodnotením.",revFail:"Hodnotenie sa nepodarilo odoslať.",revErr:"Hodnotenia sa nepodarilo načítať.",revAnon:"Anonym",revChange:"Svoje hodnotenie môžeš kedykoľvek zmeniť."});
+Object.assign(TX.en,{revTitle:"Ratings and comments",revNone:"No ratings yet. Be the first!",revVotes:"ratings",revYour:"Your rating",revName:"Name (optional)",revText:"Comment (optional, max. 300 characters)",revSend:"Submit",revPickStar:"Pick the number of stars first.",revThanks:"✅ Thanks for your rating!",revSlow:"Please wait a moment before rating again.",revFail:"Could not send the rating.",revErr:"Could not load the ratings.",revAnon:"Anonymous",revChange:"You can change your rating at any time."});
+Object.assign(TXA.sk,{t_reviews:"Hodnotenia",p_reviews:"Hviezdičky a komentáre od návštevníkov. Nevhodné komentáre môžeš zmazať.",rvMods:"Priemer podľa modov",rvComments:"Najnovšie komentáre",rvEmpty:"Zatiaľ nikto nehodnotil.",rvNoCom:"Zatiaľ žiadne komentáre.",rvReset:"Vynulovať hodnotenia modu",rvDelQ:"Naozaj zmazať tento komentár?",rvResetQ:"Naozaj vynulovať všetky hodnotenia a komentáre tohto modu?"});
+Object.assign(TXA.en,{t_reviews:"Ratings",p_reviews:"Stars and comments from visitors. You can delete inappropriate comments.",rvMods:"Average per mod",rvComments:"Latest comments",rvEmpty:"Nobody has rated yet.",rvNoCom:"No comments yet.",rvReset:"Reset the ratings of this mod",rvDelQ:"Really delete this comment?",rvResetQ:"Really reset all ratings and comments of this mod?"});
+
+const rvDate = d => new Date(d).toLocaleDateString(lang === "sk" ? "sk-SK" : "en-US");
+const starStr = a => { const f = Math.max(0, Math.min(5, Math.round(a))); return "★".repeat(f) + "☆".repeat(5 - f); };
+const rvState = {rating: 0};
+const rvUrl = id => WORKER + "/rating/" + (BID || "tajiii") + (id ? "/" + encodeURIComponent(id) : "");
+
+async function loadRates(){
+  if (!WORKER) return;
+  try { const r = await fetch(rvUrl(""), {cache: "no-cache"}); if (r.ok) RATES = await r.json(); } catch(e){}
+}
+function revHtml(){
+  return `<div class="sec-title">${t("revTitle")}</div><div class="rev" id="revbox">
+    <div class="rev-sum" id="revsum"></div>
+    <div class="rev-form">
+      <div class="rev-in"><b>${t("revYour")}</b><span class="rev-stars" id="revstars">${[1,2,3,4,5].map(i => `<button type="button" data-star="${i}" aria-label="${i}">★</button>`).join("")}</span></div>
+      <input type="text" id="rvname" maxlength="20" placeholder="${esc(t("revName"))}" autocomplete="nickname">
+      <textarea id="rvtext" maxlength="300" placeholder="${esc(t("revText"))}"></textarea>
+      <input type="text" id="rvhp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="rev-act"><button type="button" class="btn" data-rev="send">${t("revSend")}</button><small>${t("revChange")}</small></div>
+      <div class="rev-msg" id="revmsg"></div>
+    </div>
+    <div class="rev-list" id="revlist"></div></div>`;
+}
+function paintStars(n){ document.querySelectorAll("#revstars button").forEach(b => b.classList.toggle("on", +b.dataset.star <= n)); }
+function revFill(d){
+  const sum = $id("revsum"), list = $id("revlist"); if (!sum || !list) return;
+  sum.innerHTML = d.n ? `<span class="rev-big">★ ${Number(d.a).toFixed(1)}</span><span>${d.n} ${t("revVotes")}</span>` : esc(t("revNone"));
+  list.innerHTML = (d.comments || []).map(c => `<div class="rev-c"><div class="rev-h"><b>${esc(c.n || t("revAnon"))}</b><span class="rev-s">${starStr(c.r)}</span><small>${rvDate(c.d)}</small></div><p>${esc(c.t)}</p></div>`).join("");
+  if (d.mine) { rvState.rating = d.mine; paintStars(d.mine); }
+}
+async function loadReviews(m){
+  rvState.rating = 0;
+  try { const n = localStorage.getItem("rvname"); if (n && $id("rvname")) $id("rvname").value = n; } catch(e){}
+  if (!WORKER) { if ($id("revsum")) $id("revsum").textContent = t("revErr"); return; }
+  try {
+    const r = await fetch(rvUrl(m.id), {cache: "no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    if (!curMod || curMod.id !== m.id) return;
+    revFill(d);
+  } catch(e){ if ($id("revsum")) $id("revsum").textContent = t("revErr"); }
+}
+document.getElementById("detail").addEventListener("click", async e => {
+  const st = e.target.closest("[data-star]");
+  if (st) { rvState.rating = +st.dataset.star; paintStars(rvState.rating); return; }
+  const sb = e.target.closest("[data-rev=send]"); if (!sb || !curMod) return;
+  const msg = $id("revmsg"); msg.className = "rev-msg";
+  if (!rvState.rating) { msg.textContent = t("revPickStar"); msg.classList.add("err"); return; }
+  const name = $id("rvname").value.trim(), mod = curMod;
+  try { localStorage.setItem("rvname", name); } catch(e){}
+  sb.disabled = true;
+  try {
+    const r = await fetch(rvUrl(mod.id), {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({rating: rvState.rating, name, comment: $id("rvtext").value, website: $id("rvhp").value})});
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 429) { msg.textContent = t("revSlow"); msg.classList.add("err"); }
+    else if (!r.ok || !d.ok) { msg.textContent = t("revFail"); msg.classList.add("err"); }
+    else { msg.textContent = t("revThanks"); msg.classList.add("ok"); $id("rvtext").value = ""; revFill(d); RATES[mod.id] = {a: d.a, n: d.n}; render(filter); }
+  } catch(err){ msg.textContent = t("revFail"); msg.classList.add("err"); }
+  sb.disabled = false;
+});
+
+/* admin: záložka Hodnotenia */
+const rvAdmHtml = () => `<div id="admrev"><div class="acard"><p style="margin:0">${t("load")}</p></div></div>`;
+async function loadAdminReviews(){
+  const box = $id("admrev"); if (!box) return;
+  try {
+    const d = await wApi("/api/ratings"), per = d.mods || [], cs = d.comments || [];
+    box.innerHTML = `<div class="acard"><h3>${ta("rvMods")}</h3>`
+      + (per.length ? `<table class="runs">${per.map(m => `<tr><td><b>${esc(m.name)}</b></td><td>★ ${Number(m.a).toFixed(1)} · ${m.n}</td><td style="text-align:right"><button class="abtn ghost" data-a="rvreset" data-m="${esc(m.id)}" title="${esc(ta("rvReset"))}">♻️</button></td></tr>`).join("")}</table>` : `<p>${ta("rvEmpty")}</p>`)
+      + `</div><div class="acard"><h3>${ta("rvComments")}</h3>`
+      + (cs.length ? cs.map(c => `<div class="rev-c adm"><div class="rev-h"><b>${esc(c.n || t("revAnon"))}</b><span class="rev-s">${starStr(c.r)}</span><small>${esc(c.modName)} · ${rvDate(c.d)}</small><button class="abtn ghost" data-a="rvdel" data-m="${esc(c.mod)}" data-c="${esc(c.id)}" aria-label="Delete">✕</button></div><p>${esc(c.t)}</p></div>`).join("") : `<p>${ta("rvNoCom")}</p>`)
+      + `</div>`;
+  } catch(e){ box.innerHTML = `<div class="acard"><div class="astat show err">${esc(failMsg(e))}</div></div>`; }
+}
+async function rvDel(b){
+  if (!confirm(ta("rvDelQ"))) return;
+  try { await wApi("/api/ratings/" + encodeURIComponent(b.dataset.m) + "/" + encodeURIComponent(b.dataset.c), {method: "DELETE"}); } catch(e){ alert(failMsg(e)); }
+  loadAdminReviews();
+}
+async function rvReset(b){
+  if (!confirm(ta("rvResetQ"))) return;
+  try { await wApi("/api/ratings/" + encodeURIComponent(b.dataset.m), {method: "DELETE"}); await loadRates(); render(filter); } catch(e){ alert(failMsg(e)); }
+  loadAdminReviews();
+}
+
 applyLang();
 document.querySelector(".logo").innerHTML = esc(B.name).replace(/Mods$/, "<span>Mods</span>");
 document.title = B.name;
@@ -1557,7 +1671,7 @@ function delCat(i){
   if (confirm(`${tm("cDelQ")} „${c.label}“?`)) saveCats(CATS.filter((_,k) => k !== i));
 }
 applyBrandUI();
-loadMods().then(loadVersions).then(()=>{ applyBrandUI(); render(filter); route(); });
+loadMods().then(loadVersions).then(()=>{ applyBrandUI(); render(filter); route(); loadRates().then(() => { if (Object.keys(RATES).length) render(filter); }); });
 </script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var q=new URLSearchParams(location.search).get("brand"),b=q||sessionStorage.getItem("brand");if(b==="firiii")document.documentElement.classList.add("brand-firiii")}catch(e){}</script>
 <title>TajiiiMods</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--w:1340px;--accr:139,92,246;--acc2r:183,157,255;--deep:109,40,217;--ph:#9b72ff;--g1:#e0d4ff;--g2:#a78bfa;--g3:#7c3aed;--o1:#c4b0ff;--o2:#7c3aed;--o3:#2a1060;--codec:#d4c5ff;--black:#0a0a0f;--s1:#13131b;--s2:#1a1a25;--ink:#ececf4;--muted:#9494aa;--line:#262636;--soft:#1a1a26;--white:#13131b;--purple:#8b5cf6;--purple2:#b79dff;--purple3:#6d28d9;--hf:"Space Grotesk","Inter",system-ui,sans-serif;--glow:0 12px 40px rgba(var(--accr),.35)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -173,6 +173,65 @@ body.gate-open nav a,body.gate-open footer .adm{display:none}
 .rev-s{color:#fbbf24;letter-spacing:.05em}
 .rev-c p{margin:.4rem 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
 .rev-c.adm .rev-h small{margin-left:0}.rev-c.adm .abtn{margin-left:auto}
+
+/* ===== NOVÝ ŠTÝL: aurora + sklo + bento karty ===== */
+:root{--hf:"Sora","Inter",system-ui,sans-serif;--auxr:56,189,248;--black:#07070d;--s1:#0f0f18;--s2:#171723;--line:#23233a}
+html.brand-firiii{--auxr:251,146,60}
+body{background-color:var(--black);background-image:radial-gradient(820px 520px at 6% -6%,rgba(var(--accr),.32),transparent 65%),radial-gradient(700px 480px at 96% 4%,rgba(var(--auxr),.15),transparent 65%),radial-gradient(900px 620px at 50% 112%,rgba(var(--deep),.25),transparent 70%)}
+body{min-height:100vh;background-repeat:no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000,transparent 75%)}
+/* lišta */
+.bar{border-radius:18px;background:rgba(15,15,24,.66);border-color:rgba(255,255,255,.08);box-shadow:0 8px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)}
+.logo::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.55em;border-radius:3px;background:linear-gradient(135deg,var(--purple2),rgb(var(--auxr)));transform:rotate(45deg);vertical-align:.05em;box-shadow:0 0 14px rgba(var(--accr),.75)}
+nav a{border-radius:12px}.lang{border-radius:12px}.lang button{border-radius:10px}
+/* úvod: na stred, žiara za nadpisom, chipy v rade */
+.hero{position:relative;overflow:hidden;padding:5.5rem 1.2rem 4.5rem;text-align:center}
+.hin{grid-template-columns:1fr;gap:2.2rem;justify-items:center}
+.htxt{display:flex;flex-direction:column;align-items:center}
+.kick{border-radius:10px;letter-spacing:.16em}
+.hero h1{font-size:clamp(2.6rem,7.4vw,5.6rem);line-height:1;letter-spacing:-.055em;max-width:18ch}
+.hero p{max-width:560px;margin:1.4rem auto 2.2rem;font-size:1.12rem}
+.cta{padding:1rem 2rem;background:linear-gradient(135deg,var(--purple),var(--purple3));box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.22)}
+.cta:hover{background:linear-gradient(135deg,var(--ph),var(--purple))}
+.hviz{height:auto;order:0;display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+.hc{position:static;transform:none!important;border-radius:12px;padding:.5rem 1rem;font-size:.88rem;background:rgba(255,255,255,.04);box-shadow:none}
+.orb{position:absolute;inset:auto;left:50%;top:-170px;width:min(820px,130vw);height:560px;transform:translateX(-50%);border-radius:50%;z-index:-1;filter:blur(36px);opacity:.75;box-shadow:none;background:radial-gradient(circle at 50% 42%,rgba(var(--accr),.6),rgba(var(--accr),.14) 45%,transparent 70%);-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 92%);mask-image:linear-gradient(to bottom,#000 50%,transparent 92%)}
+/* sekcie */
+section{padding:3rem 1.2rem 3.5rem}
+h2{font-size:clamp(2rem,4.6vw,3.1rem);letter-spacing:-.045em}
+#mody h2{display:inline-block;background:linear-gradient(120deg,#fff,var(--purple2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{border-radius:16px;background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.chips button{border-radius:12px}
+.chips button.active{background:linear-gradient(135deg,var(--purple),var(--purple3))}
+.gh{font-size:1.05rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin:2.8rem 0 1.1rem}
+.gh::before{width:9px;height:9px;border-radius:50%;background:var(--purple2);box-shadow:0 0 14px var(--purple)}
+.gh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--accr),.55),transparent)}
+/* karty: bento – prvá je veľká */
+.grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:1.1rem}
+.card{grid-column:span 4;border-radius:22px;border-color:rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.01)),var(--s1)}
+.card:hover{border-color:rgba(var(--accr),.7);box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 40px rgba(var(--accr),.2);transform:translateY(-4px)}
+.card:first-child{grid-column:span 8;flex-direction:row}
+.card:first-child:last-child{grid-column:1/-1}
+.card:first-child .cimg{flex:1.25;aspect-ratio:auto;min-height:260px}
+.card:first-child .cbody{flex:1;justify-content:center;padding:1.8rem}
+.card:first-child h3{font-size:1.7rem}
+.card:first-child p{-webkit-line-clamp:4;font-size:.95rem}
+.card:first-child .cfoot{margin-top:1.2rem}
+.cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,7,13,.55),transparent 55%);pointer-events:none}
+.cbadge{border-radius:10px;background:rgba(var(--accr),.28);border-color:rgba(var(--acc2r),.35)}
+.cfoot span{font-size:.7rem;color:var(--muted);background:rgba(255,255,255,.05);padding:.3rem .65rem;border-radius:999px;letter-spacing:.04em}
+.cfoot b{background:rgba(var(--accr),.16);color:var(--purple2);padding:.35rem .8rem;border-radius:999px}
+.card:hover .cfoot b{background:var(--purple);color:#fff}
+/* tlačidlá, kontakt, detail */
+.btn{border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--purple3))}
+.btn:hover{background:linear-gradient(135deg,var(--ph),var(--purple))}
+.about .in{border-radius:28px;border-color:rgba(255,255,255,.08);background:radial-gradient(520px 260px at 100% 0%,rgba(var(--accr),.32),transparent 70%),radial-gradient(420px 220px at 0% 100%,rgba(var(--auxr),.14),transparent 70%),var(--s1)}
+.dhead{border-radius:26px;border-color:rgba(255,255,255,.08)}
+.picker,.rev{border-radius:20px}
+footer{border-top-color:rgba(255,255,255,.06)}
+@media(max-width:1000px){.card{grid-column:span 6}.card:first-child{grid-column:1/-1}}
+@media(max-width:860px){.hero{padding:3.5rem 1.2rem 3rem}.card:first-child{flex-direction:column}.card:first-child .cimg{min-height:0;aspect-ratio:16/9;flex:none}.card:first-child .cbody{padding:1.1rem}.card:first-child h3{font-size:1.3rem}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card,.card:first-child{grid-column:1/-1}.logo::before{display:none}}
 </style>
 </head>
 <body>

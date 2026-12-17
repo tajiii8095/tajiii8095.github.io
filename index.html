@@ -688,7 +688,7 @@ async function verifyAdmin(){
   if (adm.state === "in") loadAdminMods();
 }
 
-const TABS = [["dash","📊"],["mods","🧩"],["reviews","⭐"],["cats","🗂️"],["discord","📣"],["site","⚙️"],["stats","📈"],["backup","💾"]];
+const TABS = [["dash","📊"],["mods","🧩"],["reviews","⭐"],["cats","🗂️"],["discord","📣"],["site","⚙️"],["stats","📈"],["store","🗄️"],["backup","💾"]];
 const ta = k => (TXA[lang] || TXA.en)[k] || k;
 function drawAdmin(){
   const box = $id("admbody"); if (!box) return;
@@ -738,6 +738,7 @@ function drawPane(){
   if (tab === "site") { p.innerHTML = head("site") + siteHtml(); return; }
   if (tab === "reviews") { p.innerHTML = head("reviews") + rvAdmHtml(); loadAdminReviews(); return; }
   if (tab === "stats") { p.innerHTML = head("stats") + statsHtml(); return; }
+  if (tab === "store") { p.innerHTML = head("store") + storeHtml(); loadStore(); return; }
   if (tab === "backup") { p.innerHTML = head("backup") + backupHtml(); return; }
 }
 
@@ -1483,6 +1484,65 @@ async function delMod(i){
     adm.mods = list; drawMods(); mStatus("ok", tm("mSaved")); refreshLive();
   } catch(err){ mStatus("err", failMsg(err)); }
 }
+
+/* ---------- admin: moje úložisko (súkromné, len pre prihláseného) ---------- */
+Object.assign(TXA.sk, {t_store:"Úložisko", p_store:"Tvoje súkromné súbory. Vidíš ich len ty po prihlásení.", sDrop:"Presuň sem súbory alebo klikni a vyber (max. 200 MB na súbor)", sEmpty:"Zatiaľ tu nič nie je. Nahraj prvý súbor.", sUp:"Nahrávam", sDown:"Sťahujem", sDone:"Hotovo", sBig:"Súbor je väčší ako 200 MB", sGet:"Stiahnuť", sDel:"Zmazať", sAsk:"Naozaj zmazať", sUsed:"Obsadené"});
+Object.assign(TXA.en, {t_store:"Storage", p_store:"Your private files. Only you can see them after signing in.", sDrop:"Drop files here or click to choose (max 200 MB per file)", sEmpty:"Nothing here yet. Upload your first file.", sUp:"Uploading", sDown:"Downloading", sDone:"Done", sBig:"File is larger than 200 MB", sGet:"Download", sDel:"Delete", sAsk:"Really delete", sUsed:"Used"});
+const PART = 20 * 1024 * 1024, MAXPARTS = 10;
+let storeFiles = [], storeBusy = false;
+const sizeTxt = n => n < 1048576 ? Math.ceil(n/1024) + " KB" : (n/1048576).toFixed(1) + " MB";
+const storeHtml = () => `<div class="acard"><label class="sdrop" style="display:block;border:2px dashed;border-radius:12px;padding:1.6rem;text-align:center;cursor:pointer">📤 ${ta("sDrop")}<input type="file" id="sfiles" multiple hidden></label><div class="astat" id="sstat"></div></div><div class="acard" id="slist">${t("load")}</div>`;
+function sStat(kind, text){ const el = $id("sstat"); if (el) { el.className = "astat show " + kind; el.textContent = text; } }
+function drawStore(){
+  const el = $id("slist"); if (!el) return;
+  el.innerHTML = storeFiles.length ? `<p>${ta("sUsed")}: ${sizeTxt(storeFiles.reduce((n, f) => n + f.size, 0))}</p>` + storeFiles.map(f => `<div class="arow" style="justify-content:space-between;align-items:center;margin-top:.6rem"><span style="overflow-wrap:anywhere;flex:1;min-width:10rem"><b>${esc(f.name)}</b><br><small>${sizeTxt(f.size)} · ${esc(f.date)}</small></span><button class="abtn ghost" data-s="get" data-id="${esc(f.id)}">⬇ ${ta("sGet")}</button><button class="abtn ghost" data-s="del" data-id="${esc(f.id)}">🗑 ${ta("sDel")}</button></div>`).join("") : `<p>${ta("sEmpty")}</p>`;
+}
+async function loadStore(){
+  try { const j = await wApi("/api/store"); const have = new Set(j.files.map(f => f.id));
+    storeFiles = j.files.concat(storeFiles.filter(f => f.fresh && !have.has(f.id))).sort((a, b) => b.date.localeCompare(a.date)); drawStore(); }
+  catch(e){ const el = $id("slist"); if (el) el.textContent = failMsg(e); }
+}
+async function storeUpload(files){
+  if (storeBusy) return; storeBusy = true;
+  for (const f of files){
+    const parts = Math.max(1, Math.ceil(f.size / PART));
+    if (parts > MAXPARTS) { sStat("err", `${ta("sBig")}: ${f.name}`); continue; }
+    const id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    try {
+      /* časť 0 sa nahráva posledná, aby sa nedokončený súbor neukázal v zozname */
+      for (let i = parts - 1; i >= 0; i--) {
+        sStat("", `${ta("sUp")} ${f.name} (${parts - i}/${parts})…`);
+        await wApi(`/api/store?id=${id}&part=${i}&parts=${parts}&size=${f.size}&name=${encodeURIComponent(f.name)}`, {method:"PUT", headers:{"Content-Type":"application/octet-stream"}, body: f.slice(i * PART, (i + 1) * PART)});
+      }
+      storeFiles.unshift({id, name: f.name, size: f.size, parts, date: new Date().toISOString().slice(0, 10), fresh: true});
+      sStat("ok", `${ta("sDone")}: ${f.name}`); drawStore();
+    } catch(e){ sStat("err", failMsg(e)); wApi(`/api/store?id=${id}`, {method:"DELETE"}).catch(() => {}); break; }
+  }
+  storeBusy = false;
+}
+async function storeGet(f){
+  const bufs = [];
+  try {
+    for (let i = 0; i < f.parts; i++) {
+      sStat("", `${ta("sDown")} ${f.name} (${i + 1}/${f.parts})…`);
+      const r = await fetch(`${WORKER}/api/store?id=${f.id}&part=${i}`, {headers:{"Authorization":"Bearer " + adm.token}, cache:"no-store"});
+      if (!r.ok) throw new Error(r.status);
+      bufs.push(await r.blob());
+    }
+    saveBlob(new Blob(bufs), f.name); sStat("ok", `${ta("sDone")}: ${f.name}`);
+  } catch(e){ sStat("err", failMsg(e)); }
+}
+$id("admin").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-s]"); if (!b) return;
+  const f = storeFiles.find(x => x.id === b.dataset.id); if (!f) return;
+  if (b.dataset.s === "get") return storeGet(f);
+  if (!confirm(`${ta("sAsk")}: ${f.name}?`)) return;
+  try { await wApi(`/api/store?id=${f.id}`, {method:"DELETE"}); storeFiles = storeFiles.filter(x => x !== f); drawStore(); }
+  catch(err){ sStat("err", failMsg(err)); }
+});
+$id("admin").addEventListener("change", e => { if (e.target.id === "sfiles") { storeUpload([...e.target.files]); e.target.value = ""; } });
+$id("admin").addEventListener("dragover", e => { if (e.target.closest(".sdrop")) e.preventDefault(); });
+$id("admin").addEventListener("drop", e => { if (e.target.closest(".sdrop")) { e.preventDefault(); storeUpload([...e.dataTransfer.files]); } });
 
 /* ---------- smerovanie: #mod/<id> = detail, #admin = admin, inak zoznam ---------- */
 function route(){

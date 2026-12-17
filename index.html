@@ -688,7 +688,7 @@ async function verifyAdmin(){
   if (adm.state === "in") loadAdminMods();
 }
 
-const TABS = [["dash","📊"],["mods","🧩"],["reviews","⭐"],["cats","🗂️"],["discord","📣"],["site","⚙️"],["stats","📈"],["store","🗄️"],["backup","💾"]];
+const TABS = [["dash","📊"],["mods","🧩"],["reviews","⭐"],["cats","🗂️"],["discord","📣"],["site","⚙️"],["stats","📈"],["store","🗄️"],["log","📜"],["backup","💾"]];
 const ta = k => (TXA[lang] || TXA.en)[k] || k;
 function drawAdmin(){
   const box = $id("admbody"); if (!box) return;
@@ -697,7 +697,7 @@ function drawAdmin(){
     const n = {mods: (adm.mods||[]).length, cats: CATS.length};
     box.innerHTML = `<div class="apanel"><aside class="anav">
         <div class="ame"><span class="av">${esc((adm.user||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(adm.user)}</b><small>${esc(B.name)}</small></div></div>
-        ${TABS.map(([id, ico]) => `<button class="tab${adm.tab===id?" on":""}" data-tab="${id}"><span>${ico}</span>${ta("t_"+id)}${n[id]!=null?`<i class="cnt">${n[id]}</i>`:""}</button>`).join("")}
+        ${TABS.filter(x => x[0] !== "log" || isBoss()).map(([id, ico]) => `<button class="tab${adm.tab===id?" on":""}" data-tab="${id}"><span>${ico}</span>${ta("t_"+id)}${n[id]!=null?`<i class="cnt">${n[id]}</i>`:""}</button>`).join("")}
         <div class="asep"></div>
         <a class="tab" href="${esc(location.pathname)}?brand=${BID||"tajiii"}" target="_blank" rel="noopener"><span>↗</span>${ta("openSite")}</a>
         <button class="tab" data-a="logout"><span>⎋</span>${t("admSignOut")}</button>
@@ -739,6 +739,7 @@ function drawPane(){
   if (tab === "reviews") { p.innerHTML = head("reviews") + rvAdmHtml(); loadAdminReviews(); return; }
   if (tab === "stats") { p.innerHTML = head("stats") + statsHtml(); return; }
   if (tab === "store") { p.innerHTML = head("store") + storeHtml(); loadStore(); return; }
+  if (tab === "log" && isBoss()) { p.innerHTML = head("log") + logHtml(); loadLog(); return; }
   if (tab === "backup") { p.innerHTML = head("backup") + backupHtml(); return; }
 }
 
@@ -1543,6 +1544,28 @@ $id("admin").addEventListener("click", async e => {
 $id("admin").addEventListener("change", e => { if (e.target.id === "sfiles") { storeUpload([...e.target.files]); e.target.value = ""; } });
 $id("admin").addEventListener("dragover", e => { if (e.target.closest(".sdrop")) e.preventDefault(); });
 $id("admin").addEventListener("drop", e => { if (e.target.closest(".sdrop")) { e.preventDefault(); storeUpload([...e.dataTransfer.files]); } });
+
+/* ---------- admin: log (vidí iba tajiii, kontroluje to aj Worker) ---------- */
+Object.assign(TXA.sk, {t_log:"Log", p_log:"Prihlásenia a zmeny v admin paneli za posledných 90 dní.", lAll:"Všetko", lLogin:"Len prihlásenia", lReload:"Obnoviť", lEmpty:"Zatiaľ žiadne záznamy.", lName:"meno"});
+Object.assign(TXA.en, {t_log:"Log", p_log:"Sign-ins and admin changes from the last 90 days.", lAll:"Everything", lLogin:"Sign-ins only", lReload:"Refresh", lEmpty:"No entries yet.", lName:"user"});
+const isBoss = () => String(adm.user || "").toLowerCase() === "tajiii";
+let logList = [], logOnly = false;
+const logHtml = () => `<div class="acard"><div class="arow"><button class="abtn ghost" data-l="all">${ta("lAll")}</button><button class="abtn ghost" data-l="login">${ta("lLogin")}</button><button class="abtn ghost" data-l="reload">↻ ${ta("lReload")}</button></div></div><div class="acard" id="llist">${t("load")}</div>`;
+const devTxt = a => [(a.match(/Windows|Android|iPhone|iPad|Mac OS|Linux/) || [""])[0], (a.match(/Edg|OPR|Firefox|Chrome|Safari/) || [""])[0].replace("Edg", "Edge").replace("OPR", "Opera")].filter(Boolean).join(", ");
+function drawLog(){
+  const el = $id("llist"); if (!el) return;
+  const rows = logList.filter(e => !logOnly || /prihlásen/i.test(e.h));
+  el.innerHTML = rows.length ? rows.map(e => `<div style="padding:.55rem 0;border-bottom:1px solid rgba(128,128,128,.25);overflow-wrap:anywhere"><b>${esc(e.h)}</b> · ${esc(e.b)}<br>${e.d ? `<span>${esc(e.d)}</span><br>` : ""}<small>${esc(new Date(e.t).toLocaleString(lang === "sk" ? "sk-SK" : "en-GB"))}${e.u ? ` · ${ta("lName")}: ${esc(e.u)}` : ""} · ${esc([e.c, e.m, e.ip, devTxt(e.a || "")].filter(Boolean).join(" · "))}</small></div>`).join("") : `<p>${ta("lEmpty")}</p>`;
+}
+async function loadLog(){
+  try { logList = (await wApi("/api/log")).log; drawLog(); }
+  catch(e){ const el = $id("llist"); if (el) el.textContent = failMsg(e); }
+}
+$id("admin").addEventListener("click", e => {
+  const b = e.target.closest("button[data-l]"); if (!b) return;
+  if (b.dataset.l === "reload") return loadLog();
+  logOnly = b.dataset.l === "login"; drawLog();
+});
 
 /* ---------- smerovanie: #mod/<id> = detail, #admin = admin, inak zoznam ---------- */
 function route(){

@@ -241,7 +241,7 @@ nav a.on{color:#fff;background:var(--s2)}
 #news{max-width:var(--w);margin:0 auto;padding:0 1.2rem 3rem}
 #news .nin{padding:2rem 2.2rem;border:1px solid rgba(var(--acc2r),.35);border-radius:24px;background:radial-gradient(500px 220px at 0% 0%,rgba(var(--accr),.3),transparent 70%),var(--s1)}
 #news h2{margin:.9rem 0 .4rem;font:700 1.6rem var(--hf);letter-spacing:-.02em}
-#news p{color:var(--muted);max-width:620px;margin:0 0 1.2rem}
+#news p{color:var(--muted);max-width:620px;margin:0 0 1.2rem}#news .md{margin:0 0 1.2rem;max-width:680px}#news .md p{margin:.5rem 0;color:var(--muted)}#news .md ul,#news .md ol{color:var(--muted);padding-left:1.3rem;margin:.5rem 0}#news .md li{margin:.25rem 0}
 #downloady h2{display:inline-block;background:linear-gradient(120deg,#fff,var(--purple2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;padding:.9rem 1.1rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,var(--s1),#0f0f16)}
 .dlrow .dn{flex:1;min-width:11rem}.dlrow .dn a{color:inherit;font-weight:600;text-decoration:none}.dlrow .dn a:hover{color:var(--purple2)}
@@ -271,7 +271,7 @@ nav a.on{color:#fff;background:var(--s2)}
   <div class="htxt">
     <span class="kick">Minecraft · ETS2</span>
     <h1 data-ih="hero"></h1>
-    <p data-i="heroP"></p>
+    <p data-ih="heroP"></p>
     <a class="cta" href="#mody" data-i="cta"></a>
   </div>
   <div class="hviz" aria-hidden="true"><div class="orb"></div><div class="hc c1">⛏️ Minecraft</div><div class="hc c2">🚛 ETS2</div><div class="hc c3">.jar · .scs</div></div>
@@ -280,7 +280,7 @@ nav a.on{color:#fff;background:var(--s2)}
 <div id="news" hidden><div class="nin">
   <span class="kick" id="newsK"></span>
   <h2 id="newsT"></h2>
-  <p id="newsB"></p>
+  <div id="newsB" class="md"></div>
   <a class="cta" id="newsA" href="#mody"></a>
 </div></div>
 
@@ -595,7 +595,9 @@ function renderNews(){
   box.hidden = !(S.news_on && title); if (box.hidden) return;
   document.getElementById("newsK").textContent = t(rel ? "newsKickRel" : "newsKick");
   document.getElementById("newsT").textContent = title;
-  document.getElementById("newsB").textContent = S["newsP_" + lang] || S.newsP_en || S.newsP_sk || t(rel ? "newsPRel" : "newsP");
+  const nb = document.getElementById("newsB");
+  nb.innerHTML = mdToHtml(S["newsP_" + lang] || S.newsP_en || S.newsP_sk || t(rel ? "newsPRel" : "newsP"));
+  fixMd(nb, location.href);
   const a = document.getElementById("newsA"); a.style.display = m ? "" : "none";
   if (m) { a.href = "#mod/" + m.id; a.textContent = t(rel ? "newsGoRel" : "newsGo"); }
 }
@@ -851,7 +853,7 @@ function discordHtml(){
 function siteHtml(){
   const S = SETTINGS || {}, v = k => esc(S[k] || "");
   const pair = (k, lab, ph, ta_) => ["sk", "en"].map(l => `<label for="st_${k}_${l}">${lab} (${l.toUpperCase()})</label>` +
-    (ta_ ? `<textarea id="st_${k}_${l}" maxlength="600" placeholder="${esc(ph[l]||"")}">${v(k + "_" + l)}</textarea>` : `<input type="text" id="st_${k}_${l}" maxlength="200" value="${v(k + "_" + l)}" placeholder="${esc(ph[l]||"")}">`)).join("");
+    (ta_ ? `<textarea id="st_${k}_${l}" maxlength="${k==="newsP"?2500:600}" placeholder="${esc(ph[l]||"")}">${v(k + "_" + l)}</textarea>` : `<input type="text" id="st_${k}_${l}" maxlength="200" value="${v(k + "_" + l)}" placeholder="${esc(ph[l]||"")}">`)).join("");
   return `<div class="acard"><h3>📢 ${ta("stBanner")}</h3><p>${ta("stBannerP")}</p>
       <label class="chk"><input type="checkbox" id="st_banner_on"${S.banner_on ? " checked" : ""}> ${ta("stBannerOn")}</label>
       ${pair("banner", ta("stText"), {sk:"Nová verzia TV Radio je vonku!", en:"New TV Radio version is out!"})}
@@ -1565,8 +1567,8 @@ async function delMod(i){
   } catch(err){ mStatus("err", failMsg(err)); }
 }
 
-Object.assign(TXA.sk, {stNews:"Oznam na úvodnej stránke", stNewsP:"Veľká karta na úvode, napr. o chystanom alebo vydanom update. Prázdne polia použijú predvolený text. Keď mod vyjde, zmeň stav na Vyšlo, a keď ho už nechceš, odškrtni Zobraziť oznam.", stNewsOn:"Zobraziť oznam", stNewsType:"Stav", stNewsSoon:"🔜 Pripravuje sa", stNewsRel:"🎉 Vyšlo", stNewsMod:"Mod", stNewsNone:"— žiadny —", stNewsTitle:"Vlastný nadpis (nepovinné)", stNewsText:"Vlastný text (nepovinné)"});
-Object.assign(TXA.en, {stNews:"Notice on the home page", stNewsP:"A large card on the home page, e.g. about an upcoming or released update. Empty fields use the default text. When the mod is out, set the status to Released, and untick Show the notice when you no longer want it.", stNewsOn:"Show the notice", stNewsType:"Status", stNewsSoon:"🔜 Coming soon", stNewsRel:"🎉 Released", stNewsMod:"Mod", stNewsNone:"— none —", stNewsTitle:"Custom title (optional)", stNewsText:"Custom text (optional)"});
+Object.assign(TXA.sk, {stNews:"Oznam na úvodnej stránke", stNewsP:"Veľká karta na úvode, napr. o chystanom alebo vydanom update. Prázdne polia použijú predvolený text. Keď mod vyjde, zmeň stav na Vyšlo, a keď ho už nechceš, odškrtni Zobraziť oznam.", stNewsOn:"Zobraziť oznam", stNewsType:"Stav", stNewsSoon:"🔜 Pripravuje sa", stNewsRel:"🎉 Vyšlo", stNewsMod:"Mod", stNewsNone:"— žiadny —", stNewsTitle:"Vlastný nadpis (nepovinné)", stNewsText:"Vlastný text (nepovinné, podporuje Markdown)"});
+Object.assign(TXA.en, {stNews:"Notice on the home page", stNewsP:"A large card on the home page, e.g. about an upcoming or released update. Empty fields use the default text. When the mod is out, set the status to Released, and untick Show the notice when you no longer want it.", stNewsOn:"Show the notice", stNewsType:"Status", stNewsSoon:"🔜 Coming soon", stNewsRel:"🎉 Released", stNewsMod:"Mod", stNewsNone:"— none —", stNewsTitle:"Custom title (optional)", stNewsText:"Custom text (optional, supports Markdown)"});
 /* ---------- admin: Downloady (verejné súbory, napr. .exe) ---------- */
 Object.assign(TXA.sk, {t_dls:"Downloady", p_dls:"Súbory na stránke Downloady, ktoré si môže stiahnuť ktokoľvek. Max. 200 MB na súbor.", dName:"Názov (nepovinné, inak názov súboru)", dDesc:"Krátky popis (nepovinné)", dPick:"Vybrať súbor a nahrať", dEmpty:"Zatiaľ žiadne súbory.", dDel:"Zmazať", dLeg:"Legacy (zastarané, ostane na stiahnutie s upozornením)", dLegOn:"Do legacy", dLegOff:"Z legacy", dAsk:"Naozaj zmazať"});
 Object.assign(TXA.en, {t_dls:"Downloads", p_dls:"Files on the Downloads page that anyone can download. Max 200 MB per file.", dName:"Name (optional, defaults to the file name)", dDesc:"Short description (optional)", dPick:"Choose a file and upload", dEmpty:"No files yet.", dDel:"Delete", dLeg:"Legacy (outdated, stays downloadable with a warning)", dLegOn:"Make legacy", dLegOff:"Remove legacy", dAsk:"Really delete"});
@@ -1905,7 +1907,7 @@ function applySettings(){
   const S = SETTINGS || {}, hl = x => esc(x).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
   for (const l of ["sk", "en"]) {
     TX[l].hero = S["hero_" + l] ? hl(S["hero_" + l]) : HEROD[l];
-    TX[l].heroP = S["heroP_" + l] || TXDEF[l].heroP;
+    TX[l].heroP = S["heroP_" + l] ? mdToHtml(S["heroP_" + l]).replace(/^<p>|<\/p>\s*$/g, "") : TXDEF[l].heroP;
     TX[l].foot = S["foot_" + l] || TXDEF[l].foot;
   }
   document.querySelector(".dcbtn").href = /^https?:\/\//i.test(S.discord || "") ? S.discord : B.discord;

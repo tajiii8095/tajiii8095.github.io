@@ -68,7 +68,7 @@ table{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.85rem}th,t
 footer{color:var(--muted);text-align:center;padding:1.5rem 1rem 2.2rem;font-size:.85rem;border-top:1px solid var(--line)}.adm{text-decoration:none;opacity:.35;margin-left:.6rem}.adm:hover{opacity:1}
 /* detail: dva stĺpce */
 #detail{display:none;max-width:var(--w);margin:0 auto;padding:1rem 1.2rem 4rem}body.detail-open #detail{display:block}
-body.detail-open .hero,body.detail-open #mody,body.detail-open .about{display:none}
+body.detail-open .hero,body.detail-open #mody,body.detail-open .about,body.detail-open #news,body.detail-open #downloady{display:none}
 .back{display:inline-block;margin-bottom:1.2rem;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font-weight:600;font-size:.9rem;text-decoration:none}.back:hover{border-color:var(--purple2);color:var(--purple2)}
 #dbody{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:2rem;align-items:start}
 #dbody>*{grid-column:1}#dbody>.dhead{grid-column:1/-1}
@@ -122,7 +122,7 @@ body.admin-open .banner{display:none!important}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.agrid2{grid-template-columns:1fr}}
 @media(max-width:860px){.apanel{grid-template-columns:1fr}.anav{position:static;flex-direction:row;overflow-x:auto;padding:.5rem}.ame,.asep{display:none}.tab{width:auto;white-space:nowrap;flex:0 0 auto}.tab .cnt{display:none}
   .mrow{grid-template-columns:52px minmax(0,1fr)}.mimg{width:52px;height:38px}.mact{grid-column:1/-1;justify-content:flex-start}}
-body.admin-open .hero,body.admin-open #mody,body.admin-open .about,body.admin-open #detail{display:none}
+body.admin-open .hero,body.admin-open #mody,body.admin-open .about,body.admin-open #detail,body.admin-open #news,body.admin-open #downloady{display:none}
 #admin h1{margin:.2rem 0 1.2rem;font:700 clamp(1.6rem,4.5vw,2.3rem) var(--hf);letter-spacing:-.03em}
 .acard{border:1px solid var(--line);border-radius:22px;padding:1.4rem;margin-bottom:1.2rem;background:var(--s1)}
 .acard h3{margin:0 0 .3rem;font:700 1.15rem var(--hf)}.acard p{color:var(--muted);font-size:.92rem;margin:.2rem 0 1rem}.acard label{display:block;font-weight:600;font-size:.9rem;margin:.9rem 0 .35rem}
@@ -147,7 +147,7 @@ body.admin-open .hero,body.admin-open #mody,body.admin-open .about,body.admin-op
 /* výber značky */
 #gate{display:none;max-width:900px;margin:0 auto;padding:4rem 1.2rem 5rem;text-align:center}
 body.gate-open #gate{display:block}
-body.gate-open .hero,body.gate-open #mody,body.gate-open .about,body.gate-open #detail,body.gate-open #admin{display:none!important}
+body.gate-open .hero,body.gate-open #mody,body.gate-open .about,body.gate-open #detail,body.gate-open #admin,body.gate-open #news,body.gate-open #downloady{display:none!important}
 body.gate-open nav a,body.gate-open footer .adm{display:none}
 #gate h1{margin:0 0 .6rem;font:700 clamp(2rem,5vw,3.2rem) var(--hf);letter-spacing:-.04em}
 .gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2rem}
@@ -232,12 +232,27 @@ footer{border-top-color:rgba(255,255,255,.06)}
 @media(max-width:1000px){.card{grid-column:span 6}.card:first-child{grid-column:1/-1}}
 @media(max-width:860px){.hero{padding:3.5rem 1.2rem 3rem}.card:first-child{flex-direction:column}.card:first-child .cimg{min-height:0;aspect-ratio:16/9;flex:none}.card:first-child .cbody{padding:1.1rem}.card:first-child h3{font-size:1.3rem}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.card,.card:first-child{grid-column:1/-1}.logo::before{display:none}}
+/* samostatné stránky */
+body:not([data-page="home"]) .hero,body:not([data-page="home"]) #news{display:none}
+body:not([data-page="mods"]) #mody{display:none}
+body:not([data-page="dl"]) #downloady{display:none}
+body:not([data-page="contact"]) .about{display:none}
+nav a.on{color:#fff;background:var(--s2)}
+#news{max-width:var(--w);margin:0 auto;padding:0 1.2rem 3rem}
+#news .nin{padding:2rem 2.2rem;border:1px solid rgba(var(--acc2r),.35);border-radius:24px;background:radial-gradient(500px 220px at 0% 0%,rgba(var(--accr),.3),transparent 70%),var(--s1)}
+#news h2{margin:.9rem 0 .4rem;font:700 1.6rem var(--hf);letter-spacing:-.02em}
+#news p{color:var(--muted);max-width:620px;margin:0 0 1.2rem}
+#downloady h2{display:inline-block;background:linear-gradient(120deg,#fff,var(--purple2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;padding:.9rem 1.1rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,var(--s1),#0f0f16)}
+.dlrow .dn{flex:1;min-width:11rem}.dlrow .dn a{color:inherit;font-weight:600;text-decoration:none}.dlrow .dn a:hover{color:var(--purple2)}
+.dlrow .dn small{display:block;color:var(--muted)}
+.dlrow .btn.ghostb{background:transparent;border:1px solid var(--line);color:var(--ink)}
 </style>
 </head>
-<body>
+<body data-page="home">
 <header><div class="bar">
   <a class="logo" href="#top">Tajiii<span>Mods</span></a>
-  <nav><a href="#top" data-i="home">Domov</a><a href="#mody" data-i="mods">Mody</a><a href="#kontakt" data-i="contact">Kontakt</a><a href="#" id="switchB" data-i="switchB"></a><span class="lang"><button data-l="sk">SK</button><button data-l="en">EN</button></span></nav>
+  <nav><a href="#top" data-i="home">Domov</a><a href="#mody" data-i="mods">Mody</a><a href="#downloady" data-i="dlPage">Downloady</a><a href="#kontakt" data-i="contact">Kontakt</a><a href="#" id="switchB" data-i="switchB"></a><span class="lang"><button data-l="sk">SK</button><button data-l="en">EN</button></span></nav>
 </div></header>
 
 <div class="banner" id="sitebanner" hidden></div>
@@ -258,6 +273,19 @@ footer{border-top-color:rgba(255,255,255,.06)}
   </div>
   <div class="hviz" aria-hidden="true"><div class="orb"></div><div class="hc c1">⛏️ Minecraft</div><div class="hc c2">🚛 ETS2</div><div class="hc c3">.jar · .scs</div></div>
 </div></div>
+
+<div id="news" hidden><div class="nin">
+  <span class="kick" id="newsK"></span>
+  <h2 id="newsT"></h2>
+  <p id="newsB"></p>
+  <a class="cta" id="newsA" href="#mody"></a>
+</div></div>
+
+<section id="downloady">
+  <h2 data-i="dlPage"></h2>
+  <p class="sub" data-i="dlSub"></p>
+  <div id="dlcontent"></div>
+</section>
 
 <section id="mody">
   <h2 data-i="mods"></h2>
@@ -358,7 +386,7 @@ const MODS = [
 /* ============================================================ */
 
 const TX = {
-  sk:{home:"Domov",mods:"Mody",contact:"Kontakt",
+  sk:{home:"Úvod",dlPage:"Downloady",dlSub:"Najnovšia verzia každého modu na jednom mieste. Staršie verzie nájdeš v detaile modu.",dlGet:"Stiahnuť",dlPick:"Vybrať verziu",newsKick:"🔜 Čoskoro",newsP:"Na novej verzii sa pracuje. Sleduj stránku a Discord server, napíšeme tam, keď bude hotová.",newsGo:"Pozrieť mod",newsKickRel:"🎉 Vyšlo",newsTitleRel:"Vyšiel nový update modu {m}!",newsPRel:"Nová verzia je už dostupná na stiahnutie.",newsGoRel:"Stiahnuť",newsTitle:"Pripravuje sa veľký update modu {m}",mods:"Mody",contact:"Kontakt",
       hero:"Mody pre <em>Minecraft</em><br>a <em>Euro Truck Simulator 2</em>",
       heroP:"Vlastné projekty, opravy a doplnky. Najnovšie verzie a archív všetkých starších vydaní na jednom mieste.",
       cta:"Prezrieť mody",sub:"Vyber hru a stiahni si najnovšiu verziu alebo niektorú zo starších v archíve.",all:"Všetko",
@@ -379,7 +407,7 @@ const TX = {
       admNote:"Stránka je verejná, ale bez správneho mena a hesla sa nikto nedostane dnu ani nič neodošle. Heslá, GitHub token aj webhook sú uložené mimo stránky.",
       admTokenHow:"Vytvoriť token"},
 
-  en:{home:"Home",mods:"Mods",contact:"Contact",
+  en:{home:"Home",dlPage:"Downloads",dlSub:"The latest version of every mod in one place. Older versions are in each mod's detail page.",dlGet:"Download",dlPick:"Choose version",newsKick:"🔜 Coming soon",newsP:"A new version is in the works. Follow the site and the Discord server, we will post there when it is ready.",newsGo:"View mod",newsKickRel:"🎉 Out now",newsTitleRel:"The new {m} update is out!",newsPRel:"The new version is available to download now.",newsGoRel:"Download",newsTitle:"A big update for the {m} mod is on the way",mods:"Mods",contact:"Contact",
       hero:"Mods for <em>Minecraft</em><br>and <em>Euro Truck Simulator 2</em>",
       heroP:"Original projects, fixes and add-ons. The latest versions and an archive of all older releases in one place.",
       cta:"Browse mods",sub:"Pick a game and download the latest version or any older one from the archive.",all:"All",
@@ -421,6 +449,7 @@ function applyLang(){
 }
 /* oznam navrchu stránky (admin > Stránka) */
 function updBanner(){
+  try { renderNews(); } catch(e){}
   const el = document.getElementById("sitebanner"); if (!el) return;
   const S = SETTINGS || {}, txt = S["banner_" + lang] || S.banner_en || S.banner_sk || "";
   el.hidden = !(S.banner_on && txt) || document.body.classList.contains("gate-open");
@@ -529,7 +558,35 @@ function render(f){
     html += `<div class="gh">${GAMES[g]}</div>` + (list.length ? `<div class="grid">${list.map(card).join("")}</div>` : `<p>${t("none")}</p>`);
   }
   document.getElementById("content").innerHTML = html;
+  renderDl(); renderNews();
 }
+function renderDl(){
+  const el = document.getElementById("dlcontent"); if (!el) return;
+  let html = "";
+  for (const g of Object.keys(GAMES)){
+    const list = MODS.filter(m => m.game === g); if (!list.length) continue;
+    html += `<div class="gh">${GAMES[g]}</div>` + list.map(m => {
+      const [latest] = m.versions || [];
+      const one = latest && (m.prefixes || []).length <= 1 && !(m.sharemods || []).length;
+      const meta = [m.mc, latest ? "v" + latest.v : "", latest && latest.date ? latest.date : ""].filter(Boolean).map(esc).join(" · ");
+      return `<div class="dlrow"><div class="dn"><a href="#mod/${esc(m.id)}">${esc(m.name)}</a><small>${meta}</small></div>`
+        + (one ? `<a class="btn" href="${esc(latest.url)}"${tgt(latest)}>⬇ ${t("dlGet")}</a>` : `<a class="btn ghostb" href="#mod/${esc(m.id)}">${t("dlPick")}</a>`) + `</div>`;
+    }).join("");
+  }
+  el.innerHTML = html || `<p>${t("none")}</p>`;
+}
+function renderNews(){
+  const box = document.getElementById("news"); if (!box) return;
+  const S = SETTINGS || {}, rel = S.news_type === "release", m = MODS.find(x => x.id === S.news_mod);
+  const title = S["news_" + lang] || S.news_en || S.news_sk || (m ? t(rel ? "newsTitleRel" : "newsTitle").replace("{m}", m.name) : "");
+  box.hidden = !(S.news_on && title); if (box.hidden) return;
+  document.getElementById("newsK").textContent = t(rel ? "newsKickRel" : "newsKick");
+  document.getElementById("newsT").textContent = title;
+  document.getElementById("newsB").textContent = S["newsP_" + lang] || S.newsP_en || S.newsP_sk || t(rel ? "newsPRel" : "newsP");
+  const a = document.getElementById("newsA"); a.style.display = m ? "" : "none";
+  if (m) { a.href = "#mod/" + m.id; a.textContent = t(rel ? "newsGoRel" : "newsGo"); }
+}
+
 
 let filter = "all";
 let curMod = null, galIdx = 0, readmeToken = 0;
@@ -784,6 +841,12 @@ function siteHtml(){
       <label class="chk"><input type="checkbox" id="st_banner_on"${S.banner_on ? " checked" : ""}> ${ta("stBannerOn")}</label>
       ${pair("banner", ta("stText"), {sk:"Nová verzia TV Radio je vonku!", en:"New TV Radio version is out!"})}
       <label for="st_banner_link">${ta("stLink")}</label><input type="text" id="st_banner_link" value="${v("banner_link")}" placeholder="https://…"></div>
+    <div class="acard"><h3>🔜 ${ta("stNews")}</h3><p>${ta("stNewsP")}</p>
+      <label class="chk"><input type="checkbox" id="st_news_on"${S.news_on ? " checked" : ""}> ${ta("stNewsOn")}</label>
+      <label for="st_news_type">${ta("stNewsType")}</label><select id="st_news_type"><option value="soon"${S.news_type !== "release" ? " selected" : ""}>${ta("stNewsSoon")}</option><option value="release"${S.news_type === "release" ? " selected" : ""}>${ta("stNewsRel")}</option></select>
+      <label for="st_news_mod">${ta("stNewsMod")}</label><select id="st_news_mod"><option value="">${ta("stNewsNone")}</option>${MODS.map(m => `<option value="${esc(m.id)}"${S.news_mod === m.id ? " selected" : ""}>${esc(m.name)}</option>`).join("")}</select>
+      ${pair("news", ta("stNewsTitle"), {sk:"", en:""})}
+      ${pair("newsP", ta("stNewsText"), {sk:"", en:""}, true)}</div>
     <div class="acard"><h3>🏠 ${ta("stHero")}</h3><p>${ta("stHeroP")}</p>
       ${pair("hero", ta("stTitle"), {sk:"Mody pre *Minecraft* a *ETS2*", en:"Mods for *Minecraft* and *ETS2*"})}
       ${pair("heroP", ta("stSub"), {sk:TXDEF.sk.heroP, en:TXDEF.en.heroP}, true)}</div>
@@ -795,8 +858,8 @@ function siteHtml(){
     <div class="astat" id="ststat"></div>`;
 }
 async function saveSettings(){
-  const g = id => ($id(id) || {}).value || "", o = {banner_on: $id("st_banner_on").checked, banner_link: g("st_banner_link").trim(), discord: g("st_discord").trim(), nick: g("st_nick").trim()};
-  for (const k of ["banner", "hero", "heroP", "foot"]) for (const l of ["sk", "en"]) o[k + "_" + l] = g(`st_${k}_${l}`).trim();
+  const g = id => ($id(id) || {}).value || "", o = {banner_on: $id("st_banner_on").checked, banner_link: g("st_banner_link").trim(), discord: g("st_discord").trim(), nick: g("st_nick").trim(), news_on: $id("st_news_on").checked, news_type: g("st_news_type"), news_mod: g("st_news_mod")};
+  for (const k of ["banner", "news", "newsP", "hero", "heroP", "foot"]) for (const l of ["sk", "en"]) o[k + "_" + l] = g(`st_${k}_${l}`).trim();
   for (const k of Object.keys(o)) if (o[k] === "" || o[k] === false) delete o[k];
   const st = $id("ststat"), btn = $id("stsave"); btn.disabled = true;
   try { await wApi("/api/data/settings", {method:"PUT", headers:{"Content-Type":"application/json"}, body: JSON.stringify(o)});
@@ -1486,6 +1549,8 @@ async function delMod(i){
   } catch(err){ mStatus("err", failMsg(err)); }
 }
 
+Object.assign(TXA.sk, {stNews:"Oznam na úvodnej stránke", stNewsP:"Veľká karta na úvode, napr. o chystanom alebo vydanom update. Prázdne polia použijú predvolený text. Keď mod vyjde, zmeň stav na Vyšlo, a keď ho už nechceš, odškrtni Zobraziť oznam.", stNewsOn:"Zobraziť oznam", stNewsType:"Stav", stNewsSoon:"🔜 Pripravuje sa", stNewsRel:"🎉 Vyšlo", stNewsMod:"Mod", stNewsNone:"— žiadny —", stNewsTitle:"Vlastný nadpis (nepovinné)", stNewsText:"Vlastný text (nepovinné)"});
+Object.assign(TXA.en, {stNews:"Notice on the home page", stNewsP:"A large card on the home page, e.g. about an upcoming or released update. Empty fields use the default text. When the mod is out, set the status to Released, and untick Show the notice when you no longer want it.", stNewsOn:"Show the notice", stNewsType:"Status", stNewsSoon:"🔜 Coming soon", stNewsRel:"🎉 Released", stNewsMod:"Mod", stNewsNone:"— none —", stNewsTitle:"Custom title (optional)", stNewsText:"Custom text (optional)"});
 /* ---------- admin: moje úložisko (súkromné, len pre prihláseného) ---------- */
 Object.assign(TXA.sk, {t_store:"Úložisko", p_store:"Tvoje súkromné súbory. Vidíš ich len ty po prihlásení.", sDrop:"Presuň sem súbory alebo klikni a vyber (max. 200 MB na súbor)", sEmpty:"Zatiaľ tu nič nie je. Nahraj prvý súbor.", sUp:"Nahrávam", sDown:"Sťahujem", sDone:"Hotovo", sBig:"Súbor je väčší ako 200 MB", sGet:"Stiahnuť", sDel:"Zmazať", sAsk:"Naozaj zmazať", sUsed:"Obsadené"});
 Object.assign(TXA.en, {t_store:"Storage", p_store:"Your private files. Only you can see them after signing in.", sDrop:"Drop files here or click to choose (max 200 MB per file)", sEmpty:"Nothing here yet. Upload your first file.", sUp:"Uploading", sDown:"Downloading", sDone:"Done", sBig:"File is larger than 200 MB", sGet:"Download", sDel:"Delete", sAsk:"Really delete", sUsed:"Used"});
@@ -1568,8 +1633,14 @@ $id("admin").addEventListener("click", e => {
 });
 
 /* ---------- smerovanie: #mod/<id> = detail, #admin = admin, inak zoznam ---------- */
+function setPage(h){
+  const p = h === "#mody" ? "mods" : h === "#downloady" ? "dl" : h === "#kontakt" ? "contact" : "home";
+  document.body.dataset.page = p;
+  document.querySelectorAll("header nav a[href^='#']").forEach(a => a.classList.toggle("on", (a.getAttribute("href") === "#top" ? "home" : a.getAttribute("href") === "#mody" ? "mods" : a.getAttribute("href") === "#downloady" ? "dl" : a.getAttribute("href") === "#kontakt" ? "contact" : "") === p));
+}
 function route(){
   const h = location.hash;
+  if (!h.startsWith("#mod/") && h !== "#admin" && !h.startsWith("#admin/")) setPage(h);
   if (h === "#admin" || h.startsWith("#admin/")) {
     const tb = h.split("/")[1]; adm.tab = TABS.some(x => x[0] === tb) ? tb : "dash";
     curMod = null;
@@ -1594,7 +1665,7 @@ function route(){
   }
   const was = document.body.classList.contains("detail-open");
   document.body.classList.remove("detail-open"); curMod = null; document.title = B.name;
-  if ((was || wasAdmin) && h.length > 1) { const el = document.getElementById(h.slice(1)); if (el) el.scrollIntoView(); }
+  window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 

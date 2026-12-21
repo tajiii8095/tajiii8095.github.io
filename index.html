@@ -247,7 +247,7 @@ nav a.on{color:#fff;background:var(--s2)}
 .dlrow .dn{flex:1;min-width:11rem}.dlrow .dn a{color:inherit;font-weight:600;text-decoration:none}.dlrow .dn a:hover{color:var(--purple2)}
 .dlrow .dn small{display:block;color:var(--muted)}
 .dlrow .btn.ghostb{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.dlrow.legacy{opacity:.85}
+.dlrow.legacy,.pk-row.legacy{opacity:.85}
 .lbadge{display:inline-block;margin-left:.5rem;padding:.1rem .5rem;border-radius:999px;border:1px solid #f59e0b;color:#f59e0b;font:700 .68rem Inter,sans-serif;letter-spacing:.08em;vertical-align:middle}
 .legnote{margin:0 0 1rem;padding:.8rem 1rem;border:1px solid rgba(245,158,11,.5);border-radius:14px;background:rgba(245,158,11,.1);color:#fbbf24}
 </style>
@@ -432,8 +432,8 @@ const TX = {
       admTokenHow:"Create a token"}
 };
 Object.assign(TX.sk,{view:"Zobraziť mod"});Object.assign(TX.en,{view:"View mod"});
-Object.assign(TX.sk,{pickTitle:"Stiahnuť manuálne",pickGame:"Verzia hry",pickLoader:"Loader",pickNone:"Pre túto kombináciu zatiaľ nie je žiadny súbor.",pickLatest:"Najnovšia"});
-Object.assign(TX.en,{pickTitle:"Download manually",pickGame:"Game version",pickLoader:"Loader",pickNone:"No file for this combination yet.",pickLatest:"Latest"});
+Object.assign(TX.sk,{legNote:"⚠️ Verzie označené LEGACY sú zastarané (outdated) a už nie sú použiteľné. Ostávajú tu len ako archív a na bežné používanie ich nepoužívaj.",pickTitle:"Stiahnuť manuálne",pickGame:"Verzia hry",pickLoader:"Loader",pickNone:"Pre túto kombináciu zatiaľ nie je žiadny súbor.",pickLatest:"Najnovšia"});
+Object.assign(TX.en,{legNote:"⚠️ Versions marked LEGACY are outdated and no longer usable. They are kept here as an archive only, so do not use them for normal play.",pickTitle:"Download manually",pickGame:"Game version",pickLoader:"Loader",pickNone:"No file for this combination yet.",pickLatest:"Latest"});
 Object.assign(TX.sk,{gateT:"Vyber si značku",gateP:"Dvaja tvorcovia, dve oddelené stránky s modmi. Vyber, ktorú chceš otvoriť.",gateGo:"Otvoriť",switchB:"Zmeniť značku"});
 Object.assign(TX.en,{gateT:"Choose a brand",gateP:"Two creators, two separate mod pages. Pick the one you want to open.",gateGo:"Open",switchB:"Switch brand"});
 const TXDEF = {sk:{heroP:TX.sk.heroP, foot:TX.sk.foot}, en:{heroP:TX.en.heroP, foot:TX.en.foot}};
@@ -512,7 +512,7 @@ async function loadVersions(){
   for (const m of MODS) m.versions = [];
   /* súbory nahraté do Workera (admin panel) */
   for (const m of MODS) for (const f of m.files||[])
-    m.versions.push({file:f.name, v:verOf(f.name), date:f.date||"", note:"", url:asset(f.path), dc:(f.dc0||0) + (COUNTS[f.path]||0), kv:true});
+    m.versions.push({file:f.name, v:verOf(f.name), date:f.date||"", note:"", url:asset(f.path), dc:(f.dc0||0) + (COUNTS[f.path]||0), kv:true, legacy:!!f.legacy});
   if (SRC === "gh") try {   // GitHub Releases sa čítajú len pred prenosom do Workera
     for (const a of await getReleases()){
       {
@@ -690,7 +690,8 @@ function pickerHtml(m){
       <label>${t("pickGame")}<select data-pk="game">${games.map(g=>`<option value="${esc(g)}"${g===pk.game?" selected":""}>${esc(g)}</option>`).join("")}</select></label>
       <label>${t("pickLoader")}<select data-pk="loader">${loaders.map(l=>`<option value="${esc(l)}"${l===pk.loader?" selected":""}>${esc(ln(l))}</option>`).join("")}</select></label>
     </div>`
-    + (rows.length ? rows.map((f,i)=>`<div class="pk-row"><div><b>${esc(f.v)}</b>${i===0?`<span class="tag">${t("pickLatest")}</span>`:""}
+    + (rows.some(f=>f.legacy) ? `<p class="legnote">${t("legNote")}</p>` : "")
+    + (rows.length ? rows.map((f,i)=>`<div class="pk-row${f.legacy?" legacy":""}"><div><b>${esc(f.v)}</b>${f.legacy?`<span class="lbadge">LEGACY</span>`:(i===rows.findIndex(x=>!x.legacy)?`<span class="tag">${t("pickLatest")}</span>`:"")}
         <small>${esc(f.file||"")}${f.date?` · ${esc(f.date)}`:""}${f.dc!==undefined?` · ⬇ ${f.dc.toLocaleString(lang==="sk"?"sk-SK":"en-US")}`:""}</small></div>
         <a class="btn" href="${esc(f.url)}">${t("dl")}</a></div>`).join("") : `<p class="pk-none">${t("pickNone")}</p>`)
     + `</div>`;
@@ -704,7 +705,7 @@ function renderDetail(m){
     : `<span class="btn" style="opacity:.5">${t("na")}</span>`;
   document.getElementById("dbody").innerHTML =
     `<div class="dhead"><div><h1>${esc(m.name)}</h1>
-       <div class="tags"><span class="tag dark">${esc(m.mc)}</span>${latest?`<span class="tag">v${esc(latest.v)}</span>`:""}${latest&&latest.date?`<span class="tag">${esc(latest.date)}</span>`:""}${dlTag(m)}</div>
+       <div class="tags"><span class="tag dark">${esc(m.mc)}</span>${latest?`<span class="tag">v${esc(latest.v)}</span>`:""}${latest&&latest.legacy?`<span class="lbadge">LEGACY</span>`:""}${latest&&latest.date?`<span class="tag">${esc(latest.date)}</span>`:""}${dlTag(m)}</div>
        <p class="sub" style="margin:0">${esc(m.desc[lang])}</p></div>
      <div class="dl-box">${dl}</div></div>`
     + `<div id="pkbox">${(m.sharemods||[]).length ? smListHtml(m) : pickerHtml(m)}</div>`
@@ -1053,6 +1054,7 @@ $id("admin").addEventListener("click", e => {
   else if (a === "stsave") saveSettings();
   else if (a === "bexp") saveBlob(new Blob([JSON.stringify(backupObj(), null, 2) + "\n"], {type: "application/json"}), `${BID || "tajiii"}-zaloha-${stamp()}.json`);
   else if (a === "ball") zipAll(b);
+  else if (a === "fleg") { const e = adm.edit, f = e && e.files.find(x => x.path === b.dataset.p); if (f) { f.legacy = !f.legacy; $id("m_flist").innerHTML = filesHtml(); } }
   else if (a === "fdel") { const e = adm.edit; if (e) { e.delFiles.push(b.dataset.p); e.files = e.files.filter(x => x.path !== b.dataset.p); $id("m_flist").innerHTML = filesHtml(); } }
   else if (a === "fdelnew") { const e = adm.edit; if (e) { e.newFiles.splice(+b.dataset.i, 1); $id("m_flist").innerHTML = filesHtml(); } }
   else if (a === "cadd") addCat();
@@ -1229,7 +1231,7 @@ const prevSrc = u => (u && adm.prev && adm.prev[u]) || asset(u) || "";
 const cleanMod = m => ({id:m.id, game:m.game, name:m.name,
   desc:{sk:(m.desc&&m.desc.sk)||(m.desc&&m.desc.en)||"", en:(m.desc&&m.desc.en)||(m.desc&&m.desc.sk)||""},
   icon:m.icon||"", notes:m.notes||"", hidden:!!m.hidden, updated:m.updated||"", prefixes:(m.prefixes||[]).filter(x=>x&&x.p).map(x=>({p:String(x.p).toLowerCase(),loader:x.loader||""})), mc:m.mc||"", prefix:(m.prefix||m.id||"").toLowerCase(), zaloha:m.zaloha||[],
-  files:(m.files||[]).filter(x=>x&&x.path).map(x=>({name:String(x.name||baseName(x.path)), path:String(x.path), date:x.date||"", size:+x.size||0, dc0:+x.dc0||0})), sharemods:(m.sharemods||[]).filter(x=>x&&x.url).map(x=>({v:String(x.v||""),url:String(x.url),date:x.date||""})), readme:m.readme||{},
+  files:(m.files||[]).filter(x=>x&&x.path).map(x=>({name:String(x.name||baseName(x.path)), path:String(x.path), date:x.date||"", size:+x.size||0, dc0:+x.dc0||0, ...(x.legacy ? {legacy:true} : {})})), sharemods:(m.sharemods||[]).filter(x=>x&&x.url).map(x=>({v:String(x.v||""),url:String(x.url),date:x.date||""})), readme:m.readme||{},
   gallery:(m.gallery||[]).filter(g=>g&&g.src).map(g=>({src:g.src, cap:{sk:(g.cap&&g.cap.sk)||"", en:(g.cap&&g.cap.en)||""}}))});
 
 const b64 = s => { let bin=""; new TextEncoder().encode(s).forEach(c => bin += String.fromCharCode(c)); return btoa(bin); };
@@ -1382,7 +1384,7 @@ const fmtSize = n => n ? (n >= 1048576 ? (n/1048576).toFixed(1) + " MB" : Math.m
 function filesHtml(){
   const e = adm.edit; if (!e) return "";
   const row = (name, info, btn) => `<div class="grow" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><div class="gform"><span class="gtag" style="color:var(--ink)">📦 ${esc(name)}</span><small class="hint" style="margin:0">${esc(info)}</small></div><div class="gbtn">${btn}</div></div>`;
-  return (e.files||[]).map(f => row(f.name, [fmtSize(f.size), f.date].filter(Boolean).join(" · "), `<button type="button" class="abtn ghost" data-a="fdel" data-p="${esc(f.path)}" aria-label="Delete">✕</button>`)).join("")
+  return (e.files||[]).map(f => row(f.name + (f.legacy ? " · LEGACY" : ""), [fmtSize(f.size), f.date].filter(Boolean).join(" · "), `<button type="button" class="abtn ghost" data-a="fleg" data-p="${esc(f.path)}">${f.legacy ? "↩ Legacy" : "Legacy"}</button><button type="button" class="abtn ghost" data-a="fdel" data-p="${esc(f.path)}" aria-label="Delete">✕</button>`)).join("")
     + (e.newFiles||[]).map((f,i) => row(safeName(f.name), `${fmtSize(f.size)} · ⬆ ${tm("fWill")}`, `<button type="button" class="abtn ghost" data-a="fdelnew" data-i="${i}" aria-label="Delete">✕</button>`)).join("");
 }
 function addModFiles(files){

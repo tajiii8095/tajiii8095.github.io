@@ -365,12 +365,12 @@ document.documentElement.classList.toggle("brand-firiii", BID === "firiii");
 
 const MODS = [
   {id:"tv-radio", game:"minecraft", name:"TV Radio",
-   desc:{sk:"Rádio a televízne vysielanie v Minecrafte pre Fabric aj NeoForge: vysielače, veže, antény a televízory.",en:"Radio and TV broadcasting in Minecraft for Fabric and NeoForge: transmitters, towers, antennas and televisions."},
-   mc:"Fabric / NeoForge 26.2",
+   desc:{sk:"Rádio a televízne vysielanie v Minecrafte (univerzálna verzia): vysielače, veže, antény a televízory.",en:"Radio and TV broadcasting in Minecraft (universal version): transmitters, towers, antennas and televisions."},
+   mc:"Universal 26.2",
    icon:"mods/tv-radio/icon-banner-tv-radio.png",   // jedna profilovka (náhľad na karte)
    prefix:"tv-radio-mod",
    // súbory pre každý loader: názov súboru musí začínať týmto prefixom (napr. tv-radio-neoforge-6.3.8-mc26.2.jar)
-   prefixes:[{p:"tv-radio-mod",loader:"fabric"},{p:"tv-radio-neoforge",loader:"neoforge"}],
+   prefixes:[{p:"tv-radio-mod",loader:"universal"},{p:"tv-radio-neoforge",loader:"universal"}],
    zaloha:["https://github.com/tajiii8095/tajiii8095.github.io/releases/download/tvradio/tv-radio-mod-6.2.2.jar"],
    readme:{sk:"mods/tv-radio/README.sk.md", en:"mods/tv-radio/README.md"},
    gallery:[
@@ -474,9 +474,9 @@ function setCats(list){
 setCats(DEFAULT_CATS[BID || "tajiii"]);
 const stripMc = n => String(n).replace(/[-_+.]?mc[-_]?\d+(?:\.\d+)+/ig,"").replace(/\+\d+(?:\.\d+)+(?=[-_.+]|$)/g,"");
 const verOf = n => (stripMc(n).match(/(\d+(?:\.\d+)+)/)||[,"?"])[1];
-const LOADERS = {fabric:"Fabric", neoforge:"NeoForge", forge:"Forge", quilt:"Quilt"};
+const LOADERS = {universal:"Universal", fabric:"Fabric", neoforge:"NeoForge", forge:"Forge", quilt:"Quilt"};
 const loaderOf = (name, m) => { const s=(String(name)+" "+m.mc).toLowerCase();
-  for (const k of ["neoforge","fabric","quilt","forge"]) if (s.includes(k)) return k; return "other"; };
+  for (const k of ["universal","neoforge","fabric","quilt","forge"]) if (s.includes(k)) return k; return "other"; };
 const gameOf = (name, m) => { const a=String(name).match(/mc[-_]?(\d+(?:\.\d+)+)/i)||String(name).match(/\+(\d+(?:\.\d+)+)/);
   if (a) return a[1]; const b=String(m.mc).match(/(\d+(?:\.\d+)+)/); return b?b[1]:"?"; };
 const prefList = m => (m.prefixes&&m.prefixes.length) ? m.prefixes.map(x=>x.p) : [m.prefix];
@@ -690,7 +690,7 @@ function pickerHtml(m){
   return `<div class="picker"><h4>${t("pickTitle")}</h4>
     <div class="pk-sel">
       <label>${t("pickGame")}<select data-pk="game">${games.map(g=>`<option value="${esc(g)}"${g===pk.game?" selected":""}>${esc(g)}</option>`).join("")}</select></label>
-      <label>${t("pickLoader")}<select data-pk="loader">${loaders.map(l=>`<option value="${esc(l)}"${l===pk.loader?" selected":""}>${esc(ln(l))}</option>`).join("")}</select></label>
+      ${loaders.length>1?`<label>${t("pickLoader")}<select data-pk="loader">${loaders.map(l=>`<option value="${esc(l)}"${l===pk.loader?" selected":""}>${esc(ln(l))}</option>`).join("")}</select></label>`:""}
     </div>`
     + (rows.some(f=>f.legacy) ? `<p class="legnote">${t("legNote")}</p>` : "")
     + (rows.length ? rows.map((f,i)=>`<div class="pk-row${f.legacy?" legacy":""}"><div><b>${esc(f.v)}</b>${f.legacy?`<span class="lbadge">LEGACY</span>`:(i===rows.findIndex(x=>!x.legacy)?`<span class="tag">${t("pickLatest")}</span>`:"")}
@@ -1859,6 +1859,12 @@ function applyMerge(list){
     list.splice(Math.min(at,list.length), 0, merged);
   }
   list.forEach(m => { if (!m.icon && (m.prefixes||[]).length > 1) m.icon = MERGED_BUILTIN.icon; });
+  /* už nie je rozdelenie na Fabric / NeoForge: všetko je jedna univerzálna verzia (aj keď to mods.json ešte uvádza inak) */
+  list.forEach(m => { if (isTvRadio(m)) {
+    m.prefixes = (m.prefixes||[]).map(x => Object.assign({}, x, {loader:"universal"}));
+    m.mc = String(m.mc||"").replace(/Fabric\s*\/\s*NeoForge/i, "Universal");
+    if (m.desc) for (const k of Object.keys(m.desc)) m.desc[k] = String(m.desc[k]).replace(/pre Fabric aj NeoForge/, "(univerzálna verzia)").replace(/for Fabric and NeoForge/, "(universal version)");
+  } });
   /* anglický popis modu TV Radio je vždy súbor zo zoznamu vyššie (mods/tv-radio/README.md), aj keď mods.json ešte uvádza iný súbor */
   list.forEach(m => { if (isTvRadio(m)) m.readme = Object.assign({}, m.readme, {en: MERGED_BUILTIN.readme.en}); });
   return list;

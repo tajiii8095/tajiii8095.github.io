@@ -575,21 +575,10 @@ function renderDl(){
   const el = document.getElementById("dlcontent"); if (!el) return;
   const nf2 = n => n < 1048576 ? Math.ceil(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB";
   const row = f => `<div class="dlrow${f.l ? " legacy" : ""}"><div class="dn"><b>${esc(f.n)}</b>${f.l ? `<span class="lbadge">LEGACY</span>` : ""}${f.x ? `<small>${esc(f.x)}</small>` : ""}<small>${esc([f.f, nf2(f.s), f.d].join(" · "))}</small></div>`
-    + (f.p > 1 ? `<button class="btn" data-dlid="${esc(f.id)}">⬇ ${t("dlGet")}</button>` : `<a class="btn" href="${WORKER}/dl/${BID || "tajiii"}/${esc(f.id)}/0" download="${esc(f.f)}">⬇ ${t("dlGet")}</a>`) + `</div>`;
+    + `<a class="btn" href="${WORKER}/dl/${BID || "tajiii"}/${esc(f.id)}/${f.p > 1 ? "all" : "0"}" download="${esc(f.f)}">⬇ ${t("dlGet")}</a></div>`;
   const cur = DLS.filter(f => !f.l), old = DLS.filter(f => f.l);
   el.innerHTML = DLS.length ? cur.map(row).join("") + (old.length ? `<div class="gh">${t("dlLegacy")}</div><p class="legnote">${t("dlLegacyNote")}</p>` + old.map(row).join("") : "") : `<p>${t("dlEmpty")}</p>`;
 }
-document.getElementById("downloady").addEventListener("click", async e => {
-  const b = e.target.closest("button[data-dlid]"); if (!b) return;
-  const f = DLS.find(x => x.id === b.dataset.dlid); if (!f) return;
-  const txt = b.textContent; b.disabled = true; const bufs = [];
-  try {
-    for (let i = 0; i < f.p; i++) { b.textContent = `${t("dlWait")} ${i + 1}/${f.p}…`;
-      const r = await fetch(`${WORKER}/dl/${BID || "tajiii"}/${f.id}/${i}`); if (!r.ok) throw new Error(r.status); bufs.push(await r.blob()); }
-    saveBlob(new Blob(bufs), f.f);
-  } catch(err){ alert(String(err.message || err)); }
-  b.disabled = false; b.textContent = txt;
-});
 function renderNews(){
   const box = document.getElementById("news"); if (!box) return;
   const S = SETTINGS || {}, rel = S.news_type === "release", m = MODS.find(x => x.id === S.news_mod);

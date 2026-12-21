@@ -342,6 +342,7 @@ const WORKER = "https://prihlasovanie.taii.workers.dev";   // URL Cloudflare Wor
    Kým tam ešte nič nie je (pred prenosom v admin paneli), stránka číta staré súbory z GitHubu. */
 let SRC = "gh";      // "kv" = dáta z Workera, "gh" = staré súbory v repozitári
 let RATES = {};      // priemerné hodnotenia modov z Workera: {id: {a, n}}
+let HKEYS = {};      // podpisy na stiahnutie skrytých súborov (dostane ich len prihlásený admin)
 let COUNTS = {};     // počty stiahnutí súborov uložených vo Workeri
 let SETTINGS = {};   // texty stránky z admin panelu (sekcia Stránka)
 
@@ -512,7 +513,7 @@ async function loadVersions(){
   for (const m of MODS) m.versions = [];
   /* súbory nahraté do Workera (admin panel) */
   for (const m of MODS) for (const f of m.files||[])
-    m.versions.push({file:f.name, v:verOf(f.name), date:f.date||"", note:"", url:asset(f.path), dc:(f.dc0||0) + (COUNTS[f.path]||0), kv:true, legacy:!!f.legacy});
+    m.versions.push({file:f.name, v:verOf(f.name), date:f.date||"", note:"", url:asset(f.path) + (HKEYS[f.path] ? "?k=" + HKEYS[f.path] : ""), hidden:!!f.hidden, dc:(f.dc0||0) + (COUNTS[f.path]||0), kv:true, legacy:!!f.legacy});
   if (SRC === "gh") try {   // GitHub Releases sa čítajú len pred prenosom do Workera
     for (const a of await getReleases()){
       {
@@ -521,8 +522,9 @@ async function loadVersions(){
       }
     }
   } catch(e){}
+  if (!adm.token) for (const m of MODS) m.versions = m.versions.filter(x => !x.hidden);
   for (const m of MODS){
-    if ((m.sharemods||[]).length) m.versions = m.sharemods.map(x => ({file:"", v:(String(x.v).match(/\d+(?:\.\d+)*/)||[String(x.v)])[0], date:x.date||"", note:"", url:x.url, sm:true}));
+    if ((m.sharemods||[]).length) m.versions = m.sharemods.filter(x => adm.token || !x.hidden).map(x => ({file:"", v:(String(x.v).match(/\d+(?:\.\d+)*/)||[String(x.v)])[0], date:x.date||"", note:"", url:x.url, sm:true, hidden:!!x.hidden}));
     if (!m.versions.length && SRC === "gh") m.versions = (m.zaloha||[]).map(u=>({file:baseName(u), v:verOf(u), date:"", note:"", url:u}));
     for (const x of m.versions){ x.loader = prefLoader(m, x.file||"") || loaderOf(x.file||"", m); x.mc = gameOf(x.file||"", m); }
     m.versions.sort((a,b)=>cmp(a.v,b.v));
@@ -535,7 +537,7 @@ const smTag = x => x && x.sm ? `<span class="tag">ShareMods</span>` : "";
 function smListHtml(m){
   const rows = m.versions || [];
   return `<div class="picker"><h4>${t("smTitle")}</h4>`
-    + rows.map((f,i)=>`<div class="pk-row"><div><b>${esc(f.v)}</b>${i===0?`<span class="tag">${t("pickLatest")}</span>`:""}${f.date?`<small>${esc(f.date)}</small>`:""}</div>
+    + rows.map((f,i)=>`<div class="pk-row"><div><b>${esc(f.v)}</b>${f.hidden?`<span class="lbadge">🙈 ${lang==="sk"?"SKRYTÉ":"HIDDEN"}</span>`:(i===rows.findIndex(x=>!x.hidden)?`<span class="tag">${t("pickLatest")}</span>`:"")}${f.date?`<small>${esc(f.date)}</small>`:""}</div>
         <a class="btn" href="${esc(f.url)}"${tgt(f)}>${t("dl")}</a></div>`).join("") + `</div>`;
 }
 const dlTag = m => m.downloads==null ? "" : `<span class="tag" title="${t("dlTotal")}">⬇ ${m.downloads.toLocaleString(lang==="sk"?"sk-SK":"en-US")}</span>`;
@@ -544,7 +546,7 @@ function thumbOf(m){ const g=(m.gallery||[])[0], src=m.icon||(g&&g.src);
   return src ? `<img loading="lazy" src="${esc(src)}" alt="${esc(m.name)}">` : "⬡"; }
 
 function card(m){
-  const [latest] = m.versions;
+  const latest = m.versions.find(x => !x.hidden) || m.versions[0];
   const cat = GAMES[m.game] ? plain(GAMES[m.game]) : "";
   const meta = [m.mc, latest ? "v" + latest.v : t("na"), RATES[m.id] && RATES[m.id].n ? "★ " + RATES[m.id].a.toFixed(1) + " (" + RATES[m.id].n + ")" : ""].filter(Boolean).map(esc).join(" · ");
   return `<a class="card" href="#mod/${esc(m.id)}">
@@ -693,13 +695,13 @@ function pickerHtml(m){
       ${loaders.length>1?`<label>${t("pickLoader")}<select data-pk="loader">${loaders.map(l=>`<option value="${esc(l)}"${l===pk.loader?" selected":""}>${esc(ln(l))}</option>`).join("")}</select></label>`:""}
     </div>`
     + (rows.some(f=>f.legacy) ? `<p class="legnote">${t("legNote")}</p>` : "")
-    + (rows.length ? rows.map((f,i)=>`<div class="pk-row${f.legacy?" legacy":""}"><div><b>${esc(f.v)}</b>${f.legacy?`<span class="lbadge">LEGACY</span>`:(i===rows.findIndex(x=>!x.legacy)?`<span class="tag">${t("pickLatest")}</span>`:"")}
+    + (rows.length ? rows.map((f,i)=>`<div class="pk-row${f.legacy?" legacy":""}"><div><b>${esc(f.v)}</b>${f.hidden?`<span class="lbadge">🙈 ${lang==="sk"?"SKRYTÉ":"HIDDEN"}</span>`:""}${f.legacy?`<span class="lbadge">LEGACY</span>`:(i===rows.findIndex(x=>!x.legacy && !x.hidden)?`<span class="tag">${t("pickLatest")}</span>`:"")}
         <small>${esc(f.file||"")}${f.date?` · ${esc(f.date)}`:""}${f.dc!==undefined?` · ⬇ ${f.dc.toLocaleString(lang==="sk"?"sk-SK":"en-US")}`:""}</small></div>
         <a class="btn" href="${esc(f.url)}">${t("dl")}</a></div>`).join("") : `<p class="pk-none">${t("pickNone")}</p>`)
     + `</div>`;
 }
 function renderDetail(m){
-  const [latest] = m.versions;
+  const latest = m.versions.find(x => !x.hidden) || m.versions[0];
   pk = {game:"", loader:""};
   const dl = (m.prefixes||[]).length > 1 ? ""
     : latest
@@ -1057,6 +1059,8 @@ $id("admin").addEventListener("click", e => {
   else if (a === "bexp") saveBlob(new Blob([JSON.stringify(backupObj(), null, 2) + "\n"], {type: "application/json"}), `${BID || "tajiii"}-zaloha-${stamp()}.json`);
   else if (a === "ball") zipAll(b);
   else if (a === "fleg") { const e = adm.edit, f = e && e.files.find(x => x.path === b.dataset.p); if (f) { f.legacy = !f.legacy; $id("m_flist").innerHTML = filesHtml(); } }
+  else if (a === "fhide") { const e = adm.edit, f = e && e.files.find(x => x.path === b.dataset.p); if (f) { f.hidden = !f.hidden; $id("m_flist").innerHTML = filesHtml(); } }
+  else if (a === "fhidenew") { const e = adm.edit, f = e && e.newFiles[+b.dataset.i]; if (f) { f._hidden = !f._hidden; $id("m_flist").innerHTML = filesHtml(); } }
   else if (a === "fdel") { const e = adm.edit; if (e) { e.delFiles.push(b.dataset.p); e.files = e.files.filter(x => x.path !== b.dataset.p); $id("m_flist").innerHTML = filesHtml(); } }
   else if (a === "fdelnew") { const e = adm.edit; if (e) { e.newFiles.splice(+b.dataset.i, 1); $id("m_flist").innerHTML = filesHtml(); } }
   else if (a === "cadd") addCat();
@@ -1068,7 +1072,7 @@ $id("admin").addEventListener("click", e => {
   else if (a === "mgup") { const r = b.closest(".grow"); if (r.previousElementSibling) r.parentNode.insertBefore(r, r.previousElementSibling); }
   else if (a === "mgdn") { const r = b.closest(".grow"); if (r.nextElementSibling) r.parentNode.insertBefore(r.nextElementSibling, r); }
   else if (a === "micdel") { const r = $id("m_iconrow"); attachFile(r, null); r.querySelector(".g-src").value = ""; r.querySelector(".g-file").value = ""; setRowPrev(r, ""); }
-  else if (a === "logout") { clearToken(); adm.tab = "dash"; adm.state = "out"; adm.user = ""; adm.msg = ""; adm.mods = null; adm.edit = null; drawAdmin(); }
+  else if (a === "logout") { clearToken(); adm.tab = "dash"; adm.state = "out"; adm.user = ""; adm.msg = ""; adm.mods = null; adm.edit = null; drawAdmin(); loadMods().then(loadVersions).then(() => render(filter)); }
 });
 $id("admin").addEventListener("change", e => {
   const el = e.target;
@@ -1233,7 +1237,7 @@ const prevSrc = u => (u && adm.prev && adm.prev[u]) || asset(u) || "";
 const cleanMod = m => ({id:m.id, game:m.game, name:m.name,
   desc:{sk:(m.desc&&m.desc.sk)||(m.desc&&m.desc.en)||"", en:(m.desc&&m.desc.en)||(m.desc&&m.desc.sk)||""},
   icon:m.icon||"", notes:m.notes||"", hidden:!!m.hidden, updated:m.updated||"", prefixes:(m.prefixes||[]).filter(x=>x&&x.p).map(x=>({p:String(x.p).toLowerCase(),loader:x.loader||""})), mc:m.mc||"", prefix:(m.prefix||m.id||"").toLowerCase(), zaloha:m.zaloha||[],
-  files:(m.files||[]).filter(x=>x&&x.path).map(x=>({name:String(x.name||baseName(x.path)), path:String(x.path), date:x.date||"", size:+x.size||0, dc0:+x.dc0||0, ...(x.legacy ? {legacy:true} : {})})), sharemods:(m.sharemods||[]).filter(x=>x&&x.url).map(x=>({v:String(x.v||""),url:String(x.url),date:x.date||""})), readme:m.readme||{},
+  files:(m.files||[]).filter(x=>x&&x.path).map(x=>({name:String(x.name||baseName(x.path)), path:String(x.path), date:x.date||"", size:+x.size||0, dc0:+x.dc0||0, ...(x.legacy ? {legacy:true} : {}), ...(x.hidden ? {hidden:true} : {})})), sharemods:(m.sharemods||[]).filter(x=>x&&x.url).map(x=>({v:String(x.v||""),url:String(x.url),date:x.date||"", ...(x.hidden ? {hidden:true} : {})})), readme:m.readme||{},
   gallery:(m.gallery||[]).filter(g=>g&&g.src).map(g=>({src:g.src, cap:{sk:(g.cap&&g.cap.sk)||"", en:(g.cap&&g.cap.en)||""}}))});
 
 const b64 = s => { let bin=""; new TextEncoder().encode(s).forEach(c => bin += String.fromCharCode(c)); return btoa(bin); };
@@ -1258,13 +1262,14 @@ function mStatus(kind, text){ const el = $id("mstat"); if (!el) return; el.class
 async function loadAdminMods(){
   adm.mods = null; adm.edit = null; adm.needMig = false;
   try {
-    const d = await fetchSite(true);
+    const d = await fetchSite(true, true);
     if (Array.isArray(d.cats) && d.cats.length) { setCats(d.cats); applyBrandUI(); }
     if (Array.isArray(d.mods)) { adm.mods = goodMods(d.mods); COUNTS = d.counts || {}; SETTINGS = d.settings || {}; }
-  } catch(e){}
+  } catch(e){ clearToken(); adm.state = "out"; adm.msg = failMsg(e); drawAdmin(); return; }
   if (!adm.mods) { adm.needMig = true; adm.mods = []; }   // vo Workeri ešte nič nie je: najprv prenos z GitHubu
   applyMerge(adm.mods);
   drawAdmin();
+  if (!adm.needMig) refreshLive();   // po prihlásení ukáž aj skryté verzie
 }
 async function refreshLive(){
   SRC = "kv";
@@ -1348,6 +1353,7 @@ function smRow(x){
     <div class="gform">
       <input type="text" class="sm-v" placeholder="${tm("mSmV")}" value="${esc(x.v||"")}">
       <input type="text" class="sm-u" placeholder="${tm("mSmU")}" value="${esc(x.url||"")}">
+      <label class="chk"><input type="checkbox" class="sm-h"${x.hidden?" checked":""}> ${lang==="sk"?"🙈 Skryť (vidím len ja)":"🙈 Hide (only I see it)"}</label>
       <input type="text" class="sm-d" placeholder="${tm("mSmD")}" value="${esc(x.date||"")}">
     </div>
     <div class="gbtn"><button type="button" class="abtn ghost" data-a="smdel" aria-label="Delete">✕</button></div></div>`;
@@ -1386,8 +1392,8 @@ const fmtSize = n => n ? (n >= 1048576 ? (n/1048576).toFixed(1) + " MB" : Math.m
 function filesHtml(){
   const e = adm.edit; if (!e) return "";
   const row = (name, info, btn) => `<div class="grow" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><div class="gform"><span class="gtag" style="color:var(--ink)">📦 ${esc(name)}</span><small class="hint" style="margin:0">${esc(info)}</small></div><div class="gbtn">${btn}</div></div>`;
-  return (e.files||[]).map(f => row(f.name + (f.legacy ? " · LEGACY" : ""), [fmtSize(f.size), f.date].filter(Boolean).join(" · "), `<button type="button" class="abtn ghost" data-a="fleg" data-p="${esc(f.path)}">${f.legacy ? "↩ Legacy" : "Legacy"}</button><button type="button" class="abtn ghost" data-a="fdel" data-p="${esc(f.path)}" aria-label="Delete">✕</button>`)).join("")
-    + (e.newFiles||[]).map((f,i) => row(safeName(f.name), `${fmtSize(f.size)} · ⬆ ${tm("fWill")}`, `<button type="button" class="abtn ghost" data-a="fdelnew" data-i="${i}" aria-label="Delete">✕</button>`)).join("");
+  return (e.files||[]).map(f => row(f.name + (f.legacy ? " · LEGACY" : "") + (f.hidden ? " · 🙈" : ""), [fmtSize(f.size), f.date].filter(Boolean).join(" · "), `<button type="button" class="abtn ghost" data-a="fhide" data-p="${esc(f.path)}">${f.hidden ? (lang==="sk"?"👁️ Zverejniť":"👁️ Show") : (lang==="sk"?"🙈 Skryť":"🙈 Hide")}</button><button type="button" class="abtn ghost" data-a="fleg" data-p="${esc(f.path)}">${f.legacy ? "↩ Legacy" : "Legacy"}</button><button type="button" class="abtn ghost" data-a="fdel" data-p="${esc(f.path)}" aria-label="Delete">✕</button>`)).join("")
+    + (e.newFiles||[]).map((f,i) => row(safeName(f.name), `${fmtSize(f.size)} · ⬆ ${tm("fWill")}`, `<button type="button" class="abtn ghost" data-a="fhidenew" data-i="${i}">${f._hidden ? (lang==="sk"?"👁️ Zverejniť":"👁️ Show") : (lang==="sk"?"🙈 Skryť":"🙈 Hide")}</button><button type="button" class="abtn ghost" data-a="fdelnew" data-i="${i}" aria-label="Delete">✕</button>`)).join("");
 }
 function addModFiles(files){
   const e = adm.edit; if (!e) return;
@@ -1512,7 +1518,7 @@ async function saveMod(){
   let sharemods = [];
   if (CATSM.has(game)) {
     for (const r of document.querySelectorAll("#m_sm .smrow")) {
-      const x = {v:r.querySelector(".sm-v").value.trim(), url:r.querySelector(".sm-u").value.trim(), date:r.querySelector(".sm-d").value.trim()};
+      const x = {v:r.querySelector(".sm-v").value.trim(), url:r.querySelector(".sm-u").value.trim(), date:r.querySelector(".sm-d").value.trim(), ...(r.querySelector(".sm-h").checked ? {hidden:true} : {})};
       if (!x.v && !x.url) continue;
       if (!x.v || !/^https:\/\/\S+$/i.test(x.url)) { mStatus("err", tm("mSmBad")); return; }
       sharemods.push(x);
@@ -1530,7 +1536,8 @@ async function saveMod(){
         const name = safeName(f.name), path = `mods/${id}/files/${name}`;
         mStatus("", `${tm("mSaving")} ${name}`);
         await putBlob(path, f);
-        mod.files = mod.files.filter(x => x.path !== path).concat([{name, path, date:today, size:f.size, dc0:0}]);
+        const old = mod.files.find(x => x.path === path), hide = f._hidden || (old && old.hidden);
+        mod.files = mod.files.filter(x => x.path !== path).concat([{name, path, date:today, size:f.size, dc0:0, ...(hide ? {hidden:true} : {})}]);
       }
     }
     const irow = $id("m_iconrow");
@@ -1870,7 +1877,13 @@ function applyMerge(list){
   return list;
 }
 /* dáta zo Workera: {mods, cats, counts}; mods = null znamená, že prenos z GitHubu ešte neprebehol */
-async function fetchSite(fresh){
+async function fetchSite(fresh, strict){
+  HKEYS = {};
+  if (adm.token) {   // prihlásený admin dostane aj skryté verzie
+    const a = await fetch(`${WORKER}/api/admin/site`, {headers:{"Authorization":"Bearer " + adm.token}, cache:"no-store"});
+    if (a.ok) { const d = await a.json(); HKEYS = d.keys || {}; return d; }
+    if (strict && a.status !== 404) { const e = new Error("Worker " + a.status); e.status = a.status; throw e; }
+  }
   const r = await fetch(`${WORKER}/api/site?brand=${BID || "tajiii"}${fresh ? "&fresh=1&t=" + Date.now() : ""}`, fresh ? {cache:"no-store"} : {});
   if (!r.ok) throw new Error("Worker " + r.status);
   return r.json();

@@ -749,7 +749,7 @@ async function verifyAdmin(){
     if (m.status === 401 || m.status === 403) throw new Error(t("admBadToken"));
     if (!m.ok) throw new Error("Worker " + m.status);
     const me = await m.json();
-    adm.user = me.user || "";
+    adm.user = me.user || ""; adm.role = me.role || "";
     if (!me.kv) { adm.state = "out"; adm.msg = tm("kNoKv"); drawAdmin(); return; }
     adm.state = "in";
   } catch(e){ adm.state = "out"; adm.msg = (e instanceof TypeError) ? t("admNetErr") : String((e && e.message) || e); clearToken(); }
@@ -766,11 +766,12 @@ function drawAdmin(){
     const n = {mods: (adm.mods||[]).length, cats: CATS.length};
     box.innerHTML = `<div class="apanel"><aside class="anav">
         <div class="ame"><span class="av">${esc((adm.user||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(adm.user)}</b><small>${esc(B.name)}</small></div></div>
-        ${TABS.filter(x => x[0] !== "log" || isBoss()).map(([id, ico]) => `<button class="tab${adm.tab===id?" on":""}" data-tab="${id}"><span>${ico}</span>${ta("t_"+id)}${n[id]!=null?`<i class="cnt">${n[id]}</i>`:""}</button>`).join("")}
+        ${TABS.filter(x => adm.role === "files" ? x[0] === "store" : x[0] !== "log" || isBoss()).map(([id, ico]) => `<button class="tab${adm.tab===id?" on":""}" data-tab="${id}"><span>${ico}</span>${ta("t_"+id)}${n[id]!=null?`<i class="cnt">${n[id]}</i>`:""}</button>`).join("")}
         <div class="asep"></div>
         <a class="tab" href="${esc(location.pathname)}?brand=${BID||"tajiii"}" target="_blank" rel="noopener"><span>↗</span>${ta("openSite")}</a>
         <button class="tab" data-a="logout"><span>⎋</span>${t("admSignOut")}</button>
       </aside><main id="apane"></main></div>`;
+    if (adm.role === "files") adm.tab = "store";
     drawPane();
     return;
   }
@@ -1607,16 +1608,17 @@ $id("admin").addEventListener("click", async e => {
 });
 
 /* ---------- admin: moje úložisko (súkromné, len pre prihláseného) ---------- */
-Object.assign(TXA.sk, {t_store:"Úložisko", p_store:"Tvoje súkromné súbory. Vidíš ich len ty po prihlásení.", sDrop:"Presuň sem súbory alebo klikni a vyber (max. 200 MB na súbor)", sEmpty:"Zatiaľ tu nič nie je. Nahraj prvý súbor.", sUp:"Nahrávam", sDown:"Sťahujem", sDone:"Hotovo", sBig:"Súbor je väčší ako 200 MB", sGet:"Stiahnuť", sDel:"Zmazať", sAsk:"Naozaj zmazať", sUsed:"Obsadené"});
-Object.assign(TXA.en, {t_store:"Storage", p_store:"Your private files. Only you can see them after signing in.", sDrop:"Drop files here or click to choose (max 200 MB per file)", sEmpty:"Nothing here yet. Upload your first file.", sUp:"Uploading", sDown:"Downloading", sDone:"Done", sBig:"File is larger than 200 MB", sGet:"Download", sDel:"Delete", sAsk:"Really delete", sUsed:"Used"});
+Object.assign(TXA.sk, {t_store:"Úložisko", p_store:"Tvoje súkromné súbory. Nie sú nikde zverejnené, stiahne ich len ten, komu pošleš odkaz.", sDrop:"Presuň sem súbory alebo klikni a vyber (max. 200 MB na súbor)", sEmpty:"Zatiaľ tu nič nie je. Nahraj prvý súbor.", sUp:"Nahrávam", sDown:"Sťahujem", sDone:"Hotovo", sBig:"Súbor je väčší ako 200 MB", sGet:"Stiahnuť", sDel:"Zmazať", sAsk:"Naozaj zmazať", sUsed:"Obsadené"});
+Object.assign(TXA.en, {t_store:"Storage", p_store:"Your private files. They are not listed anywhere; only people you send the link to can download them.", sDrop:"Drop files here or click to choose (max 200 MB per file)", sEmpty:"Nothing here yet. Upload your first file.", sUp:"Uploading", sDown:"Downloading", sDone:"Done", sBig:"File is larger than 200 MB", sGet:"Download", sDel:"Delete", sAsk:"Really delete", sUsed:"Used"});
 const PART = 20 * 1024 * 1024, MAXPARTS = 10;
 let storeFiles = [], storeBusy = false;
 const sizeTxt = n => n < 1048576 ? Math.ceil(n/1024) + " KB" : (n/1048576).toFixed(1) + " MB";
 const storeHtml = () => `<div class="acard"><label class="sdrop" style="display:block;border:2px dashed;border-radius:12px;padding:1.6rem;text-align:center;cursor:pointer">📤 ${ta("sDrop")}<input type="file" id="sfiles" multiple hidden></label><div class="astat" id="sstat"></div></div><div class="acard" id="slist">${t("load")}</div>`;
 function sStat(kind, text){ const el = $id("sstat"); if (el) { el.className = "astat show " + kind; el.textContent = text; } }
+const shareUrl = f => `${WORKER}/s/${f.share}`;
 function drawStore(){
   const el = $id("slist"); if (!el) return;
-  el.innerHTML = storeFiles.length ? `<p>${ta("sUsed")}: ${sizeTxt(storeFiles.reduce((n, f) => n + f.size, 0))}</p>` + storeFiles.map(f => `<div class="arow" style="justify-content:space-between;align-items:center;margin-top:.6rem"><span style="overflow-wrap:anywhere;flex:1;min-width:10rem"><b>${esc(f.name)}</b><br><small>${sizeTxt(f.size)} · ${esc(f.date)}</small></span><button class="abtn ghost" data-s="get" data-id="${esc(f.id)}">⬇ ${ta("sGet")}</button><button class="abtn ghost" data-s="del" data-id="${esc(f.id)}">🗑 ${ta("sDel")}</button></div>`).join("") : `<p>${ta("sEmpty")}</p>`;
+  el.innerHTML = storeFiles.length ? `<p>${ta("sUsed")}: ${sizeTxt(storeFiles.reduce((n, f) => n + f.size, 0))}</p>` + storeFiles.map(f => `<div class="arow" style="justify-content:space-between;align-items:center;margin-top:.6rem"><span style="overflow-wrap:anywhere;flex:1;min-width:10rem"><b>${esc(f.name)}</b><br><small>${sizeTxt(f.size)} · ${esc(f.date)}</small>${f.share ? `<br><small><a href="${esc(shareUrl(f))}" target="_blank" rel="noopener">${esc(shareUrl(f))}</a></small>` : ""}</span><button class="abtn" data-s="link" data-id="${esc(f.id)}">🔗 ${lang === "sk" ? "Kopírovať odkaz" : "Copy link"}</button>${f.share ? `<button class="abtn ghost" data-s="off" data-id="${esc(f.id)}">${lang === "sk" ? "Zrušiť odkaz" : "Disable link"}</button>` : ""}<button class="abtn ghost" data-s="get" data-id="${esc(f.id)}">⬇ ${ta("sGet")}</button><button class="abtn ghost" data-s="del" data-id="${esc(f.id)}">🗑 ${ta("sDel")}</button></div>`).join("") : `<p>${ta("sEmpty")}</p>`;
 }
 async function loadStore(){
   try { const j = await wApi("/api/store"); const have = new Set(j.files.map(f => f.id));
@@ -1657,6 +1659,16 @@ $id("admin").addEventListener("click", async e => {
   const b = e.target.closest("button[data-s]"); if (!b) return;
   const f = storeFiles.find(x => x.id === b.dataset.id); if (!f) return;
   if (b.dataset.s === "get") return storeGet(f);
+  if (b.dataset.s === "link" || b.dataset.s === "off") {
+    const on = b.dataset.s === "link"; b.disabled = true;
+    try {
+      if (!on || !f.share) f.share = (await wApi(`/api/store?id=${f.id}&share=${on ? 1 : 0}`, {method:"POST"})).share || "";
+      drawStore();
+      if (on) try { await navigator.clipboard.writeText(shareUrl(f)); sStat("ok", lang === "sk" ? "✅ Odkaz skopírovaný" : "✅ Link copied"); }
+        catch(x){ prompt(lang === "sk" ? "Skopíruj odkaz:" : "Copy the link:", shareUrl(f)); }
+    } catch(err){ sStat("err", failMsg(err)); b.disabled = false; }
+    return;
+  }
   if (!confirm(`${ta("sAsk")}: ${f.name}?`)) return;
   try { await wApi(`/api/store?id=${f.id}`, {method:"DELETE"}); storeFiles = storeFiles.filter(x => x !== f); drawStore(); }
   catch(err){ sStat("err", failMsg(err)); }

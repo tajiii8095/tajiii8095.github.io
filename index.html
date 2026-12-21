@@ -247,6 +247,9 @@ nav a.on{color:#fff;background:var(--s2)}
 .dlrow .dn{flex:1;min-width:11rem}.dlrow .dn a{color:inherit;font-weight:600;text-decoration:none}.dlrow .dn a:hover{color:var(--purple2)}
 .dlrow .dn small{display:block;color:var(--muted)}
 .dlrow .btn.ghostb{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.dlrow.legacy{opacity:.85}
+.lbadge{display:inline-block;margin-left:.5rem;padding:.1rem .5rem;border-radius:999px;border:1px solid #f59e0b;color:#f59e0b;font:700 .68rem Inter,sans-serif;letter-spacing:.08em;vertical-align:middle}
+.legnote{margin:0 0 1rem;padding:.8rem 1rem;border:1px solid rgba(245,158,11,.5);border-radius:14px;background:rgba(245,158,11,.1);color:#fbbf24}
 </style>
 </head>
 <body data-page="home">
@@ -386,7 +389,7 @@ const MODS = [
 /* ============================================================ */
 
 const TX = {
-  sk:{home:"Úvod",dlPage:"Downloady",dlSub:"Najnovšia verzia každého modu na jednom mieste. Staršie verzie nájdeš v detaile modu.",dlGet:"Stiahnuť",dlPick:"Vybrať verziu",newsKick:"🔜 Čoskoro",newsP:"Na novej verzii sa pracuje. Sleduj stránku a Discord server, napíšeme tam, keď bude hotová.",newsGo:"Pozrieť mod",newsKickRel:"🎉 Vyšlo",newsTitleRel:"Vyšiel nový update modu {m}!",newsPRel:"Nová verzia je už dostupná na stiahnutie.",newsGoRel:"Stiahnuť",newsTitle:"Pripravuje sa veľký update modu {m}",mods:"Mody",contact:"Kontakt",
+  sk:{home:"Úvod",dlPage:"Downloady",dlSub:"Programy a ďalšie súbory na stiahnutie.",dlGet:"Stiahnuť",dlEmpty:"Zatiaľ tu nie sú žiadne súbory.",dlWait:"Sťahujem",dlLegacy:"Legacy verzie",dlLegacyNote:"⚠️ Tieto verzie sú zastarané (outdated) a už nie sú použiteľné. Ostávajú tu len ako archív. Na bežné používanie si stiahni najnovšiu verziu.",newsKick:"🔜 Čoskoro",newsP:"Na novej verzii sa pracuje. Sleduj stránku a Discord server, napíšeme tam, keď bude hotová.",newsGo:"Pozrieť mod",newsKickRel:"🎉 Vyšlo",newsTitleRel:"Vyšiel nový update modu {m}!",newsPRel:"Nová verzia je už dostupná na stiahnutie.",newsGoRel:"Stiahnuť",newsTitle:"Pripravuje sa veľký update modu {m}",mods:"Mody",contact:"Kontakt",
       hero:"Mody pre <em>Minecraft</em><br>a <em>Euro Truck Simulator 2</em>",
       heroP:"Vlastné projekty, opravy a doplnky. Najnovšie verzie a archív všetkých starších vydaní na jednom mieste.",
       cta:"Prezrieť mody",sub:"Vyber hru a stiahni si najnovšiu verziu alebo niektorú zo starších v archíve.",all:"Všetko",
@@ -407,7 +410,7 @@ const TX = {
       admNote:"Stránka je verejná, ale bez správneho mena a hesla sa nikto nedostane dnu ani nič neodošle. Heslá, GitHub token aj webhook sú uložené mimo stránky.",
       admTokenHow:"Vytvoriť token"},
 
-  en:{home:"Home",dlPage:"Downloads",dlSub:"The latest version of every mod in one place. Older versions are in each mod's detail page.",dlGet:"Download",dlPick:"Choose version",newsKick:"🔜 Coming soon",newsP:"A new version is in the works. Follow the site and the Discord server, we will post there when it is ready.",newsGo:"View mod",newsKickRel:"🎉 Out now",newsTitleRel:"The new {m} update is out!",newsPRel:"The new version is available to download now.",newsGoRel:"Download",newsTitle:"A big update for the {m} mod is on the way",mods:"Mods",contact:"Contact",
+  en:{home:"Home",dlPage:"Downloads",dlSub:"Programs and other files to download.",dlGet:"Download",dlEmpty:"No files here yet.",dlWait:"Downloading",dlLegacy:"Legacy versions",dlLegacyNote:"⚠️ These versions are outdated and no longer usable. They are kept here as an archive only. For normal use, download the latest version.",newsKick:"🔜 Coming soon",newsP:"A new version is in the works. Follow the site and the Discord server, we will post there when it is ready.",newsGo:"View mod",newsKickRel:"🎉 Out now",newsTitleRel:"The new {m} update is out!",newsPRel:"The new version is available to download now.",newsGoRel:"Download",newsTitle:"A big update for the {m} mod is on the way",mods:"Mods",contact:"Contact",
       hero:"Mods for <em>Minecraft</em><br>and <em>Euro Truck Simulator 2</em>",
       heroP:"Original projects, fixes and add-ons. The latest versions and an archive of all older releases in one place.",
       cta:"Browse mods",sub:"Pick a game and download the latest version or any older one from the archive.",all:"All",
@@ -560,21 +563,31 @@ function render(f){
   document.getElementById("content").innerHTML = html;
   renderDl(); renderNews();
 }
+let DLS = [];
+async function loadDls(fresh){
+  try { const r = await fetch(`${WORKER}/api/downloads?brand=${BID || "tajiii"}${fresh ? "&fresh=1&t=" + Date.now() : ""}`, fresh ? {cache:"no-store"} : {});
+    if (r.ok) DLS = (await r.json()).files || []; } catch(e){}
+  renderDl();
+}
 function renderDl(){
   const el = document.getElementById("dlcontent"); if (!el) return;
-  let html = "";
-  for (const g of Object.keys(GAMES)){
-    const list = MODS.filter(m => m.game === g); if (!list.length) continue;
-    html += `<div class="gh">${GAMES[g]}</div>` + list.map(m => {
-      const [latest] = m.versions || [];
-      const one = latest && (m.prefixes || []).length <= 1 && !(m.sharemods || []).length;
-      const meta = [m.mc, latest ? "v" + latest.v : "", latest && latest.date ? latest.date : ""].filter(Boolean).map(esc).join(" · ");
-      return `<div class="dlrow"><div class="dn"><a href="#mod/${esc(m.id)}">${esc(m.name)}</a><small>${meta}</small></div>`
-        + (one ? `<a class="btn" href="${esc(latest.url)}"${tgt(latest)}>⬇ ${t("dlGet")}</a>` : `<a class="btn ghostb" href="#mod/${esc(m.id)}">${t("dlPick")}</a>`) + `</div>`;
-    }).join("");
-  }
-  el.innerHTML = html || `<p>${t("none")}</p>`;
+  const nf2 = n => n < 1048576 ? Math.ceil(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB";
+  const row = f => `<div class="dlrow${f.l ? " legacy" : ""}"><div class="dn"><b>${esc(f.n)}</b>${f.l ? `<span class="lbadge">LEGACY</span>` : ""}${f.x ? `<small>${esc(f.x)}</small>` : ""}<small>${esc([f.f, nf2(f.s), f.d].join(" · "))}</small></div>`
+    + (f.p > 1 ? `<button class="btn" data-dlid="${esc(f.id)}">⬇ ${t("dlGet")}</button>` : `<a class="btn" href="${WORKER}/dl/${BID || "tajiii"}/${esc(f.id)}/0" download="${esc(f.f)}">⬇ ${t("dlGet")}</a>`) + `</div>`;
+  const cur = DLS.filter(f => !f.l), old = DLS.filter(f => f.l);
+  el.innerHTML = DLS.length ? cur.map(row).join("") + (old.length ? `<div class="gh">${t("dlLegacy")}</div><p class="legnote">${t("dlLegacyNote")}</p>` + old.map(row).join("") : "") : `<p>${t("dlEmpty")}</p>`;
 }
+document.getElementById("downloady").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-dlid]"); if (!b) return;
+  const f = DLS.find(x => x.id === b.dataset.dlid); if (!f) return;
+  const txt = b.textContent; b.disabled = true; const bufs = [];
+  try {
+    for (let i = 0; i < f.p; i++) { b.textContent = `${t("dlWait")} ${i + 1}/${f.p}…`;
+      const r = await fetch(`${WORKER}/dl/${BID || "tajiii"}/${f.id}/${i}`); if (!r.ok) throw new Error(r.status); bufs.push(await r.blob()); }
+    saveBlob(new Blob(bufs), f.f);
+  } catch(err){ alert(String(err.message || err)); }
+  b.disabled = false; b.textContent = txt;
+});
 function renderNews(){
   const box = document.getElementById("news"); if (!box) return;
   const S = SETTINGS || {}, rel = S.news_type === "release", m = MODS.find(x => x.id === S.news_mod);
@@ -745,7 +758,7 @@ async function verifyAdmin(){
   if (adm.state === "in") loadAdminMods();
 }
 
-const TABS = [["dash","📊"],["mods","🧩"],["reviews","⭐"],["cats","🗂️"],["discord","📣"],["site","⚙️"],["stats","📈"],["store","🗄️"],["log","📜"],["backup","💾"]];
+const TABS = [["dash","📊"],["mods","🧩"],["reviews","⭐"],["cats","🗂️"],["discord","📣"],["site","⚙️"],["stats","📈"],["dls","📦"],["store","🗄️"],["log","📜"],["backup","💾"]];
 const ta = k => (TXA[lang] || TXA.en)[k] || k;
 function drawAdmin(){
   const box = $id("admbody"); if (!box) return;
@@ -795,6 +808,7 @@ function drawPane(){
   if (tab === "site") { p.innerHTML = head("site") + siteHtml(); return; }
   if (tab === "reviews") { p.innerHTML = head("reviews") + rvAdmHtml(); loadAdminReviews(); return; }
   if (tab === "stats") { p.innerHTML = head("stats") + statsHtml(); return; }
+  if (tab === "dls") { p.innerHTML = head("dls") + dlsHtml(); loadDls(true).then(drawDls); return; }
   if (tab === "store") { p.innerHTML = head("store") + storeHtml(); loadStore(); return; }
   if (tab === "log" && isBoss()) { p.innerHTML = head("log") + logHtml(); loadLog(); return; }
   if (tab === "backup") { p.innerHTML = head("backup") + backupHtml(); return; }
@@ -1551,6 +1565,42 @@ async function delMod(i){
 
 Object.assign(TXA.sk, {stNews:"Oznam na úvodnej stránke", stNewsP:"Veľká karta na úvode, napr. o chystanom alebo vydanom update. Prázdne polia použijú predvolený text. Keď mod vyjde, zmeň stav na Vyšlo, a keď ho už nechceš, odškrtni Zobraziť oznam.", stNewsOn:"Zobraziť oznam", stNewsType:"Stav", stNewsSoon:"🔜 Pripravuje sa", stNewsRel:"🎉 Vyšlo", stNewsMod:"Mod", stNewsNone:"— žiadny —", stNewsTitle:"Vlastný nadpis (nepovinné)", stNewsText:"Vlastný text (nepovinné)"});
 Object.assign(TXA.en, {stNews:"Notice on the home page", stNewsP:"A large card on the home page, e.g. about an upcoming or released update. Empty fields use the default text. When the mod is out, set the status to Released, and untick Show the notice when you no longer want it.", stNewsOn:"Show the notice", stNewsType:"Status", stNewsSoon:"🔜 Coming soon", stNewsRel:"🎉 Released", stNewsMod:"Mod", stNewsNone:"— none —", stNewsTitle:"Custom title (optional)", stNewsText:"Custom text (optional)"});
+/* ---------- admin: Downloady (verejné súbory, napr. .exe) ---------- */
+Object.assign(TXA.sk, {t_dls:"Downloady", p_dls:"Súbory na stránke Downloady, ktoré si môže stiahnuť ktokoľvek. Max. 200 MB na súbor.", dName:"Názov (nepovinné, inak názov súboru)", dDesc:"Krátky popis (nepovinné)", dPick:"Vybrať súbor a nahrať", dEmpty:"Zatiaľ žiadne súbory.", dDel:"Zmazať", dLeg:"Legacy (zastarané, ostane na stiahnutie s upozornením)", dLegOn:"Do legacy", dLegOff:"Z legacy", dAsk:"Naozaj zmazať"});
+Object.assign(TXA.en, {t_dls:"Downloads", p_dls:"Files on the Downloads page that anyone can download. Max 200 MB per file.", dName:"Name (optional, defaults to the file name)", dDesc:"Short description (optional)", dPick:"Choose a file and upload", dEmpty:"No files yet.", dDel:"Delete", dLeg:"Legacy (outdated, stays downloadable with a warning)", dLegOn:"Make legacy", dLegOff:"Remove legacy", dAsk:"Really delete"});
+const dlsHtml = () => `<div class="acard"><label for="dtitle">${ta("dName")}</label><input type="text" id="dtitle" maxlength="80"><label for="ddesc">${ta("dDesc")}</label><input type="text" id="ddesc" maxlength="200"><label class="chk"><input type="checkbox" id="dleg"> ${ta("dLeg")}</label><div class="arow" style="margin-top:.8rem"><label class="abtn" style="cursor:pointer">📤 ${ta("dPick")}<input type="file" id="dfile" hidden></label></div><div class="astat" id="dstat"></div></div><div class="acard" id="dlist"></div>`;
+function dStat(kind, text){ const el = $id("dstat"); if (el) { el.className = "astat show " + kind; el.textContent = text; } }
+function drawDls(){
+  const el = $id("dlist"); if (!el) return;
+  el.innerHTML = DLS.length ? DLS.map(f => `<div class="arow" style="justify-content:space-between;align-items:center;margin-top:.6rem"><span style="overflow-wrap:anywhere;flex:1;min-width:10rem"><b>${esc(f.n)}</b>${f.l ? `<span class="lbadge">LEGACY</span>` : ""}<br><small>${esc([f.f, sizeTxt(f.s), f.d].join(" · "))}${f.x ? " · " + esc(f.x) : ""}</small></span><button class="abtn ghost" data-dg="${esc(f.id)}">${f.l ? ta("dLegOff") : ta("dLegOn")}</button><button class="abtn ghost" data-dd="${esc(f.id)}">🗑 ${ta("dDel")}</button></div>`).join("") : `<p>${ta("dEmpty")}</p>`;
+}
+async function dlUpload(f){
+  const parts = Math.max(1, Math.ceil(f.size / PART));
+  if (parts > MAXPARTS) return dStat("err", ta("sBig"));
+  const id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  const qs = `&parts=${parts}&size=${f.size}&name=${encodeURIComponent(f.name)}&title=${encodeURIComponent($id("dtitle").value.trim())}&desc=${encodeURIComponent($id("ddesc").value.trim())}${$id("dleg").checked ? "&legacy=1" : ""}`;
+  try {
+    for (let i = parts - 1; i >= 0; i--) {   /* časť 0 ide posledná, nedokončený súbor sa nezobrazí */
+      dStat("", `${ta("sUp")} ${f.name} (${parts - i}/${parts})…`);
+      await wApi(`/api/dl?id=${id}&part=${i}${qs}`, {method:"PUT", headers:{"Content-Type":"application/octet-stream"}, body: f.slice(i * PART, (i + 1) * PART)});
+    }
+    $id("dtitle").value = ""; $id("ddesc").value = ""; $id("dleg").checked = false;
+    dStat("ok", `${ta("sDone")}: ${f.name}`); await loadDls(true); drawDls();
+  } catch(e){ dStat("err", failMsg(e)); wApi(`/api/dl?id=${id}`, {method:"DELETE"}).catch(() => {}); }
+}
+$id("admin").addEventListener("change", e => { if (e.target.id === "dfile" && e.target.files[0]) { dlUpload(e.target.files[0]); e.target.value = ""; } });
+$id("admin").addEventListener("click", async e => {
+  const g = e.target.closest("button[data-dg]");
+  if (g) { const f = DLS.find(x => x.id === g.dataset.dg); if (!f) return; g.disabled = true;
+    try { await wApi(`/api/dl?id=${f.id}&legacy=${f.l ? 0 : 1}`, {method:"POST"}); await loadDls(true); drawDls(); }
+    catch(err){ dStat("err", failMsg(err)); g.disabled = false; }
+    return; }
+  const b = e.target.closest("button[data-dd]"); if (!b) return;
+  const f = DLS.find(x => x.id === b.dataset.dd); if (!f || !confirm(`${ta("dAsk")}: ${f.n}?`)) return;
+  try { await wApi(`/api/dl?id=${f.id}`, {method:"DELETE"}); DLS = DLS.filter(x => x !== f); renderDl(); drawDls(); }
+  catch(err){ dStat("err", failMsg(err)); }
+});
+
 /* ---------- admin: moje úložisko (súkromné, len pre prihláseného) ---------- */
 Object.assign(TXA.sk, {t_store:"Úložisko", p_store:"Tvoje súkromné súbory. Vidíš ich len ty po prihlásení.", sDrop:"Presuň sem súbory alebo klikni a vyber (max. 200 MB na súbor)", sEmpty:"Zatiaľ tu nič nie je. Nahraj prvý súbor.", sUp:"Nahrávam", sDown:"Sťahujem", sDone:"Hotovo", sBig:"Súbor je väčší ako 200 MB", sGet:"Stiahnuť", sDel:"Zmazať", sAsk:"Naozaj zmazať", sUsed:"Obsadené"});
 Object.assign(TXA.en, {t_store:"Storage", p_store:"Your private files. Only you can see them after signing in.", sDrop:"Drop files here or click to choose (max 200 MB per file)", sEmpty:"Nothing here yet. Upload your first file.", sUp:"Uploading", sDown:"Downloading", sDone:"Done", sBig:"File is larger than 200 MB", sGet:"Download", sDel:"Delete", sAsk:"Really delete", sUsed:"Used"});
@@ -1884,6 +1934,7 @@ function delCat(i){
   if (confirm(`${tm("cDelQ")} „${c.label}“?`)) saveCats(CATS.filter((_,k) => k !== i));
 }
 applyBrandUI();
+loadDls();
 loadMods().then(loadVersions).then(()=>{ applyBrandUI(); render(filter); route(); loadRates().then(() => { if (Object.keys(RATES).length) render(filter); }); });
 </script>
 </body>

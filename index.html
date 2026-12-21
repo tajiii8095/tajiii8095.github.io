@@ -3,14 +3,1968 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var q=new URLSearchParams(location.search).get("brand"),b=q||sessionStorage.getItem("brand");if(b==="firiii")document.documentElement.classList.add("brand-firiii")}catch(e){}</script>
 <title>TajiiiMods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--w:1340px;--accr:139,92,246;--acc2r:183,157,255;--deep:109,40,217;--ph:#9b72ff;--g1:#e0d4ff;--g2:#a78bfa;--g3:#7c3aed;--o1:#c4b0ff;--o2:#7c3aed;--o3:#2a1060;--codec:#d4c5ff;--black:#0a0a0f;--s1:#13131b;--s2:#1a1a25;--ink:#ececf4;--muted:#9494aa;--line:#262636;--soft:#1a1a26;--white:#13131b;--purple:#8b5cf6;--purple2:#b79dff;--purple3:#6d28d9;--hf:"Space Grotesk","Inter",system-ui,sans-serif;--glow:0 12px 40px rgba(var(--accr),.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--black);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;background-image:radial-gradient(900px 500px at 100% -5%,rgba(var(--deep),.28),transparent 70%)}
+a{color:inherit}::selection{background:var(--purple);color:#fff}:focus-visible{outline:2px solid var(--purple2);outline-offset:2px;border-radius:8px}
+html.brand-firiii{--purple:#e5383b;--purple2:#ff8f7a;--purple3:#b91c1c;--accr:229,56,59;--acc2r:255,143,122;--deep:153,27,27;--ph:#f25558;--g1:#ffe0cc;--g2:#ff7a5c;--g3:#dc2626;--o1:#ffb199;--o2:#dc2626;--o3:#3d0808;--codec:#ffc9bd;--glow:0 12px 40px rgba(229,56,59,.38)}
+.gcard[data-brand=firiii]{--purple:#e5383b;--purple2:#ff8f7a;--accr:229,56,59;--glow:0 12px 40px rgba(229,56,59,.38)}
+/* plávajúca lišta */
+header{position:sticky;top:0;z-index:20;padding:.8rem 1rem;pointer-events:none}
+.bar{pointer-events:auto;max-width:calc(var(--w) - 2.4rem);margin:0 auto;padding:.5rem .6rem .5rem 1.3rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;border:1px solid var(--line);border-radius:999px;background:rgba(19,19,27,.72);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.logo{font:800 1.2rem var(--hf);text-decoration:none;letter-spacing:-.02em}.logo span{color:var(--purple2)}
+nav{display:flex;align-items:center;gap:.2rem}
+nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;padding:.45rem .9rem;border-radius:999px;transition:.2s}nav a:hover{color:#fff;background:var(--s2)}
+.lang{display:inline-flex;margin-left:.5rem;background:var(--black);border:1px solid var(--line);border-radius:999px;padding:2px}
+.lang button{background:none;border:0;color:var(--muted);padding:.3rem .75rem;cursor:pointer;font:600 .8rem Inter,sans-serif;border-radius:999px}.lang button.on{background:var(--purple);color:#fff}
+/* hero */
+.hero{padding:3.5rem 1.2rem 4rem}
+.hin{max-width:calc(var(--w) - 2.4rem);margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
+.kick{display:inline-block;font:600 .78rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--purple2);border:1px solid rgba(var(--acc2r),.3);background:rgba(var(--accr),.1);padding:.3rem .8rem;border-radius:999px}
+.hero h1{margin:1rem 0 0;font:700 clamp(2.4rem,6.2vw,4.6rem)/1.02 var(--hf);letter-spacing:-.045em}
+.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--g1),var(--g2) 55%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:480px;margin:1.3rem 0 2rem;color:var(--muted);font-size:1.08rem}
+.cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--purple);color:#fff;text-decoration:none;padding:.9rem 1.8rem;border-radius:14px;font-weight:600;box-shadow:var(--glow);transition:.2s}.cta::after{content:"→";transition:transform .2s}.cta:hover{background:var(--ph);transform:translateY(-2px)}.cta:hover::after{transform:translateX(4px)}
+.hviz{position:relative;height:320px}
+.orb{position:absolute;inset:8% 10%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--o1),var(--o2) 45%,var(--o3) 80%);filter:blur(2px);opacity:.85;box-shadow:0 0 120px rgba(var(--accr),.55)}
+.hc{position:absolute;padding:.8rem 1.2rem;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(19,19,27,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:600 1rem var(--hf);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.c1{left:0;top:12%;transform:rotate(-6deg)}.c2{right:0;top:42%;transform:rotate(5deg)}.c3{left:14%;bottom:6%;transform:rotate(-2deg);color:var(--purple2)}
+/* sekcie */
+section{max-width:var(--w);margin:0 auto;padding:2.5rem 1.2rem 3rem}
+h2{margin:0 0 .4rem;font:700 clamp(1.8rem,4vw,2.5rem) var(--hf);letter-spacing:-.035em}
+.sub{color:var(--muted);margin:0 0 1.4rem}
+.chips{display:inline-flex;gap:.2rem;padding:.3rem;margin-bottom:.8rem;background:var(--s1);border:1px solid var(--line);border-radius:999px;flex-wrap:wrap}
+.chips button{border:0;background:none;color:var(--muted);padding:.5rem 1.2rem;border-radius:999px;cursor:pointer;font:600 .92rem Inter,sans-serif;transition:.2s}.chips button:hover{color:#fff}
+.chips button.active{background:var(--purple);color:#fff;box-shadow:0 4px 16px rgba(var(--accr),.45)}
+.gh{display:flex;align-items:center;gap:.7rem;margin:2.2rem 0 1rem;font:700 1.35rem var(--hf);letter-spacing:-.02em}.gh::before{content:"";width:6px;height:1.4em;border-radius:3px;background:linear-gradient(var(--purple2),var(--purple3))}
+/* karty = široké riadky */
+.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{display:flex;flex-direction:column;min-width:0;overflow:hidden;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,var(--s1),#0f0f16);transition:.25s}
+.card:hover{border-color:rgba(var(--accr),.6);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 0 1px rgba(var(--accr),.25);transform:translateY(-3px)}
+.cimg{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:3rem;color:rgba(var(--acc2r),.5);background:radial-gradient(circle at 30% 20%,rgba(var(--accr),.4),transparent 70%),var(--s2)}
+.cimg img{position:absolute;inset:0;font-size:0;color:transparent;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.card:hover .cimg img{transform:scale(1.05)}
+.cbadge{position:absolute;top:.8rem;left:.8rem;z-index:1;font:700 .68rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.32rem .65rem;border-radius:8px;color:#fff;background:rgba(10,10,15,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cbody{display:flex;flex-direction:column;flex:1;padding:1rem 1.1rem 1.05rem}
+.card h3{margin:0 0 .35rem;font:700 1.15rem var(--hf);letter-spacing:-.025em;overflow-wrap:anywhere}
+.card p{margin:0 0 1rem;color:var(--muted);font-size:.88rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cfoot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:.8rem;font:700 .72rem Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.cfoot b{color:var(--ink);white-space:nowrap;transition:.2s}.card:hover .cfoot b{color:var(--purple2)}
+.tags{margin-bottom:.5rem}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:.18rem .7rem;border-radius:999px;background:rgba(var(--accr),.14);color:var(--purple2);margin:0 .3rem .3rem 0}
+.tag.dark{background:var(--ink);color:var(--black)}
+.btn{display:inline-block;text-align:center;background:var(--purple);color:#fff;text-decoration:none;padding:.65rem 1.3rem;border-radius:12px;font-weight:600;font-size:.92rem;transition:.2s}
+.btn:hover{background:var(--ph);box-shadow:0 8px 24px rgba(var(--accr),.4)}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:var(--s2);border-color:var(--purple2);box-shadow:none}
+details{margin-top:.9rem}summary{cursor:pointer;font-weight:600;color:var(--purple2);font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:.85rem}th,td{text-align:left;padding:.45rem .3rem;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}td a{color:var(--purple2);font-weight:600}
+/* kontakt */
+.about{max-width:var(--w);margin:1rem auto 3rem;padding:0 1.2rem}
+.about .in{padding:2.6rem;border:1px solid var(--line);border-radius:28px;background:radial-gradient(500px 240px at 100% 0%,rgba(var(--accr),.3),transparent 70%),var(--s1)}
+.about p{color:var(--muted);max-width:560px}.dc{margin:1.2rem 0 .6rem}.dcbtn{padding:.8rem 1.6rem;border-radius:14px}.dcnick{margin:0}.dcnick strong{color:#fff}
+footer{color:var(--muted);text-align:center;padding:1.5rem 1rem 2.2rem;font-size:.85rem;border-top:1px solid var(--line)}.adm{text-decoration:none;opacity:.35;margin-left:.6rem}.adm:hover{opacity:1}
+/* detail: dva stĺpce */
+#detail{display:none;max-width:var(--w);margin:0 auto;padding:1rem 1.2rem 4rem}body.detail-open #detail{display:block}
+body.detail-open .hero,body.detail-open #mody,body.detail-open .about,body.detail-open #news,body.detail-open #downloady{display:none}
+.back{display:inline-block;margin-bottom:1.2rem;padding:.45rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font-weight:600;font-size:.9rem;text-decoration:none}.back:hover{border-color:var(--purple2);color:var(--purple2)}
+#dbody{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:2rem;align-items:start}
+#dbody>*{grid-column:1}#dbody>.dhead{grid-column:1/-1}
+#dbody>#pkbox{grid-column:2;grid-row:2/span 40;position:sticky;top:5.5rem}
+.dhead{display:flex;gap:1.2rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:1.6rem;padding:1.8rem;border:1px solid var(--line);border-radius:28px;background:radial-gradient(500px 220px at 0% 0%,rgba(var(--accr),.28),transparent 70%),var(--s1)}
+.dhead h1{margin:0 0 .6rem;font:700 clamp(1.8rem,4.5vw,2.8rem) var(--hf);letter-spacing:-.04em;line-height:1.05}.dhead .btn{padding:.85rem 1.7rem}.dl-box{min-width:200px}.dl-box details{margin-top:.6rem}
+.picker{border:1px solid var(--line);border-radius:22px;padding:1.2rem;background:var(--s1)}
+.picker h4{margin:0 0 .9rem;font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+.pk-sel{display:grid;gap:.6rem;margin-bottom:.9rem}.pk-sel label{display:flex;flex-direction:column;gap:.25rem;font-size:.75rem;color:var(--muted);font-weight:600}
+.pk-sel select{width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--black);font:inherit;font-weight:600;color:var(--ink)}
+.pk-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:14px;margin-top:.5rem;background:var(--black);transition:.2s}.pk-row:hover{border-color:var(--purple)}
+.pk-row b{font-size:1rem}.pk-row small{display:block;color:var(--muted);margin-top:.1rem;font-size:.75rem;overflow-wrap:anywhere}.pk-row .tag{margin-left:.4rem}.pk-row .btn{padding:.5rem 1rem;flex:0 0 auto}.pk-none{color:var(--muted);margin:.2rem 0 0}
+.sec-title{font:700 1.25rem var(--hf);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.6rem}.sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.gal-main{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--s1);cursor:zoom-in;aspect-ratio:16/9}.gal-main img{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.gal-cap{color:var(--muted);font-size:.9rem;margin:.5rem .2rem 0;min-height:1.3em}
+.gal-thumbs{display:flex;gap:.6rem;margin-top:.7rem;overflow-x:auto;padding-bottom:.4rem}
+.gal-thumbs button{flex:0 0 auto;width:110px;aspect-ratio:16/10;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:#000;opacity:.65;transition:.2s}.gal-thumbs button.on{border-color:var(--purple);opacity:1}.gal-thumbs button:hover{opacity:1}.gal-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.md{overflow-wrap:anywhere}.md h1{font:700 1.9rem var(--hf);margin:1.6rem 0 .6rem}.md h2{font:700 1.5rem var(--hf);margin:2.2rem 0 .6rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}.md h3{font-size:1.2rem;margin:1.6rem 0 .4rem}.md h4{font-size:1.05rem;margin:1.2rem 0 .3rem}
+.md p,.md li{color:#c9c9d8}.md li{margin:.25rem 0}.md a{color:var(--purple2);font-weight:600}.md img{max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin:.4rem 0}
+.md code{background:var(--s2);color:var(--codec);padding:.1rem .4rem;border-radius:6px;font-size:.88em}.md pre{background:#07070b;color:#e8e8f2;padding:1rem;border-radius:14px;overflow-x:auto;border:1px solid var(--line)}.md pre code{background:none;color:inherit;padding:0}
+.md blockquote{margin:1rem 0;padding:.6rem 1rem;border-left:4px solid var(--purple);background:var(--s1);border-radius:0 12px 12px 0}.md blockquote p{margin:.3rem 0}.md hr{border:0;height:1px;background:var(--line);margin:2rem 0}
+.md .tw{overflow-x:auto;margin:.8rem 0}.md table{font-size:.9rem;min-width:420px}.md th,.md td{padding:.5rem .6rem;vertical-align:top}.md th{background:var(--s1);color:var(--ink)}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(5,5,8,.95);display:none;align-items:center;justify-content:center;flex-direction:column;padding:1rem}.lb.open{display:flex}
+.lb img{max-width:96vw;max-height:80vh;object-fit:contain;border-radius:10px}.lb .cap{color:#d8d8e6;margin-top:.8rem;text-align:center;max-width:90vw}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:46px;height:46px;font-size:1.5rem;cursor:pointer}.lb button:hover{background:var(--purple)}.lb .x{top:1rem;right:1rem}.lb .p{left:1rem;top:50%}.lb .n{right:1rem;top:50%}
+/* admin */
+#admin{display:none;max-width:var(--w);margin:0 auto;padding:1rem 1.2rem 3rem}body.admin-open #admin{display:block}
+.alogin{max-width:560px}
+.apanel{display:grid;grid-template-columns:250px minmax(0,1fr);gap:1.4rem;align-items:start}
+.anav{position:sticky;top:5.5rem;display:flex;flex-direction:column;gap:.2rem;padding:.9rem;border:1px solid var(--line);border-radius:22px;background:var(--s1)}
+.ame{display:flex;align-items:center;gap:.7rem;padding:.3rem .4rem .9rem;margin-bottom:.4rem;border-bottom:1px solid var(--line)}.ame b{display:block;line-height:1.2}.ame small{color:var(--muted);font-size:.8rem}
+.av{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:700 1.05rem var(--hf);color:#fff;background:linear-gradient(135deg,var(--purple),var(--purple3))}
+.tab{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;background:none;border:0;color:var(--muted);font:600 .93rem Inter,sans-serif;padding:.62rem .75rem;border-radius:12px;cursor:pointer;text-decoration:none;transition:.15s}
+.tab>span{width:1.4em;text-align:center}.tab:hover{background:var(--s2);color:#fff}.tab.on{background:rgba(var(--accr),.16);color:var(--purple2)}
+.tab .cnt{margin-left:auto;font-size:.75rem;padding:.05rem .5rem;border-radius:999px;background:var(--s2);color:var(--muted)}
+.asep{height:1px;background:var(--line);margin:.5rem 0}
+.ahead{margin:0 0 1.2rem}.ahead h2{margin:0;font-size:clamp(1.5rem,3vw,1.9rem)}.ahead .sub{margin:.2rem 0 0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:1.2rem}
+.stat{border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;background:radial-gradient(260px 120px at 100% 0%,rgba(var(--accr),.16),transparent 70%),var(--s1)}
+.stat small{display:block;color:var(--muted);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}.stat b{display:block;font:700 1.9rem var(--hf);margin-top:.2rem}.stat i{font-style:normal;color:var(--muted);font-size:.82rem}
+.agrid2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.agrid2>.acard{margin:0}
+.mtool{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 1rem}.mtool input,.mtool select{flex:1 1 180px;width:auto!important}
+.mrow{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:.9rem;align-items:center;padding:.7rem;border:1px solid var(--line);border-radius:16px;margin-bottom:.55rem;background:var(--black);transition:.15s}
+.mrow:hover{border-color:rgba(var(--accr),.5)}.mrow.off{opacity:.6;border-style:dashed}
+.mimg{width:64px;height:44px;border-radius:10px;overflow:hidden;background:var(--s2);display:grid;place-items:center;color:var(--muted)}.mimg img{width:100%;height:100%;object-fit:cover;display:block}
+.minfo{min-width:0}.minfo b{overflow-wrap:anywhere}.minfo small{display:block;color:var(--muted);font-size:.8rem;margin-top:.15rem}.minfo .tag{margin:0 0 0 .4rem;vertical-align:middle}
+.mact{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}.mact .abtn{padding:.42rem .7rem;font-size:.85rem}
+.mini{list-style:none;margin:0;padding:0}.mini li{display:flex;justify-content:space-between;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--line);font-size:.92rem}.mini li:last-child{border:0}.mini span{color:var(--muted);white-space:nowrap}
+body.admin-open .banner{display:none!important}
+.banner{max-width:calc(var(--w) - 2.4rem);margin:.2rem auto 0;padding:.75rem 1.1rem;border-radius:14px;border:1px solid rgba(var(--acc2r),.35);background:rgba(var(--accr),.14);color:var(--ink);font-weight:500;text-align:center}.banner a{color:var(--purple2);font-weight:700;margin-left:.4rem}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.agrid2{grid-template-columns:1fr}}
+@media(max-width:860px){.apanel{grid-template-columns:1fr}.anav{position:static;flex-direction:row;overflow-x:auto;padding:.5rem}.ame,.asep{display:none}.tab{width:auto;white-space:nowrap;flex:0 0 auto}.tab .cnt{display:none}
+  .mrow{grid-template-columns:52px minmax(0,1fr)}.mimg{width:52px;height:38px}.mact{grid-column:1/-1;justify-content:flex-start}}
+body.admin-open .hero,body.admin-open #mody,body.admin-open .about,body.admin-open #detail,body.admin-open #news,body.admin-open #downloady{display:none}
+#admin h1{margin:.2rem 0 1.2rem;font:700 clamp(1.6rem,4.5vw,2.3rem) var(--hf);letter-spacing:-.03em}
+.acard{border:1px solid var(--line);border-radius:22px;padding:1.4rem;margin-bottom:1.2rem;background:var(--s1)}
+.acard h3{margin:0 0 .3rem;font:700 1.15rem var(--hf)}.acard p{color:var(--muted);font-size:.92rem;margin:.2rem 0 1rem}.acard label{display:block;font-weight:600;font-size:.9rem;margin:.9rem 0 .35rem}
+.acard input[type=text],.acard input[type=search],.acard input[type=password],.acard textarea,.acard select{width:100%;font:inherit;padding:.65rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--black);color:var(--ink)}
+.acard input:focus,.acard textarea:focus,.acard select:focus{outline:0;border-color:var(--purple);box-shadow:0 0 0 3px rgba(var(--accr),.22)}
+.acard textarea{min-height:110px;resize:vertical}.acard textarea.tall{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem}.acard input[readonly]{opacity:.7}
+.chk{display:flex;align-items:center;gap:.5rem;font-weight:500;margin:.9rem 0 0}.chk input{width:1.05rem;height:1.05rem;accent-color:var(--purple)}
+.arow{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-top:1.1rem}
+.abtn{border:0;cursor:pointer;font:inherit;font-weight:600;background:var(--purple);color:#fff;padding:.7rem 1.4rem;border-radius:12px;transition:.2s}.abtn:hover{background:var(--ph)}.abtn:disabled{opacity:.5;cursor:default}
+.abtn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}.abtn.ghost:hover{background:var(--s2);border-color:var(--purple2)}
+.who{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.who b{color:var(--purple2)}
+.astat{margin-top:1rem;padding:.7rem .9rem;border-radius:12px;font-size:.92rem;background:var(--s2);display:none;overflow-wrap:anywhere}.astat.show{display:block}.astat.ok{background:rgba(34,197,94,.12);color:#86efac}.astat.err{background:rgba(239,68,68,.12);color:#fca5a5}
+.anote,.hint{font-size:.82rem;color:var(--muted);margin-top:.3rem}.runs{width:100%;font-size:.9rem}.runs td{padding:.5rem .2rem}
+.grow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:start;gap:.7rem;border:1px dashed var(--line);border-radius:12px;padding:.7rem;margin-bottom:.6rem}.grow .abtn{justify-self:start;padding:.4rem .9rem}
+.gprev{width:96px;height:72px;border-radius:10px;background:var(--s2);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1.4rem}.gprev img{width:100%;height:100%;object-fit:cover;display:block}.gprev img[hidden]{display:none}
+.gform{display:grid;gap:.4rem;min-width:0}.gform input[type=file]{font:inherit;font-size:.85rem;max-width:100%;color:var(--muted)}.gtag{font-size:.85rem;font-weight:600;color:var(--purple2);overflow-wrap:anywhere}.gbtn{display:flex;gap:.3rem}.gbtn .abtn{padding:.4rem .7rem}
+.drop,.mdrop{display:block;text-align:center;cursor:pointer;border:2px dashed var(--line);border-radius:14px;padding:1.1rem .8rem;margin:.2rem 0 .8rem;color:var(--muted);font-weight:600}.drop:hover,.drop.over,.mdrop:hover,.mdrop.over{border-color:var(--purple);background:var(--s2);color:var(--purple2)}
+/* mobil */
+@media(max-width:860px){.hin{grid-template-columns:1fr}.hviz{height:200px;order:-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#dbody{grid-template-columns:1fr}#dbody>#pkbox{grid-column:1;grid-row:auto;position:static;margin-bottom:1rem}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+@media(max-width:560px){nav a{padding:.4rem .55rem;font-size:.85rem}.logo{font-size:1.05rem}.bar{padding-left:1rem}.grow{grid-template-columns:72px minmax(0,1fr)}.gprev{width:72px;height:56px}.gbtn{grid-column:1/-1}.about .in{padding:1.6rem}}
+/* výber značky */
+#gate{display:none;max-width:900px;margin:0 auto;padding:4rem 1.2rem 5rem;text-align:center}
+body.gate-open #gate{display:block}
+body.gate-open .hero,body.gate-open #mody,body.gate-open .about,body.gate-open #detail,body.gate-open #admin,body.gate-open #news,body.gate-open #downloady{display:none!important}
+body.gate-open nav a,body.gate-open footer .adm{display:none}
+#gate h1{margin:0 0 .6rem;font:700 clamp(2rem,5vw,3.2rem) var(--hf);letter-spacing:-.04em}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:2rem}
+.gcard{display:flex;flex-direction:column;align-items:flex-start;gap:2.2rem;text-align:left;cursor:pointer;color:var(--ink);padding:1.8rem;border:1px solid var(--line);border-radius:28px;background:radial-gradient(420px 200px at 100% 0%,rgba(var(--accr),.3),transparent 70%),var(--s1);transition:.25s;font:inherit}
+.gcard b{font:700 2rem var(--hf);letter-spacing:-.04em}.gcard b span{color:var(--purple2)}
+.gcard i{font-style:normal;font-weight:600;color:var(--purple2)}
+.gcard:hover{border-color:var(--purple);transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.5),var(--glow)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.rev{border:1px solid var(--line);border-radius:22px;padding:1.2rem;background:var(--s1)}
+.rev-sum{display:flex;align-items:baseline;gap:.7rem;color:var(--muted);margin-bottom:1rem;flex-wrap:wrap}
+.rev-big{font:700 1.8rem var(--hf);color:#fbbf24}
+.rev-form{display:grid;gap:.6rem;position:relative;margin-bottom:1.2rem}
+.rev-in{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.rev-stars button{background:none;border:0;font-size:1.8rem;line-height:1;cursor:pointer;color:var(--line);padding:0 .1rem;transition:.15s}
+.rev-stars button.on{color:#fbbf24}.rev-stars button:hover{transform:scale(1.15)}
+.rev-form input[type=text],.rev-form textarea{width:100%;padding:.6rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--black);color:var(--ink);font:inherit}
+.rev-form textarea{min-height:80px;resize:vertical}
+.rev-act{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}.rev-act small{color:var(--muted)}
+.rev-act .btn{border:0;cursor:pointer;font-family:inherit}.rev-act .btn:disabled{opacity:.6;cursor:default}
+.rev-msg{min-height:1.2em;font-size:.88rem}.rev-msg.ok{color:#34d399}.rev-msg.err{color:#f87171}
+.rev-c{padding:.8rem .9rem;border:1px solid var(--line);border-radius:14px;margin-top:.5rem;background:var(--black)}
+.rev-h{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.rev-h small{color:var(--muted);margin-left:auto}
+.rev-s{color:#fbbf24;letter-spacing:.05em}
+.rev-c p{margin:.4rem 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.rev-c.adm .rev-h small{margin-left:0}.rev-c.adm .abtn{margin-left:auto}
+
+/* ===== NOVÝ ŠTÝL: aurora + sklo + bento karty ===== */
+:root{--hf:"Sora","Inter",system-ui,sans-serif;--auxr:56,189,248;--black:#07070d;--s1:#0f0f18;--s2:#171723;--line:#23233a}
+html.brand-firiii{--auxr:251,146,60}
+body{background-color:var(--black);background-image:radial-gradient(820px 520px at 6% -6%,rgba(var(--accr),.32),transparent 65%),radial-gradient(700px 480px at 96% 4%,rgba(var(--auxr),.15),transparent 65%),radial-gradient(900px 620px at 50% 112%,rgba(var(--deep),.25),transparent 70%)}
+body{min-height:100vh;background-repeat:no-repeat}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000,transparent 75%)}
+/* lišta */
+.bar{border-radius:18px;background:rgba(15,15,24,.66);border-color:rgba(255,255,255,.08);box-shadow:0 8px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)}
+.logo::before{content:"";display:inline-block;width:.6em;height:.6em;margin-right:.55em;border-radius:3px;background:linear-gradient(135deg,var(--purple2),rgb(var(--auxr)));transform:rotate(45deg);vertical-align:.05em;box-shadow:0 0 14px rgba(var(--accr),.75)}
+nav a{border-radius:12px}.lang{border-radius:12px}.lang button{border-radius:10px}
+/* úvod: na stred, žiara za nadpisom, chipy v rade */
+.hero{position:relative;overflow:hidden;padding:5.5rem 1.2rem 4.5rem;text-align:center}
+.hin{grid-template-columns:1fr;gap:2.2rem;justify-items:center}
+.htxt{display:flex;flex-direction:column;align-items:center}
+.kick{border-radius:10px;letter-spacing:.16em}
+.hero h1{font-size:clamp(2.6rem,7.4vw,5.6rem);line-height:1;letter-spacing:-.055em;max-width:18ch}
+.hero p{max-width:560px;margin:1.4rem auto 2.2rem;font-size:1.12rem}
+.cta{padding:1rem 2rem;background:linear-gradient(135deg,var(--purple),var(--purple3));box-shadow:var(--glow),inset 0 1px 0 rgba(255,255,255,.22)}
+.cta:hover{background:linear-gradient(135deg,var(--ph),var(--purple))}
+.hviz{height:auto;order:0;display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+.hc{position:static;transform:none!important;border-radius:12px;padding:.5rem 1rem;font-size:.88rem;background:rgba(255,255,255,.04);box-shadow:none}
+.orb{position:absolute;inset:auto;left:50%;top:-170px;width:min(820px,130vw);height:560px;transform:translateX(-50%);border-radius:50%;z-index:-1;filter:blur(36px);opacity:.75;box-shadow:none;background:radial-gradient(circle at 50% 42%,rgba(var(--accr),.6),rgba(var(--accr),.14) 45%,transparent 70%);-webkit-mask-image:linear-gradient(to bottom,#000 50%,transparent 92%);mask-image:linear-gradient(to bottom,#000 50%,transparent 92%)}
+/* sekcie */
+section{padding:3rem 1.2rem 3.5rem}
+h2{font-size:clamp(2rem,4.6vw,3.1rem);letter-spacing:-.045em}
+#mody h2{display:inline-block;background:linear-gradient(120deg,#fff,var(--purple2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{border-radius:16px;background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.chips button{border-radius:12px}
+.chips button.active{background:linear-gradient(135deg,var(--purple),var(--purple3))}
+.gh{font-size:1.05rem;text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin:2.8rem 0 1.1rem}
+.gh::before{width:9px;height:9px;border-radius:50%;background:var(--purple2);box-shadow:0 0 14px var(--purple)}
+.gh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--accr),.55),transparent)}
+/* karty: bento – prvá je veľká */
+.grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:1.1rem}
+.card{grid-column:span 4;border-radius:22px;border-color:rgba(255,255,255,.08);background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,.01)),var(--s1)}
+.card:hover{border-color:rgba(var(--accr),.7);box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 40px rgba(var(--accr),.2);transform:translateY(-4px)}
+.card:first-child{grid-column:span 8;flex-direction:row}
+.card:first-child:last-child{grid-column:1/-1}
+.card:first-child .cimg{flex:1.25;aspect-ratio:auto;min-height:260px}
+.card:first-child .cbody{flex:1;justify-content:center;padding:1.8rem}
+.card:first-child h3{font-size:1.7rem}
+.card:first-child p{-webkit-line-clamp:4;font-size:.95rem}
+.card:first-child .cfoot{margin-top:1.2rem}
+.cimg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(7,7,13,.55),transparent 55%);pointer-events:none}
+.cbadge{border-radius:10px;background:rgba(var(--accr),.28);border-color:rgba(var(--acc2r),.35)}
+.cfoot span{font-size:.7rem;color:var(--muted);background:rgba(255,255,255,.05);padding:.3rem .65rem;border-radius:999px;letter-spacing:.04em}
+.cfoot b{background:rgba(var(--accr),.16);color:var(--purple2);padding:.35rem .8rem;border-radius:999px}
+.card:hover .cfoot b{background:var(--purple);color:#fff}
+/* tlačidlá, kontakt, detail */
+.btn{border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--purple3))}
+.btn:hover{background:linear-gradient(135deg,var(--ph),var(--purple))}
+.about .in{border-radius:28px;border-color:rgba(255,255,255,.08);background:radial-gradient(520px 260px at 100% 0%,rgba(var(--accr),.32),transparent 70%),radial-gradient(420px 220px at 0% 100%,rgba(var(--auxr),.14),transparent 70%),var(--s1)}
+.dhead{border-radius:26px;border-color:rgba(255,255,255,.08)}
+.picker,.rev{border-radius:20px}
+footer{border-top-color:rgba(255,255,255,.06)}
+@media(max-width:1000px){.card{grid-column:span 6}.card:first-child{grid-column:1/-1}}
+@media(max-width:860px){.hero{padding:3.5rem 1.2rem 3rem}.card:first-child{flex-direction:column}.card:first-child .cimg{min-height:0;aspect-ratio:16/9;flex:none}.card:first-child .cbody{padding:1.1rem}.card:first-child h3{font-size:1.3rem}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card,.card:first-child{grid-column:1/-1}.logo::before{display:none}}
+/* samostatné stránky */
+body:not([data-page="home"]) .hero,body:not([data-page="home"]) #news{display:none}
+body:not([data-page="mods"]) #mody{display:none}
+body:not([data-page="dl"]) #downloady{display:none}
+body:not([data-page="contact"]) .about{display:none}
+nav a.on{color:#fff;background:var(--s2)}
+#news{max-width:var(--w);margin:0 auto;padding:0 1.2rem 3rem}
+#news .nin{padding:2rem 2.2rem;border:1px solid rgba(var(--acc2r),.35);border-radius:24px;background:radial-gradient(500px 220px at 0% 0%,rgba(var(--accr),.3),transparent 70%),var(--s1)}
+#news h2{margin:.9rem 0 .4rem;font:700 1.6rem var(--hf);letter-spacing:-.02em}
+#news p{color:var(--muted);max-width:620px;margin:0 0 1.2rem}#news .md{margin:0 0 1.2rem;max-width:680px}#news .md p{margin:.5rem 0;color:var(--muted)}#news .md ul,#news .md ol{color:var(--muted);padding-left:1.3rem;margin:.5rem 0}#news .md li{margin:.25rem 0}
+#downloady h2{display:inline-block;background:linear-gradient(120deg,#fff,var(--purple2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dlrow{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;padding:.9rem 1.1rem;margin-bottom:.6rem;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,var(--s1),#0f0f16)}
+.dlrow .dn{flex:1;min-width:11rem}.dlrow .dn a{color:inherit;font-weight:600;text-decoration:none}.dlrow .dn a:hover{color:var(--purple2)}
+.dlrow .dn small{display:block;color:var(--muted)}
+.dlrow .btn.ghostb{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.dlrow.legacy,.pk-row.legacy{opacity:.85}
+.lbadge{display:inline-block;margin-left:.5rem;padding:.1rem .5rem;border-radius:999px;border:1px solid #f59e0b;color:#f59e0b;font:700 .68rem Inter,sans-serif;letter-spacing:.08em;vertical-align:middle}
+.legnote{margin:0 0 1rem;padding:.8rem 1rem;border:1px solid rgba(245,158,11,.5);border-radius:14px;background:rgba(245,158,11,.1);color:#fbbf24}
+</style>
 </head>
-<body>
+<body data-page="home">
+<header><div class="bar">
+  <a class="logo" href="#top">Tajiii<span>Mods</span></a>
+  <nav><a href="#top" data-i="home">Domov</a><a href="#mody" data-i="mods">Mody</a><a href="#downloady" data-i="dlPage">Downloady</a><a href="#kontakt" data-i="contact">Kontakt</a><a href="#" id="switchB" data-i="switchB"></a><span class="lang"><button data-l="sk">SK</button><button data-l="en">EN</button></span></nav>
+</div></header>
+
+<div class="banner" id="sitebanner" hidden></div>
+<div id="gate"><div class="gin">
+  <h1 data-i="gateT"></h1><p class="sub" data-i="gateP"></p>
+  <div class="gcards">
+    <button class="gcard" data-brand="tajiii"><b>Tajiii<span>Mods</span></b><i><span data-i="gateGo"></span> →</i></button>
+    <button class="gcard" data-brand="firiii"><b>Firiii<span>Mods</span></b><i><span data-i="gateGo"></span> →</i></button>
+  </div>
+</div></div>
+
+<div class="hero" id="top"><div class="hin">
+  <div class="htxt">
+    <span class="kick">Minecraft · ETS2</span>
+    <h1 data-ih="hero"></h1>
+    <p data-ih="heroP"></p>
+    <a class="cta" href="#mody" data-i="cta"></a>
+  </div>
+  <div class="hviz" aria-hidden="true"><div class="orb"></div><div class="hc c1">⛏️ Minecraft</div><div class="hc c2">🚛 ETS2</div><div class="hc c3">.jar · .scs</div></div>
+</div></div>
+
+<div id="news" hidden><div class="nin">
+  <span class="kick" id="newsK"></span>
+  <h2 id="newsT"></h2>
+  <div id="newsB" class="md"></div>
+  <a class="cta" id="newsA" href="#mody"></a>
+</div></div>
+
+<section id="downloady">
+  <h2 data-i="dlPage"></h2>
+  <p class="sub" data-i="dlSub"></p>
+  <div id="dlcontent"></div>
+</section>
+
+<section id="mody">
+  <h2 data-i="mods"></h2>
+  <p class="sub" data-i="sub"></p>
+  <div class="chips" id="tabs">
+  </div>
+  <div id="content"></div>
+</section>
+
+<div class="about" id="kontakt"><div class="in">
+  <h2 data-i="contact"></h2>
+  <p data-i="contactP"></p>
+  <p class="dc"><a class="btn dcbtn" href="https://discord.gg/YTh3HkXet" target="_blank" rel="noopener noreferrer">💬 <span data-i="dcServer"></span></a></p>
+  <p class="dcnick"><span data-i="dcNick"></span>: <strong>tajiii8095</strong></p>
+</div></div>
+
+<div id="detail">
+  <a class="back" href="#mody" data-i="back"></a>
+  <div id="dbody"></div>
+</div>
+
+<div id="admin">
+  <a class="back" href="#mody" data-i="back"></a>
+  <h1 data-i="admTitle"></h1>
+  <div id="admbody"></div>
+</div>
+
+<div class="lb" id="lb" aria-modal="true" role="dialog">
+  <button class="x" data-a="close" aria-label="Close">×</button>
+  <button class="p" data-a="prev" aria-label="Previous">‹</button>
+  <button class="n" data-a="next" aria-label="Next">›</button>
+  <img id="lbimg" alt=""><div class="cap" id="lbcap"></div>
+</div>
+
+<footer><span data-i="foot"></span><a class="adm" href="#admin" aria-label="Admin" title="Admin">🔒</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+
 <script>
-fetch("https://prihlasovanie.taii.workers.dev/page")
-  .then(r => { if (!r.ok) throw 0; return r.text(); })
-  .then(h => { document.open(); document.write(h); document.close(); })
-  .catch(() => { document.body.textContent = "Stránku sa nepodarilo načítať, skús to o chvíľu."; });
+/* ============================================================
+   NASTAVENIA
+   Stránka si sama načíta súbory z GitHub Releases a zoradí ich
+   podľa verzie. Najnovšia je na karte, ostatné idu do archívu.
+   Staci nahrat novy .jar do Releases, index.html menit netreba.
+   Mody sa spravujú v admin paneli a ukladajú sa do Cloudflare Workera (KV). Zoznam nižšie je len záloha.
+   ============================================================ */
+const REPO = "tajiii8095/tajiii8095.github.io";   // repozitár, kde sú Releases
+const WORKER = "https://prihlasovanie.taii.workers.dev";   // URL Cloudflare Workera (bez lomky na konci): admin + úložisko modov
+/* Mody, kategórie, popisy, obrázky aj súbory .jar sú uložené v Cloudflare Workers KV (cez WORKER).
+   Kým tam ešte nič nie je (pred prenosom v admin paneli), stránka číta staré súbory z GitHubu. */
+let SRC = "gh";      // "kv" = dáta z Workera, "gh" = staré súbory v repozitári
+let RATES = {};      // priemerné hodnotenia modov z Workera: {id: {a, n}}
+let HKEYS = {};      // podpisy na stiahnutie skrytých súborov (dostane ich len prihlásený admin)
+let COUNTS = {};     // počty stiahnutí súborov uložených vo Workeri
+let SETTINGS = {};   // texty stránky z admin panelu (sekcia Stránka)
+
+/* ZNAČKY: každá má vlastný zoznam modov (file), vlastný admin (GitHub účet) a vlastný Discord workflow.
+   Kamarát sa musí pridať do repozitára ako collaborator (Settings > Collaborators), aby mohol ukladať. */
+const BRANDS = {
+  tajiii:{name:"TajiiiMods", admin:"tajiii8095",         file:"mods.json", cats:"categories.json", ext:".jar · .scs", workflow:"discord-release.yml",        nick:"tajiii8095",         discord:"https://discord.gg/YTh3HkXet"},
+  firiii:{name:"FiriiiMods", admin:["tajiii8095","DOPLN_GITHUB_MENO"],  file:"mods-firiii.json", cats:"categories-firiii.json", ext:".jar", workflow:"discord-release-firiii.yml", nick:"firicek", discord:"https://discord.gg/YTh3HkXet"}
+};
+const DEFAULT_CATS = {   // východiskové kategórie; menia sa v admin paneli (ukladajú sa do cats súboru)
+  tajiii:[{id:"minecraft",label:"⛏️ Minecraft"},{id:"ets2",label:"🚛 Euro Truck Simulator 2",sm:true}],
+  firiii:[{id:"minecraft",label:"⛏️ Minecraft"}]
+};
+let BID = null;
+try { const q = new URLSearchParams(location.search).get("brand");   // odkaz ?brand=firiii vyberie značku rovno
+  if (BRANDS[q]) sessionStorage.setItem("brand", q); BID = sessionStorage.getItem("brand"); } catch(e){}
+if (!BRANDS[BID]) BID = null;
+const B = BRANDS[BID || "tajiii"];
+if (!BID) document.body.classList.add("gate-open");
+document.documentElement.classList.toggle("brand-firiii", BID === "firiii");
+
+const MODS = [
+  {id:"tv-radio", game:"minecraft", name:"TV Radio",
+   desc:{sk:"Rádio a televízne vysielanie v Minecrafte (univerzálna verzia): vysielače, veže, antény a televízory.",en:"Radio and TV broadcasting in Minecraft (universal version): transmitters, towers, antennas and televisions."},
+   mc:"Universal 26.2",
+   icon:"mods/tv-radio/icon-banner-tv-radio.png",   // jedna profilovka (náhľad na karte)
+   prefix:"tv-radio-mod",
+   // súbory pre každý loader: názov súboru musí začínať týmto prefixom (napr. tv-radio-neoforge-6.3.8-mc26.2.jar)
+   prefixes:[{p:"tv-radio-mod",loader:"universal"},{p:"tv-radio-neoforge",loader:"universal"}],
+   zaloha:["https://github.com/tajiii8095/tajiii8095.github.io/releases/download/tvradio/tv-radio-mod-6.2.2.jar"],
+   readme:{sk:"mods/tv-radio/README.sk.md", en:"mods/tv-radio/README.md"},
+   gallery:[
+     {src:"mods/tv-radio/modern-tv.png",
+      cap:{sk:"Moderný televízor",en:"Modern Television"}},
+     {src:"mods/tv-radio/radio-transmitter.webp",
+      cap:{sk:"Rádiový vysielač",en:"Radio Transmitter"}},
+     {src:"mods/tv-radio/control-panel.png",
+      cap:{sk:"Ovládací panel vysielačov",en:"Transmitter Control Panel"}},
+     {src:"mods/tv-radio/digital-transmitter.png",
+      cap:{sk:"Digitálny (DVB-T) vysielač",en:"Digital (DVB-T) transmitter"}},
+     {src:"mods/tv-radio/analog-transmitter.png",
+      cap:{sk:"Analógový vysielač",en:"Analog transmitter"}}
+   ]}
+];
+/* ============================================================ */
+
+const TX = {
+  sk:{home:"Úvod",dlPage:"Downloady",dlSub:"Programy a ďalšie súbory na stiahnutie.",dlGet:"Stiahnuť",dlEmpty:"Zatiaľ tu nie sú žiadne súbory.",dlWait:"Sťahujem",dlLegacy:"Legacy verzie",dlLegacyNote:"⚠️ Tieto verzie sú zastarané (outdated) a už nie sú použiteľné. Ostávajú tu len ako archív. Na bežné používanie si stiahni najnovšiu verziu.",newsKick:"🔜 Čoskoro",newsP:"Na novej verzii sa pracuje. Sleduj stránku a Discord server, napíšeme tam, keď bude hotová.",newsGo:"Pozrieť mod",newsKickRel:"🎉 Vyšlo",newsTitleRel:"Vyšiel nový update modu {m}!",newsPRel:"Nová verzia je už dostupná na stiahnutie.",newsGoRel:"Stiahnuť",newsTitle:"Pripravuje sa veľký update modu {m}",mods:"Mody",contact:"Kontakt",
+      hero:"Mody pre <em>Minecraft</em><br>a <em>Euro Truck Simulator 2</em>",
+      heroP:"Vlastné projekty, opravy a doplnky. Najnovšie verzie a archív všetkých starších vydaní na jednom mieste.",
+      cta:"Prezrieť mody",sub:"Vyber hru a stiahni si najnovšiu verziu alebo niektorú zo starších v archíve.",all:"Všetko",
+      contactP:"Nápad, chyba alebo otázka k modu? Pripoj sa na Discord server alebo mi napíš priamo.",dcServer:"Discord server",dcNick:"Môj Discord nick",
+      foot:"Nezávislé mody. Minecraft a Euro Truck Simulator 2 sú ochranné známky ich vlastníkov.",
+      smTitle:"Stiahnutie cez ShareMods",dl:"Stiahnuť",dlTotal:"Počet stiahnutí všetkých verzií",dlv:"Stiahnuť v",arch:"Archív",archEmpty:"Archív (prázdny)",noOld:"Zatiaľ nie sú staršie verzie.",
+      ver:"Verzia",date:"Dátum",na:"Zatiaľ nie je dostupná",none:"Zatiaľ žiadne mody.",load:"Načítavam…",
+      back:"← Späť na mody",detail:"Popis a galéria",gallery:"Galéria",descr:"Popis",noReadme:"Popis zatiaľ nie je dostupný.",
+      readmeErr:"Popis sa nepodarilo načítať.",notFound:"Tento mod neexistuje.",
+      admTitle:"Admin panel",admLogin:"Prihlásenie",admLoginP:"Prístup má len majiteľ stránky. Prihlás sa menom a heslom.",
+      admUser:"Meno",admPass:"Heslo",admBadLogin:"Nesprávne meno alebo heslo.",admNoWorker:"Admin server (Worker) ešte nie je nastavený. Vlož jeho URL do WORKER v index.html.",admNetErr:"Nepodarilo sa spojiť s admin serverom.",admRemember:"Zapamätať v tomto prehliadači",admSignIn:"Prihlásiť",admSignOut:"Odhlásiť",admChecking:"Overujem…",
+      admBadToken:"Relácia vypršala, prihlás sa znova.",admNoRepo:"Token nevidí tento repozitár.",admDenied:"Nemáš prístup. Tento panel je len pre majiteľa.",
+      admAs:"Prihlásený ako",admTestT:"Testovací Discord release",admTestP:"Pošle skúšobný oznam do Discordu, presne taký, aký sa posiela pri novom release (s označením TEST).",
+      admRelTitle:"Názov releasu",admRelBody:"Popis zmien",admPre:"Označiť ako predbežnú verziu",admSend:"Poslať test na Discord",
+      admNeedTitle:"Vyplň názov releasu.",admQueued:"Odoslané na GitHub, čakám na workflow…",admOk:"✅ Test je na Discorde.",admRun:"Workflow beží…",
+      admFail:"Nepodarilo sa spustiť workflow",admFail404:"Workflow nenájdený alebo token nemá oprávnenie Actions: Read and write.",admFail422:"Workflow nemá workflow_dispatch alebo vetva neexistuje. Nahraj nový discord-release.yml do repozitára.",
+      admRunFail:"❌ Workflow zlyhal",admOpen:"otvoriť",admRuns:"Posledné odoslania",admNoRuns:"Zatiaľ žiadne.",admRefresh:"Obnoviť",
+      admNote:"Stránka je verejná, ale bez správneho mena a hesla sa nikto nedostane dnu ani nič neodošle. Heslá, GitHub token aj webhook sú uložené mimo stránky.",
+      admTokenHow:"Vytvoriť token"},
+
+  en:{home:"Home",dlPage:"Downloads",dlSub:"Programs and other files to download.",dlGet:"Download",dlEmpty:"No files here yet.",dlWait:"Downloading",dlLegacy:"Legacy versions",dlLegacyNote:"⚠️ These versions are outdated and no longer usable. They are kept here as an archive only. For normal use, download the latest version.",newsKick:"🔜 Coming soon",newsP:"A new version is in the works. Follow the site and the Discord server, we will post there when it is ready.",newsGo:"View mod",newsKickRel:"🎉 Out now",newsTitleRel:"The new {m} update is out!",newsPRel:"The new version is available to download now.",newsGoRel:"Download",newsTitle:"A big update for the {m} mod is on the way",mods:"Mods",contact:"Contact",
+      hero:"Mods for <em>Minecraft</em><br>and <em>Euro Truck Simulator 2</em>",
+      heroP:"Original projects, fixes and add-ons. The latest versions and an archive of all older releases in one place.",
+      cta:"Browse mods",sub:"Pick a game and download the latest version or any older one from the archive.",all:"All",
+      contactP:"Got an idea, a bug or a question about a mod? Join the Discord server or message me directly.",dcServer:"Discord server",dcNick:"My Discord nick",
+      foot:"Independent mods. Minecraft and Euro Truck Simulator 2 are trademarks of their respective owners.",
+      smTitle:"Download via ShareMods",dl:"Download",dlTotal:"Total downloads of all versions",dlv:"Download v",arch:"Archive",archEmpty:"Archive (empty)",noOld:"No older versions yet.",
+      ver:"Version",date:"Date",na:"Not available yet",none:"No mods yet.",load:"Loading…",
+      back:"← Back to mods",detail:"Description & gallery",gallery:"Gallery",descr:"Description",noReadme:"No description yet.",
+      readmeErr:"Could not load the description.",notFound:"This mod does not exist.",
+      admTitle:"Admin panel",admLogin:"Sign in",admLoginP:"Owner access only. Sign in with your username and password.",
+      admUser:"Username",admPass:"Password",admBadLogin:"Wrong username or password.",admNoWorker:"The admin server (Worker) is not set up yet. Put its URL into WORKER in index.html.",admNetErr:"Could not reach the admin server.",admRemember:"Remember in this browser",admSignIn:"Sign in",admSignOut:"Sign out",admChecking:"Checking…",
+      admBadToken:"The session expired, please sign in again.",admNoRepo:"The token cannot see this repository.",admDenied:"Access denied. This panel is for the owner only.",
+      admAs:"Signed in as",admTestT:"Test Discord release",admTestP:"Sends a trial announcement to Discord, exactly like the one sent for a new release (marked TEST).",
+      admRelTitle:"Release title",admRelBody:"Release notes",admPre:"Mark as pre-release",admSend:"Send test to Discord",
+      admNeedTitle:"Enter a release title.",admQueued:"Sent to GitHub, waiting for the workflow…",admOk:"✅ The test is on Discord.",admRun:"Workflow running…",
+      admFail:"Could not start the workflow",admFail404:"Workflow not found, or the token lacks Actions: Read and write.",admFail422:"The workflow has no workflow_dispatch or the branch does not exist. Upload the new discord-release.yml to the repository.",
+      admRunFail:"❌ Workflow failed",admOpen:"open",admRuns:"Recent sends",admNoRuns:"None yet.",admRefresh:"Refresh",
+      admNote:"The page is public, but nobody gets in or sends anything without the right username and password. Passwords, the GitHub token and the webhook are kept off the page.",
+      admTokenHow:"Create a token"}
+};
+Object.assign(TX.sk,{view:"Zobraziť mod"});Object.assign(TX.en,{view:"View mod"});
+Object.assign(TX.sk,{legNote:"⚠️ Verzie označené LEGACY sú zastarané (outdated) a už nie sú použiteľné. Ostávajú tu len ako archív a na bežné používanie ich nepoužívaj.",pickTitle:"Stiahnuť manuálne",pickGame:"Verzia hry",pickLoader:"Loader",pickNone:"Pre túto kombináciu zatiaľ nie je žiadny súbor.",pickLatest:"Najnovšia"});
+Object.assign(TX.en,{legNote:"⚠️ Versions marked LEGACY are outdated and no longer usable. They are kept here as an archive only, so do not use them for normal play.",pickTitle:"Download manually",pickGame:"Game version",pickLoader:"Loader",pickNone:"No file for this combination yet.",pickLatest:"Latest"});
+Object.assign(TX.sk,{gateT:"Vyber si značku",gateP:"Dvaja tvorcovia, dve oddelené stránky s modmi. Vyber, ktorú chceš otvoriť.",gateGo:"Otvoriť",switchB:"Zmeniť značku"});
+Object.assign(TX.en,{gateT:"Choose a brand",gateP:"Two creators, two separate mod pages. Pick the one you want to open.",gateGo:"Open",switchB:"Switch brand"});
+const TXDEF = {sk:{heroP:TX.sk.heroP, foot:TX.sk.foot}, en:{heroP:TX.en.heroP, foot:TX.en.foot}};
+let lang = "sk";
+try { const saved = localStorage.getItem("lang");
+  if (saved === "sk" || saved === "en") lang = saved;
+  else { const n = (navigator.language||"").toLowerCase(); lang = (n.startsWith("sk") || n.startsWith("cs")) ? "sk" : "en"; } } catch(e){}
+if (lang !== "sk" && lang !== "en") lang = "en";
+const t = k => TX[lang][k];
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(e => { if (e.dataset.i in TX[lang]) e.textContent = t(e.dataset.i); });   // data-i je aj číslo modu pri tlačidlách v admine
+  document.querySelectorAll("[data-ih]").forEach(e => e.innerHTML = t(e.dataset.ih));
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.l === lang));
+  updBanner();
+}
+/* oznam navrchu stránky (admin > Stránka) */
+function updBanner(){
+  try { renderNews(); } catch(e){}
+  const el = document.getElementById("sitebanner"); if (!el) return;
+  const S = SETTINGS || {}, txt = S["banner_" + lang] || S.banner_en || S.banner_sk || "";
+  el.hidden = !(S.banner_on && txt) || document.body.classList.contains("gate-open");
+  if (!el.hidden) el.innerHTML = esc(txt) + (/^https?:\/\//i.test(S.banner_link || "") ? `<a href="${esc(S.banner_link)}" target="_blank" rel="noopener noreferrer">${lang === "sk" ? "Viac" : "More"} →</a>` : "");
+}
+const HEROD = {sk:"", en:""};   // predvolený nadpis podľa kategórií
+const GAMES = {}, CATSM = new Set();   // id kategórie -> názov; CATSM = kategórie so sťahovaním cez ShareMods
+let CATS = [];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plain = l => String(l).replace(/^[^\p{L}\p{N}]+/u, "");
+function setCats(list){
+  CATS = list.filter(c => c && c.id && c.label).map(c => ({id:String(c.id), label:String(c.label), sm:!!c.sm}));
+  Object.keys(GAMES).forEach(k => delete GAMES[k]); CATSM.clear();
+  CATS.forEach(c => { GAMES[c.id] = c.label; if (c.sm) CATSM.add(c.id); });
+  const em = CATS.map(c => "<em>" + esc(plain(c.label)) + "</em>");
+  const j = and => em.length < 2 ? em.join("") : em.slice(0,-1).join(", ") + "<br>" + and + " " + em[em.length-1];
+  TX.sk.hero = HEROD.sk = "Mody pre " + j("a"); TX.en.hero = HEROD.en = "Mods for " + j("and");
+}
+setCats(DEFAULT_CATS[BID || "tajiii"]);
+const stripMc = n => String(n).replace(/[-_+.]?mc[-_]?\d+(?:\.\d+)+/ig,"").replace(/\+\d+(?:\.\d+)+(?=[-_.+]|$)/g,"");
+const verOf = n => (stripMc(n).match(/(\d+(?:\.\d+)+)/)||[,"?"])[1];
+const LOADERS = {universal:"Universal", fabric:"Fabric", neoforge:"NeoForge", forge:"Forge", quilt:"Quilt"};
+const loaderOf = (name, m) => { const s=(String(name)+" "+m.mc).toLowerCase();
+  for (const k of ["universal","neoforge","fabric","quilt","forge"]) if (s.includes(k)) return k; return "other"; };
+const gameOf = (name, m) => { const a=String(name).match(/mc[-_]?(\d+(?:\.\d+)+)/i)||String(name).match(/\+(\d+(?:\.\d+)+)/);
+  if (a) return a[1]; const b=String(m.mc).match(/(\d+(?:\.\d+)+)/); return b?b[1]:"?"; };
+const prefList = m => (m.prefixes&&m.prefixes.length) ? m.prefixes.map(x=>x.p) : [m.prefix];
+const prefLoader = (m, file) => { const f=String(file).toLowerCase(); const x=(m.prefixes||[]).find(x=>f.startsWith(x.p)); return x&&x.loader||""; };
+const baseName = u => decodeURIComponent(String(u).split("/").pop());
+const isRel = u => !!u && !/^(https?:|data:|blob:|\/)/i.test(u);
+const cpath = p => p.split("/").map(encodeURIComponent).join("/");
+/* relatívna cesta (mods/<id>/…) -> adresa súboru vo Workeri (alebo na GitHub Pages pred prenosom) */
+const asset = u => !u ? "" : (SRC === "kv" && isRel(u)) ? `${WORKER}/f/${BID || "tajiii"}/${cpath(u)}` : u;
+/* kópia modu na zobrazenie: obrázky a popisy ako plné adresy */
+function liveMod(m){
+  const L = u => (typeof adm !== "undefined" && adm.prev && adm.prev[u]) || asset(u);
+  const readme = {}; for (const k of Object.keys(m.readme || {})) readme[k] = asset(m.readme[k]);
+  return Object.assign({}, m, {icon: L(m.icon), readme, gallery: (m.gallery || []).map(g => Object.assign({}, g, {src: L(g.src)}))});
+}
+const famKey = m => (m.name||"").toLowerCase().replace(/neoforge|fabric|forge|quilt/g,"").replace(/[^\p{L}\p{N}]+/gu,"");
+const cmp = (a,b) => { const x=a.split(".").map(Number), y=b.split(".").map(Number);
+  for (let i=0;i<Math.max(x.length,y.length);i++){ const d=(y[i]||0)-(x[i]||0); if(d) return d; } return 0; };
+
+let RELEASES = null;   // súbory z GitHub Releases (verejné API), načítajú sa raz
+async function getReleases(){
+  if (RELEASES) return RELEASES;
+  const list = [];
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`);
+    if (r.ok) for (const rel of await r.json()) { if (rel.draft) continue;
+      for (const a of rel.assets||[]) list.push({name:a.name, url:a.browser_download_url, dc:a.download_count||0, date:(rel.published_at||"").slice(0,10), note:rel.name||""}); }
+  } catch(e){}
+  return RELEASES = list;
+}
+const relMatch = (m, a) => { const low = a.name.toLowerCase(); return prefList(m).some(p=>p && low.startsWith(p)) && /\.(jar|zip)$/.test(low); };
+async function loadVersions(){
+  for (const m of MODS) m.versions = [];
+  /* súbory nahraté do Workera (admin panel) */
+  for (const m of MODS) for (const f of m.files||[])
+    m.versions.push({file:f.name, v:verOf(f.name), date:f.date||"", note:"", url:asset(f.path) + (HKEYS[f.path] ? "?k=" + HKEYS[f.path] : ""), hidden:!!f.hidden, dc:(f.dc0||0) + (COUNTS[f.path]||0), kv:true, legacy:!!f.legacy});
+  if (SRC === "gh") try {   // GitHub Releases sa čítajú len pred prenosom do Workera
+    for (const a of await getReleases()){
+      {
+        for (const m of MODS) if (relMatch(m, a) && !(m.files||[]).some(f => f.name.toLowerCase() === a.name.toLowerCase()))
+          m.versions.push({file:a.name, v:verOf(a.name), date:a.date, note:a.note, url:a.url, dc:a.dc});
+      }
+    }
+  } catch(e){}
+  if (!adm.token) for (const m of MODS) m.versions = m.versions.filter(x => !x.hidden);
+  for (const m of MODS){
+    if ((m.sharemods||[]).length) m.versions = m.sharemods.filter(x => adm.token || !x.hidden).map(x => ({file:"", v:(String(x.v).match(/\d+(?:\.\d+)*/)||[String(x.v)])[0], date:x.date||"", note:"", url:x.url, sm:true, hidden:!!x.hidden}));
+    if (!m.versions.length && SRC === "gh") m.versions = (m.zaloha||[]).map(u=>({file:baseName(u), v:verOf(u), date:"", note:"", url:u}));
+    for (const x of m.versions){ x.loader = prefLoader(m, x.file||"") || loaderOf(x.file||"", m); x.mc = gameOf(x.file||"", m); }
+    m.versions.sort((a,b)=>cmp(a.v,b.v));
+    m.downloads = m.versions.some(x=>x.dc!==undefined) ? m.versions.reduce((n,x)=>n+(x.dc||0),0) : null;
+  }
+}
+
+const tgt = x => x && x.sm ? ' target="_blank" rel="noopener noreferrer"' : "";
+const smTag = x => x && x.sm ? `<span class="tag">ShareMods</span>` : "";
+function smListHtml(m){
+  const rows = m.versions || [];
+  return `<div class="picker"><h4>${t("smTitle")}</h4>`
+    + rows.map((f,i)=>`<div class="pk-row"><div><b>${esc(f.v)}</b>${f.hidden?`<span class="lbadge">🙈 ${lang==="sk"?"SKRYTÉ":"HIDDEN"}</span>`:(i===rows.findIndex(x=>!x.hidden)?`<span class="tag">${t("pickLatest")}</span>`:"")}${f.date?`<small>${esc(f.date)}</small>`:""}</div>
+        <a class="btn" href="${esc(f.url)}"${tgt(f)}>${t("dl")}</a></div>`).join("") + `</div>`;
+}
+const dlTag = m => m.downloads==null ? "" : `<span class="tag" title="${t("dlTotal")}">⬇ ${m.downloads.toLocaleString(lang==="sk"?"sk-SK":"en-US")}</span>`;
+
+function thumbOf(m){ const g=(m.gallery||[])[0], src=m.icon||(g&&g.src);
+  return src ? `<img loading="lazy" src="${esc(src)}" alt="${esc(m.name)}">` : "⬡"; }
+
+function card(m){
+  const latest = m.versions.find(x => !x.hidden) || m.versions[0];
+  const cat = GAMES[m.game] ? plain(GAMES[m.game]) : "";
+  const meta = [m.mc, latest ? "v" + latest.v : t("na"), RATES[m.id] && RATES[m.id].n ? "★ " + RATES[m.id].a.toFixed(1) + " (" + RATES[m.id].n + ")" : ""].filter(Boolean).map(esc).join(" · ");
+  return `<a class="card" href="#mod/${esc(m.id)}">
+    <div class="cimg">${cat?`<span class="cbadge">${esc(cat)}</span>`:""}${thumbOf(m)}</div>
+    <div class="cbody"><h3>${esc(m.name)}</h3><p>${esc(m.desc[lang])}</p>
+      <div class="cfoot"><span>${meta}</span><b>${t("view")} ↗</b></div></div></a>`;
+}
+
+function render(f){
+  let html = "";
+  for (const g of Object.keys(GAMES)){
+    if (f !== "all" && f !== g) continue;
+    const list = MODS.filter(m => m.game === g);
+    html += `<div class="gh">${GAMES[g]}</div>` + (list.length ? `<div class="grid">${list.map(card).join("")}</div>` : `<p>${t("none")}</p>`);
+  }
+  document.getElementById("content").innerHTML = html;
+  renderDl(); renderNews();
+}
+let DLS = [];
+async function loadDls(fresh){
+  try { const r = await fetch(`${WORKER}/api/downloads?brand=${BID || "tajiii"}${fresh ? "&fresh=1&t=" + Date.now() : ""}`, fresh ? {cache:"no-store"} : {});
+    if (r.ok) DLS = (await r.json()).files || []; } catch(e){}
+  renderDl();
+}
+function renderDl(){
+  const el = document.getElementById("dlcontent"); if (!el) return;
+  const nf2 = n => n < 1048576 ? Math.ceil(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB";
+  const row = f => `<div class="dlrow${f.l ? " legacy" : ""}"><div class="dn"><b>${esc(f.n)}</b>${f.l ? `<span class="lbadge">LEGACY</span>` : ""}${f.x ? `<small>${esc(f.x)}</small>` : ""}<small>${esc([f.f, nf2(f.s), f.d].join(" · "))}</small></div>`
+    + `<a class="btn" href="${WORKER}/dl/${BID || "tajiii"}/${esc(f.id)}/${f.p > 1 ? "all" : "0"}" download="${esc(f.f)}">⬇ ${t("dlGet")}</a><button class="btn ghost" data-link="${WORKER}/dl/${BID || "tajiii"}/${esc(f.id)}/all">🔗 ${lang === "sk" ? "Kopírovať odkaz" : "Copy link"}</button></div>`;
+  const cur = DLS.filter(f => !f.l), old = DLS.filter(f => f.l);
+  el.innerHTML = DLS.length ? cur.map(row).join("") + (old.length ? `<div class="gh">${t("dlLegacy")}</div><p class="legnote">${t("dlLegacyNote")}</p>` + old.map(row).join("") : "") : `<p>${t("dlEmpty")}</p>`;
+}
+document.getElementById("downloady").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-link]"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.link); b.textContent = lang === "sk" ? "✅ Skopírované" : "✅ Copied"; setTimeout(renderDl, 1500); }
+  catch(err){ prompt(lang === "sk" ? "Skopíruj odkaz:" : "Copy the link:", b.dataset.link); }
+});
+function renderNews(){
+  const box = document.getElementById("news"); if (!box) return;
+  const S = SETTINGS || {}, rel = S.news_type === "release", m = MODS.find(x => x.id === S.news_mod);
+  const title = S["news_" + lang] || S.news_en || S.news_sk || (m ? t(rel ? "newsTitleRel" : "newsTitle").replace("{m}", m.name) : "");
+  box.hidden = !(S.news_on && title); if (box.hidden) return;
+  document.getElementById("newsK").textContent = t(rel ? "newsKickRel" : "newsKick");
+  document.getElementById("newsT").textContent = title;
+  const nb = document.getElementById("newsB");
+  nb.innerHTML = mdToHtml(S["newsP_" + lang] || S.newsP_en || S.newsP_sk || t(rel ? "newsPRel" : "newsP"));
+  fixMd(nb, location.href);
+  const a = document.getElementById("newsA"); a.style.display = m ? "" : "none";
+  if (m) { a.href = "#mod/" + m.id; a.textContent = t(rel ? "newsGoRel" : "newsGo"); }
+}
+
+
+let filter = "all";
+let curMod = null, galIdx = 0, readmeToken = 0;
+
+const slug = s => s.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"");
+const pick = o => o ? (o[lang] || o.en || o.sk || Object.values(o)[0] || "") : "";
+
+/* ---------- Markdown ---------- */
+function mdToHtml(txt){
+  if (window.marked && window.DOMPurify) return DOMPurify.sanitize(marked.parse(txt,{gfm:true}));
+  return "<pre>"+esc(txt)+"</pre>";   // keď sa nenačíta knižnica (CDN), ukáže sa aspoň čistý text
+}
+function fixMd(box, base){
+  box.querySelectorAll("h1,h2,h3,h4").forEach(h => { if(!h.id) h.id = "md-"+slug(h.textContent); });
+  box.querySelectorAll("table").forEach(tb => { const w=document.createElement("div"); w.className="tw"; tb.replaceWith(w); w.appendChild(tb); });
+  box.querySelectorAll("img").forEach(i => { const s=i.getAttribute("src")||"";
+    if (s && !/^(https?:|data:|\/)/i.test(s)) i.src = new URL(s, base).href; i.loading="lazy"; });
+  box.querySelectorAll("a[href]").forEach(a => { const h=a.getAttribute("href")||"";
+    if (/^https?:/i.test(h)) { a.target="_blank"; a.rel="noopener noreferrer"; }
+    else if (h.startsWith("#")) a.dataset.md = "md-"+slug(decodeURIComponent(h.slice(1)));
+    else if (!/^(mailto:|\/)/i.test(h)) a.href = new URL(h, base).href; });
+}
+async function loadReadme(m){
+  const box = document.getElementById("mdbox"); if (!box) return;
+  const url = pick(m.readme);
+  if (!url) { box.innerHTML = `<p class="sub">${t("noReadme")}</p>`; return; }
+  const token = ++readmeToken;
+  box.innerHTML = `<p class="sub">${t("load")}</p>`;
+  try {
+    const r = await fetch(url, {cache:"no-cache"}); if (!r.ok) throw new Error("HTTP "+r.status);
+    let txt = await r.text();
+    if (m.swapFabric) txt = txt.replace(/Fabric/g,"NeoForge").replace(/FABRIC/g,"NEOFORGE");
+    if (token !== readmeToken) return;
+    box.innerHTML = mdToHtml(txt);
+    fixMd(box, new URL(url, location.href));
+  } catch(e){ if (token === readmeToken) box.innerHTML = `<p class="sub">${t("readmeErr")}<br><small>${esc(url)} — ${esc(e && e.message || e)}</small></p>`; }
+}
+
+/* ---------- galéria ---------- */
+function galHtml(m){
+  const g = m.gallery||[]; if (!g.length) return "";
+  const cur = g[galIdx] || g[0];
+  return `<div class="sec-title">${t("gallery")}</div>
+    <button class="gal-main" data-open="${galIdx}" aria-label="${t("gallery")}"><img id="galimg" src="${esc(cur.src)}" alt="${esc(pick(cur.cap))}"></button>
+    <div class="gal-cap" id="galcap">${esc(pick(cur.cap))}</div>
+    <div class="gal-thumbs">${g.map((x,i)=>`<button data-gi="${i}" class="${i===galIdx?"on":""}" aria-label="${esc(pick(x.cap))}"><img loading="lazy" src="${esc(x.src)}" alt=""></button>`).join("")}</div>`;
+}
+function setGal(i){
+  const g = curMod && curMod.gallery; if (!g || !g[i]) return;
+  galIdx = i;
+  const img = document.getElementById("galimg"), cap = document.getElementById("galcap"), mainBtn = document.querySelector(".gal-main");
+  img.src = g[i].src; img.alt = pick(g[i].cap); cap.textContent = pick(g[i].cap); mainBtn.dataset.open = i;
+  document.querySelectorAll(".gal-thumbs button").forEach((b,k)=>b.classList.toggle("on",k===i));
+}
+const lb = document.getElementById("lb");
+function lbShow(i){
+  const g = curMod && curMod.gallery; if (!g || !g.length) return;
+  galIdx = (i + g.length) % g.length;
+  document.getElementById("lbimg").src = g[galIdx].src;
+  document.getElementById("lbcap").textContent = pick(g[galIdx].cap);
+  lb.classList.add("open");
+}
+function lbClose(){ lb.classList.remove("open"); if (curMod) setGal(galIdx); }
+lb.addEventListener("click", e => {
+  const a = e.target.closest("button"); 
+  if (a) { const k=a.dataset.a; if(k==="close") lbClose(); else lbShow(galIdx + (k==="next"?1:-1)); }
+  else if (e.target === lb) lbClose();
+});
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key==="Escape") lbClose(); else if (e.key==="ArrowRight") lbShow(galIdx+1); else if (e.key==="ArrowLeft") lbShow(galIdx-1);
+});
+
+/* ---------- detail modu ---------- */
+let pk = {game:"", loader:""};
+function pkFiles(m){ return MODS.filter(x => x.game===m.game && famKey(x)===famKey(m)).flatMap(x => x.versions||[]); }
+function pickerHtml(m){
+  const files = pkFiles(m);
+  if (!files.length) return "";
+  const games = [...new Set(files.map(f=>f.mc))].sort(cmp);
+  if (!games.includes(pk.game)) pk.game = games[0];
+  const loaders = [...new Set(files.filter(f=>f.mc===pk.game).map(f=>f.loader))].sort((x,y)=>Object.keys(LOADERS).indexOf(x)-Object.keys(LOADERS).indexOf(y));
+  if (!loaders.includes(pk.loader)) pk.loader = loaders[0];
+  const rows = files.filter(f=>f.mc===pk.game && f.loader===pk.loader).sort((a,b)=>cmp(a.v,b.v));
+  const ln = k => LOADERS[k]||k;
+  return `<div class="picker"><h4>${t("pickTitle")}</h4>
+    <div class="pk-sel">
+      <label>${t("pickGame")}<select data-pk="game">${games.map(g=>`<option value="${esc(g)}"${g===pk.game?" selected":""}>${esc(g)}</option>`).join("")}</select></label>
+      ${loaders.length>1?`<label>${t("pickLoader")}<select data-pk="loader">${loaders.map(l=>`<option value="${esc(l)}"${l===pk.loader?" selected":""}>${esc(ln(l))}</option>`).join("")}</select></label>`:""}
+    </div>`
+    + (rows.some(f=>f.legacy) ? `<p class="legnote">${t("legNote")}</p>` : "")
+    + (rows.length ? rows.map((f,i)=>`<div class="pk-row${f.legacy?" legacy":""}"><div><b>${esc(f.v)}</b>${f.hidden?`<span class="lbadge">🙈 ${lang==="sk"?"SKRYTÉ":"HIDDEN"}</span>`:""}${f.legacy?`<span class="lbadge">LEGACY</span>`:(i===rows.findIndex(x=>!x.legacy && !x.hidden)?`<span class="tag">${t("pickLatest")}</span>`:"")}
+        <small>${esc(f.file||"")}${f.date?` · ${esc(f.date)}`:""}${f.dc!==undefined?` · ⬇ ${f.dc.toLocaleString(lang==="sk"?"sk-SK":"en-US")}`:""}</small></div>
+        <a class="btn" href="${esc(f.url)}">${t("dl")}</a></div>`).join("") : `<p class="pk-none">${t("pickNone")}</p>`)
+    + `</div>`;
+}
+function renderDetail(m){
+  const latest = m.versions.find(x => !x.hidden) || m.versions[0];
+  pk = {game:"", loader:""};
+  const dl = (m.prefixes||[]).length > 1 ? ""
+    : latest
+    ? `<a class="btn" href="${esc(latest.url)}"${tgt(latest)}>${t("dlv")}${esc(latest.v)}</a>`
+    : `<span class="btn" style="opacity:.5">${t("na")}</span>`;
+  document.getElementById("dbody").innerHTML =
+    `<div class="dhead"><div><h1>${esc(m.name)}</h1>
+       <div class="tags"><span class="tag dark">${esc(m.mc)}</span>${latest?`<span class="tag">v${esc(latest.v)}</span>`:""}${latest&&latest.legacy?`<span class="lbadge">LEGACY</span>`:""}${latest&&latest.date?`<span class="tag">${esc(latest.date)}</span>`:""}${dlTag(m)}</div>
+       <p class="sub" style="margin:0">${esc(m.desc[lang])}</p></div>
+     <div class="dl-box">${dl}</div></div>`
+    + `<div id="pkbox">${(m.sharemods||[]).length ? smListHtml(m) : pickerHtml(m)}</div>`
+    + galHtml(m)
+    + `<div class="sec-title">${t("descr")}</div><div class="md" id="mdbox"></div>`
+    + revHtml();
+  document.title = B.name + " – " + m.name;
+  loadReadme(m);
+  loadReviews(m);
+}
+document.getElementById("detail").addEventListener("change", e => {
+  const s = e.target.closest("select[data-pk]"); if (!s || !curMod) return;
+  pk[s.dataset.pk] = s.value;
+  if (s.dataset.pk === "game") pk.loader = "";
+  document.getElementById("pkbox").innerHTML = pickerHtml(curMod);
+});
+document.getElementById("detail").addEventListener("click", e => {
+  const th = e.target.closest("[data-gi]"); if (th) { setGal(+th.dataset.gi); return; }
+  const op = e.target.closest("[data-open]"); if (op) { lbShow(+op.dataset.open); return; }
+  const md = e.target.closest("a[data-md]");
+  if (md) { const el = document.getElementById(md.dataset.md); if (el) { e.preventDefault(); el.scrollIntoView({behavior:"smooth",block:"start"}); } }
+});
+
+/* ---------- admin panel ----------
+   Prihlasovanie je meno + heslo. Heslá ani GitHub token NIE SÚ v tomto súbore: sú v Cloudflare Workeri (worker.js),
+   ktorý heslo overí a až potom za teba volá GitHub API. Panel dostane len dočasnú reláciu (platí 12 hodín).
+   Webhook zostáva v GitHub Secrets. Test posiela GitHub Actions workflow cez workflow_dispatch. */
+const ADMIN_USERS = [].concat(B.admin).map(x => x.toLowerCase());            // len tento GitHub účet sa dostane dnu
+const TKEY = "gh_admin_token" + (BID && BID !== "tajiii" ? "_" + BID : "");
+const adm = { token:"", user:"", branch:"main", state:"out", msg:"", prev:{} };   // state: out | checking | in | denied
+try { adm.token = sessionStorage.getItem(TKEY) || localStorage.getItem(TKEY) || ""; } catch(e){}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const $id = id => document.getElementById(id);
+
+function clearToken(){ adm.token = ""; try { sessionStorage.removeItem(TKEY); localStorage.removeItem(TKEY); } catch(e){} }
+
+async function verifyAdmin(){
+  adm.state = "checking"; adm.msg = ""; drawAdmin();
+  try {
+    if (!WORKER) throw new Error(t("admNoWorker"));
+    const m = await fetch(WORKER+"/me", {headers:{"Authorization":"Bearer "+adm.token}});
+    if (m.status === 401 || m.status === 403) throw new Error(t("admBadToken"));
+    if (!m.ok) throw new Error("Worker " + m.status);
+    const me = await m.json();
+    adm.user = me.user || ""; adm.role = me.role || "";
+    if (!me.kv) { adm.state = "out"; adm.msg = tm("kNoKv"); drawAdmin(); return; }
+    adm.state = "in";
+  } catch(e){ adm.state = "out"; adm.msg = (e instanceof TypeError) ? t("admNetErr") : String((e && e.message) || e); clearToken(); }
+  drawAdmin();
+  if (adm.state === "in") loadAdminMods();
+}
+
+const TABS = [["dash","📊"],["mods","🧩"],["reviews","⭐"],["cats","🗂️"],["discord","📣"],["site","⚙️"],["stats","📈"],["dls","📦"],["store","🗄️"],["log","📜"],["backup","💾"]];
+const ta = k => (TXA[lang] || TXA.en)[k] || k;
+function drawAdmin(){
+  const box = $id("admbody"); if (!box) return;
+  if (adm.state === "checking") { box.innerHTML = `<div class="acard alogin"><p style="margin:0">${t("admChecking")}</p></div>`; return; }
+  if (adm.state === "in") {
+    const n = {mods: (adm.mods||[]).length, cats: CATS.length};
+    box.innerHTML = `<div class="apanel"><aside class="anav">
+        <div class="ame"><span class="av">${esc((adm.user||"?").slice(0,1).toUpperCase())}</span><div><b>${esc(adm.user)}</b><small>${esc(B.name)}</small></div></div>
+        ${TABS.filter(x => adm.role === "files" ? x[0] === "store" : x[0] !== "log" || isBoss()).map(([id, ico]) => `<button class="tab${adm.tab===id?" on":""}" data-tab="${id}"><span>${ico}</span>${ta("t_"+id)}${n[id]!=null?`<i class="cnt">${n[id]}</i>`:""}</button>`).join("")}
+        <div class="asep"></div>
+        <a class="tab" href="${esc(location.pathname)}?brand=${BID||"tajiii"}" target="_blank" rel="noopener"><span>↗</span>${ta("openSite")}</a>
+        <button class="tab" data-a="logout"><span>⎋</span>${t("admSignOut")}</button>
+      </aside><main id="apane"></main></div>`;
+    if (adm.role === "files") adm.tab = "store";
+    drawPane();
+    return;
+  }
+  const err = adm.state === "denied" ? t("admDenied") + " " + (adm.why || "") : adm.msg;
+  box.innerHTML =
+    `<div class="alogin"><div class="acard"><h3>${t("admLogin")}</h3><p>${t("admLoginP")}</p>
+       <form data-a="login">
+         <label for="admuser">${t("admUser")}</label><input type="text" id="admuser" autocomplete="username" autocapitalize="off" spellcheck="false">
+         <label for="admpass">${t("admPass")}</label><input type="password" id="admpass" autocomplete="current-password" spellcheck="false">
+         <label class="chk"><input type="checkbox" id="admrem"> ${t("admRemember")}</label>
+         <div class="arow"><button class="abtn" type="submit">${t("admSignIn")}</button></div>
+       </form>
+       <div class="astat ${err?"show err":""}" id="admstat">${esc(err||"")}</div></div>
+     <p class="anote">${t("admNote")}</p></div>`;
+}
+function goTab(tab){ adm.tab = tab; if (location.hash !== "#admin/" + tab) location.hash = "#admin/" + tab; else drawAdmin(); }
+const head = tab => `<div class="ahead"><h2>${TABS.find(x => x[0] === tab)[1]} ${ta("t_"+tab)}</h2><p class="sub">${ta("p_"+tab)}</p></div>`;
+
+/* ---------- pomocné výpočty pre prehľad a štatistiky ---------- */
+const modDl = m => (m.files||[]).reduce((n, f) => n + (f.dc0||0) + (COUNTS[f.path]||0), 0);
+const modVers = m => (m.sharemods||[]).length ? m.sharemods.map(x => String(x.v).replace(/^v/i, "")) : (m.files||[]).map(f => verOf(f.name));
+const modLatest = m => modVers(m).sort(cmp)[0] || "";
+const nf = n => Number(n||0).toLocaleString(lang === "sk" ? "sk-SK" : "en-US");
+
+function drawPane(){
+  const p = $id("apane"); if (!p) return;
+  if (!adm.mods) { p.innerHTML = `<div class="acard"><p style="margin:0">${t("load")}</p></div>`; return; }
+  if (adm.needMig) { p.innerHTML = `<div id="admmods"></div>`; drawMods(); return; }
+  const tab = adm.tab || "dash";
+  if (tab === "mods") { p.innerHTML = head("mods") + `<div id="admmods"></div>`; drawMods(); return; }
+  if (tab === "cats") { p.innerHTML = head("cats") + `<div id="admcats"></div>`; drawCats(); return; }
+  if (tab === "dash") { p.innerHTML = head("dash") + dashHtml(); return; }
+  if (tab === "discord") { p.innerHTML = head("discord") + discordHtml(); return; }
+  if (tab === "site") { p.innerHTML = head("site") + siteHtml(); return; }
+  if (tab === "reviews") { p.innerHTML = head("reviews") + rvAdmHtml(); loadAdminReviews(); return; }
+  if (tab === "stats") { p.innerHTML = head("stats") + statsHtml(); return; }
+  if (tab === "dls") { p.innerHTML = head("dls") + dlsHtml(); loadDls(true).then(drawDls); return; }
+  if (tab === "store") { p.innerHTML = head("store") + storeHtml(); loadStore(); return; }
+  if (tab === "log" && isBoss()) { p.innerHTML = head("log") + logHtml(); loadLog(); return; }
+  if (tab === "backup") { p.innerHTML = head("backup") + backupHtml(); return; }
+}
+
+function dashHtml(){
+  const ms = adm.mods, dl = ms.reduce((n, m) => n + modDl(m), 0), vers = ms.reduce((n, m) => n + modVers(m).length, 0), hid = ms.filter(m => m.hidden).length;
+  const top = ms.map(m => [m, modDl(m)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const rec = ms.filter(m => m.updated).sort((a, b) => b.updated.localeCompare(a.updated)).slice(0, 5);
+  return `<div class="stats">
+      <div class="stat"><small>${ta("sMods")}</small><b>${nf(ms.length)}</b><i>${hid ? `🙈 ${hid} ${ta("sHidden")}` : ta("sAllVisible")}</i></div>
+      <div class="stat"><small>${ta("sDl")}</small><b>${nf(dl)}</b><i>${ta("sDlNote")}</i></div>
+      <div class="stat"><small>${ta("sVers")}</small><b>${nf(vers)}</b><i>ShareMods + ${ta("sFiles")}</i></div>
+      <div class="stat"><small>${ta("t_cats")}</small><b>${nf(CATS.length)}</b><i>${esc(CATS.map(c => plain(c.label)).join(", ")).slice(0, 60)}</i></div></div>
+    <div class="acard"><h3>${ta("quick")}</h3><div class="arow" style="margin-top:.4rem">
+      <button class="abtn" data-a="madd">${tm("mAdd")}</button>
+      <button class="abtn ghost" data-tab="discord">📣 ${t("admAllBtn")}</button>
+      <button class="abtn ghost" data-tab="site">⚙️ ${ta("t_site")}</button>
+      <button class="abtn ghost" data-a="ball">💾 ${ta("bAll")}</button></div></div>
+    <div class="agrid2">
+      <div class="acard"><h3>⬇ ${ta("topDl")}</h3>${top.length ? `<ul class="mini">${top.map(([m, n]) => `<li><b>${esc(m.name)}</b><span>${nf(n)}</span></li>`).join("")}</ul>` : `<p>${ta("noData")}</p>`}</div>
+      <div class="acard"><h3>🕒 ${ta("recent")}</h3>${rec.length ? `<ul class="mini">${rec.map(m => `<li><b>${esc(m.name)}</b><span>${esc(m.updated)}</span></li>`).join("")}</ul>` : `<p>${ta("noRecent")}</p>`}</div>
+    </div>
+    <p class="anote">${t("admNote")}</p>`;
+}
+
+function discordHtml(){
+  return `<div class="acard"><h3>${t("admTestT")}</h3><p>${t("admTestP")}</p>
+      <label for="admt">${t("admTestMod")}</label><select id="admt">${adm.mods.map(m => `<option value="${esc(m.id)}">${esc(m.name)}</option>`).join("")}</select>
+      <label for="admb">${tm("mNotes")}</label><textarea id="admb" maxlength="1000" placeholder="${esc(tm("mNotesPh"))}"></textarea>
+      <div class="arow"><button class="abtn" id="admsend" data-a="send">${t("admSend")}</button></div>
+      <div class="astat" id="admstat"></div></div>
+    <div class="acard"><h3>${t("admAllT")}</h3><p>${t("admAllP")}</p>
+      <div class="arow"><button class="abtn" id="admall" data-a="sendall">${t("admAllBtn")}</button></div>
+      <div class="astat" id="admallstat" style="white-space:pre-line"></div></div>
+    <div class="acard"><h3>🤖 ${ta("autoT")}</h3><p style="margin-bottom:0">${ta("autoP")}</p></div>`;
+}
+
+function siteHtml(){
+  const S = SETTINGS || {}, v = k => esc(S[k] || "");
+  const pair = (k, lab, ph, ta_) => ["sk", "en"].map(l => `<label for="st_${k}_${l}">${lab} (${l.toUpperCase()})</label>` +
+    (ta_ ? `<textarea id="st_${k}_${l}" maxlength="${k==="newsP"?2500:600}" placeholder="${esc(ph[l]||"")}">${v(k + "_" + l)}</textarea>` : `<input type="text" id="st_${k}_${l}" maxlength="200" value="${v(k + "_" + l)}" placeholder="${esc(ph[l]||"")}">`)).join("");
+  return `<div class="acard"><h3>📢 ${ta("stBanner")}</h3><p>${ta("stBannerP")}</p>
+      <label class="chk"><input type="checkbox" id="st_banner_on"${S.banner_on ? " checked" : ""}> ${ta("stBannerOn")}</label>
+      ${pair("banner", ta("stText"), {sk:"Nová verzia TV Radio je vonku!", en:"New TV Radio version is out!"})}
+      <label for="st_banner_link">${ta("stLink")}</label><input type="text" id="st_banner_link" value="${v("banner_link")}" placeholder="https://…"></div>
+    <div class="acard"><h3>🔜 ${ta("stNews")}</h3><p>${ta("stNewsP")}</p>
+      <label class="chk"><input type="checkbox" id="st_news_on"${S.news_on ? " checked" : ""}> ${ta("stNewsOn")}</label>
+      <label for="st_news_type">${ta("stNewsType")}</label><select id="st_news_type"><option value="soon"${S.news_type !== "release" ? " selected" : ""}>${ta("stNewsSoon")}</option><option value="release"${S.news_type === "release" ? " selected" : ""}>${ta("stNewsRel")}</option></select>
+      <label for="st_news_mod">${ta("stNewsMod")}</label><select id="st_news_mod"><option value="">${ta("stNewsNone")}</option>${MODS.map(m => `<option value="${esc(m.id)}"${S.news_mod === m.id ? " selected" : ""}>${esc(m.name)}</option>`).join("")}</select>
+      ${pair("news", ta("stNewsTitle"), {sk:"", en:""})}
+      ${pair("newsP", ta("stNewsText"), {sk:"", en:""}, true)}</div>
+    <div class="acard"><h3>🏠 ${ta("stHero")}</h3><p>${ta("stHeroP")}</p>
+      ${pair("hero", ta("stTitle"), {sk:"Mody pre *Minecraft* a *ETS2*", en:"Mods for *Minecraft* and *ETS2*"})}
+      ${pair("heroP", ta("stSub"), {sk:TXDEF.sk.heroP, en:TXDEF.en.heroP}, true)}</div>
+    <div class="acard"><h3>💬 ${ta("stContact")}</h3>
+      <label for="st_discord">${ta("stDiscord")}</label><input type="text" id="st_discord" value="${v("discord")}" placeholder="${esc(B.discord)}">
+      <label for="st_nick">${ta("stNick")}</label><input type="text" id="st_nick" value="${v("nick")}" placeholder="${esc(B.nick)}">
+      ${pair("foot", ta("stFoot"), {sk:TXDEF.sk.foot, en:TXDEF.en.foot})}</div>
+    <div class="arow" style="margin-bottom:1rem"><button class="abtn" id="stsave" data-a="stsave">${tm("mSave")}</button></div>
+    <div class="astat" id="ststat"></div>`;
+}
+async function saveSettings(){
+  const g = id => ($id(id) || {}).value || "", o = {banner_on: $id("st_banner_on").checked, banner_link: g("st_banner_link").trim(), discord: g("st_discord").trim(), nick: g("st_nick").trim(), news_on: $id("st_news_on").checked, news_type: g("st_news_type"), news_mod: g("st_news_mod")};
+  for (const k of ["banner", "news", "newsP", "hero", "heroP", "foot"]) for (const l of ["sk", "en"]) o[k + "_" + l] = g(`st_${k}_${l}`).trim();
+  for (const k of Object.keys(o)) if (o[k] === "" || o[k] === false) delete o[k];
+  const st = $id("ststat"), btn = $id("stsave"); btn.disabled = true;
+  try { await wApi("/api/data/settings", {method:"PUT", headers:{"Content-Type":"application/json"}, body: JSON.stringify(o)});
+    SETTINGS = o; applyBrandUI(); st.className = "astat show ok"; st.textContent = ta("stSaved"); }
+  catch(e){ st.className = "astat show err"; st.textContent = failMsg(e); }
+  finally { btn.disabled = false; }
+}
+
+function statsHtml(){
+  const rows = [];
+  for (const m of adm.mods) {
+    if ((m.sharemods||[]).length) { rows.push({m, f: "ShareMods", v: modLatest(m), n: null}); continue; }
+    for (const f of m.files||[]) rows.push({m, f: f.name, v: verOf(f.name), n: (f.dc0||0) + (COUNTS[f.path]||0), size: f.size});
+  }
+  rows.sort((a, b) => (b.n ?? -1) - (a.n ?? -1));
+  const total = rows.reduce((n, r) => n + (r.n||0), 0);
+  return `<div class="stats"><div class="stat"><small>${ta("sDl")}</small><b>${nf(total)}</b><i>${ta("sDlNote")}</i></div>
+      <div class="stat"><small>${ta("sFiles")}</small><b>${nf(rows.filter(r => r.n != null).length)}</b><i>${ta("stInWorker")}</i></div></div>
+    <div class="acard" style="overflow-x:auto"><table class="runs"><tr><th>${ta("colMod")}</th><th>${ta("colFile")}</th><th>${t("ver")}</th><th style="text-align:right">⬇</th></tr>
+      ${rows.map(r => `<tr><td><b>${esc(r.m.name)}</b></td><td><small>${esc(r.f)}${r.size ? " · " + fmtSize(r.size) : ""}</small></td><td>${esc(r.v)}</td><td style="text-align:right">${r.n == null ? `<small>${ta("ext")}</small>` : `<b>${nf(r.n)}</b>`}</td></tr>`).join("")}</table>
+      <p class="anote">${ta("stNote")}</p></div>`;
+}
+
+function backupHtml(){
+  return `<div class="acard"><h3>⬇ ${ta("bExpT")}</h3><p>${ta("bExpP")}</p><div class="arow"><button class="abtn" data-a="bexp">${ta("bExp")}</button></div></div>
+    <div class="acard"><h3>📦 ${ta("bAllT")}</h3><p>${ta("bAllP")}</p><div class="arow"><button class="abtn" id="ballbtn" data-a="ball">${ta("bAll")}</button></div><div class="astat" id="ballstat"></div></div>
+    <div class="acard"><h3>♻️ ${ta("bImpT")}</h3><p>${ta("bImpP")}</p>
+      <label class="drop">${ta("bImp")}<input type="file" id="bimp" accept=".json,application/json" hidden></label><div class="astat" id="bimpstat" style="white-space:pre-line"></div></div>`;
+}
+function backupObj(){ return {format: "tajiiimods-backup", version: 1, brand: BID || "tajiii", exported: new Date().toISOString(), mods: adm.mods.map(cleanMod), cats: CATS.map(c => ({id: c.id, label: c.label, sm: c.sm})), settings: SETTINGS || {}}; }
+function saveBlob(blob, name){ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+const stamp = () => new Date().toISOString().slice(0, 10);
+async function importBackup(f){
+  const st = $id("bimpstat"); const show = (k, x) => { st.className = "astat show " + (k||""); st.textContent = x; };
+  try {
+    const d = JSON.parse(await f.text());
+    if (!d || !Array.isArray(d.mods)) throw new Error(ta("bBad"));
+    if ((d.brand || "tajiii") !== (BID || "tajiii") && !confirm(ta("bOtherBrand"))) return;
+    if (!confirm(`${ta("bImpQ")}\n\n${d.mods.length} × mod · ${(d.cats||[]).length} × ${ta("t_cats").toLowerCase()}\n${d.exported || ""}`)) return;
+    show("", ta("bWorking"));
+    if (Array.isArray(d.cats) && d.cats.length) await putData("cats", d.cats);
+    await putData("mods", goodMods(d.mods).map(cleanMod), "import");
+    if (d.settings && typeof d.settings === "object") await wApi("/api/data/settings", {method:"PUT", headers:{"Content-Type":"application/json"}, body: JSON.stringify(d.settings)});
+    await loadAdminMods(); await loadMods(); await loadVersions(); applyBrandUI(); render(filter);
+    adm.tab = "backup"; drawAdmin(); const s2 = $id("bimpstat"); if (s2) { s2.className = "astat show ok"; s2.textContent = ta("bDone"); }
+  } catch(e){ show("err", failMsg(e)); }
+}
+async function zipAll(btn){
+  const st = $id("ballstat") || $id("mstat"); const show = (k, x) => { if (st) { st.className = "astat show " + (k||""); st.textContent = x; } };
+  if (btn) btn.disabled = true;
+  try {
+    const all = [], miss = [];
+    for (let i = 0; i < adm.mods.length; i++) { const m = adm.mods[i]; show("", `${ta("bZipping")} ${i + 1}/${adm.mods.length}: ${m.name}`);
+      const r = await packFiles(m, m.id + "/"); all.push(...r.files); miss.push(...r.miss); }
+    all.push({name: "backup.json", data: new TextEncoder().encode(JSON.stringify(backupObj(), null, 2) + "\n")});
+    if (miss.length) all.push({name: "CHYBA-chybajuce-subory.txt", data: new TextEncoder().encode(miss.join("\n") + "\n")});
+    saveBlob(makeZip(all), `${BID || "tajiii"}-vsetko-${stamp()}.zip`);
+    show(miss.length ? "err" : "ok", `✅ ${all.length} ${tm("pkFiles")}` + (miss.length ? ` · ${tm("pkMiss")}: ${miss.length}` : ""));
+  } catch(e){ show("err", failMsg(e)); }
+  finally { if (btn) btn.disabled = false; }
+}
+
+function admStatus(kind, text){
+  const el = $id("admstat"); if (!el) return;
+  el.className = "astat show " + (kind||""); el.textContent = text;
+}
+
+/* ---------- Download pack: ZIP s popismi a fotkami modu (vytvorí sa priamo v prehliadači) ---------- */
+const CRC_T = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u8 => { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC_T[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+/* jednoduchý ZIP bez kompresie (fotky sú už skomprimované), názvy v UTF-8 */
+function makeZip(files){
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const d = new Date(), dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF, dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+  for (const f of files) {
+    const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, dt, true); h.setUint16(12, dd, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true);
+    h.setUint16(26, name.length, true); h.setUint16(28, 0, true);
+    parts.push(h, name, data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, dt, true); c.setUint16(14, dd, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true);
+    c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+    cen.push(c, name);
+    off += 30 + name.length + data.length;
+  }
+  const size = cen.reduce((n, x) => n + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, e], {type: "application/zip"});
+}
+/* súbory jedného modu do ZIP (dir = podpriečinok, napr. "vectra/") */
+async function packFiles(m, dir){
+  dir = dir || "";
+  const files = [], miss = [], used = new Set(), enc = new TextEncoder();
+  const uniq = n => { let x = n, k = 2; while (used.has(x)) x = n.replace(/(\.[^.]+)?$/, `-${k++}$1`); used.add(x); return x; };
+  const grab = async (src, name) => {
+    if (!src) return;
+    try { const r = await fetch(prevSrc(src), {cache: "no-store"}); if (!r.ok) throw 0;
+      files.push({name: uniq(name), data: new Uint8Array(await r.arrayBuffer())}); }
+    catch(e){ miss.push(name); }
+  };
+  const ext = u => ((String(u).split("?")[0].match(/\.([a-z0-9]{2,5})$/i) || [, "png"])[1]).toLowerCase();
+  const base = u => decodeURIComponent(String(u).split("?")[0].split("/").pop());
+  try {
+    const rd = m.readme || {};
+    if (rd.en) await grab(rd.en, "README.md");
+    if (rd.sk && rd.sk !== rd.en) await grab(rd.sk, "README.sk.md");
+    if (m.icon) await grab(m.icon, "icon." + ext(m.icon));
+    const gal = m.gallery || [];
+    for (let k = 0; k < gal.length; k++) await grab(gal[k].src, `gallery/${String(k + 1).padStart(2, "0")}-${base(gal[k].src)}`);
+    const info = {id: m.id, name: m.name, category: GAMES[m.game] ? plain(GAMES[m.game]) : m.game, game: m.mc, description: m.desc, whats_new: m.notes || "",
+      gallery: gal.map((g, k) => ({file: `gallery/${String(k + 1).padStart(2, "0")}-${base(g.src)}`, caption: g.cap})),
+      sharemods: m.sharemods || [], files: (m.files || []).map(f => ({name: f.name, date: f.date, size: f.size})), page: `${location.origin}${location.pathname}?brand=${BID || "tajiii"}#mod/${m.id}`};
+    files.push({name: uniq("mod.json"), data: enc.encode(JSON.stringify(info, null, 2) + "\n")});
+  } finally {}
+  for (const f of files) f.name = dir + f.name;
+  return {files, miss: miss.map(x => dir + x)};
+}
+async function downloadPack(i, btn){
+  const m = adm.mods[i]; if (!m) return;
+  const old = btn.textContent; btn.disabled = true; btn.textContent = "⏳";
+  try {
+    const {files, miss} = await packFiles(m, "");
+    if (miss.length) files.push({name: "CHYBA-chybajuce-subory.txt", data: new TextEncoder().encode(miss.join("\n") + "\n")});
+    saveBlob(makeZip(files), `${m.id}-pack.zip`);
+    mStatus(miss.length ? "err" : "ok", `📦 ${m.name}: ${files.length - 1} ${tm("pkFiles")}` + (miss.length ? ` · ${tm("pkMiss")}: ${miss.join(", ")}` : ""));
+  } catch(e){ mStatus("err", tm("mFail") + ": " + String((e && e.message) || e)); }
+  finally { btn.disabled = false; btn.textContent = old; }
+}
+
+/* hromadný oznam: najnovšia verzia každého modu, jeden po druhom */
+async function sendAll(){
+  const list = (adm.mods||[]).filter(m => (m.sharemods||[]).length || (m.files||[]).length);
+  if (!list.length || !confirm(`${t("admAllQ")} (${list.length})\n\n` + list.map(m => "• " + m.name).join("\n"))) return;
+  const btn = $id("admall"), el = $id("admallstat"); btn.disabled = true;
+  el.className = "astat show"; el.textContent = t("admAllWait").replace("{s}", Math.ceil(list.length * 1.5));
+  try {
+    const r = await wApi("/api/announce-all", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ids: list.map(m => m.id)})});
+    el.className = "astat show " + (r.failed.length ? "err" : "ok");
+    el.textContent = `✅ ${t("admAllSent")}: ${r.sent.length}` + (r.failed.length ? `\n❌ ${t("admAllFail")}: ${r.failed.join(", ")}` : "") + (r.skipped.length ? `\n${t("admAllSkip")}: ${r.skipped.join(", ")}` : "");
+  } catch(e){ el.className = "astat show err"; el.textContent = t("admFail") + ": " + String((e && e.message) || e); }
+  finally { btn.disabled = false; }
+}
+
+/* testovací oznam na Discord posiela priamo Worker (bez GitHub Actions) */
+async function sendTest(){
+  const id = $id("admt").value, notes = $id("admb").value.trim();
+  if (!id) return;
+  const btn = $id("admsend"); btn.disabled = true; admStatus("", t("admQueued"));
+  try {
+    await wApi("/api/test", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({id, notes})});
+    admStatus("ok", t("admOk"));
+  } catch(e){ admStatus("err", t("admFail") + ": " + String((e && e.message) || e)); }
+  finally { btn.disabled = false; }
+}
+
+$id("admin").addEventListener("click", e => {
+  const tb = e.target.closest("[data-tab]"); if (tb) { goTab(tb.dataset.tab); return; }
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const a = b.dataset.a;
+  if (a === "send") sendTest();
+  else if (a === "madd") { adm.edit = {isNew:true, index:-1, mod:{id:"",game:(CATS[0]||{}).id||"minecraft",name:"",desc:{sk:"",en:""},mc:"",prefix:"",zaloha:[],readme:{},gallery:[],files:[]}, files:[], newFiles:[], delFiles:[]};
+    if (adm.tab !== "mods") goTab("mods"); else drawMods(); }
+  else if (a === "medit") startEdit(+b.dataset.i);
+  else if (a === "mdel") delMod(+b.dataset.i);
+  else if (a === "mcancel") { adm.edit = null; drawMods(); }
+  else if (a === "msave") saveMod();
+  else if (a === "migrate") migrate();
+  else if (a === "sendall") sendAll();
+  else if (a === "mpack") downloadPack(+b.dataset.i, b);
+  else if (a === "mhide") { const l = adm.mods.slice(), i = +b.dataset.i; l[i] = Object.assign({}, l[i], {hidden: !l[i].hidden}); modsPut(l); }
+  else if (a === "mup" || a === "mdown") { const l = adm.mods.slice(), i = +b.dataset.i, j = i + (a === "mup" ? -1 : 1); if (l[j]) { [l[i], l[j]] = [l[j], l[i]]; modsPut(l); } }
+  else if (a === "rvdel") rvDel(b);
+  else if (a === "rvreset") rvReset(b);
+  else if (a === "stsave") saveSettings();
+  else if (a === "bexp") saveBlob(new Blob([JSON.stringify(backupObj(), null, 2) + "\n"], {type: "application/json"}), `${BID || "tajiii"}-zaloha-${stamp()}.json`);
+  else if (a === "ball") zipAll(b);
+  else if (a === "fleg") { const e = adm.edit, f = e && e.files.find(x => x.path === b.dataset.p); if (f) { f.legacy = !f.legacy; $id("m_flist").innerHTML = filesHtml(); } }
+  else if (a === "fhide") { const e = adm.edit, f = e && e.files.find(x => x.path === b.dataset.p); if (f) { f.hidden = !f.hidden; $id("m_flist").innerHTML = filesHtml(); } }
+  else if (a === "fhidenew") { const e = adm.edit, f = e && e.newFiles[+b.dataset.i]; if (f) { f._hidden = !f._hidden; $id("m_flist").innerHTML = filesHtml(); } }
+  else if (a === "fdel") { const e = adm.edit; if (e) { e.delFiles.push(b.dataset.p); e.files = e.files.filter(x => x.path !== b.dataset.p); $id("m_flist").innerHTML = filesHtml(); } }
+  else if (a === "fdelnew") { const e = adm.edit; if (e) { e.newFiles.splice(+b.dataset.i, 1); $id("m_flist").innerHTML = filesHtml(); } }
+  else if (a === "cadd") addCat();
+  else if (a === "cdel") delCat(+b.dataset.i);
+  else if (a === "mgadd") $id("m_gal").insertAdjacentHTML("beforeend", galRow({}));
+  else if (a === "smadd") $id("m_sm").insertAdjacentHTML("beforeend", smRow({}));
+  else if (a === "smdel") b.closest(".smrow").remove();
+  else if (a === "mgdel") { const r = b.closest(".grow"); attachFile(r, null); r.remove(); }
+  else if (a === "mgup") { const r = b.closest(".grow"); if (r.previousElementSibling) r.parentNode.insertBefore(r, r.previousElementSibling); }
+  else if (a === "mgdn") { const r = b.closest(".grow"); if (r.nextElementSibling) r.parentNode.insertBefore(r.nextElementSibling, r); }
+  else if (a === "micdel") { const r = $id("m_iconrow"); attachFile(r, null); r.querySelector(".g-src").value = ""; r.querySelector(".g-file").value = ""; setRowPrev(r, ""); }
+  else if (a === "logout") { clearToken(); adm.tab = "dash"; adm.state = "out"; adm.user = ""; adm.msg = ""; adm.mods = null; adm.edit = null; drawAdmin(); loadMods().then(loadVersions).then(() => render(filter)); }
+});
+$id("admin").addEventListener("change", e => {
+  const el = e.target;
+  if (el.id === "m_game") { const b = $id("m_smbox"); if (b) b.hidden = !CATSM.has(el.value); const fb = $id("m_filebox"); if (fb) fb.hidden = CATSM.has(el.value); }
+  else if (el.id === "m_files") { addModFiles([...el.files]); el.value = ""; }
+  else if (el.id === "mcat") { adm.qc = el.value; $id("mlist").innerHTML = modListHtml(); }
+  else if (el.id === "bimp") { const f = el.files[0]; el.value = ""; if (f) importBackup(f); }
+  else if (el.id === "m_multi") { addFiles([...el.files]); el.value = ""; }
+  else if (el.classList.contains("m_mdfile")) { loadMdFile(el.files[0], el.dataset.l); el.value = ""; }
+  else if (el.classList.contains("g-file")) attachFile(el.closest(".grow"), el.files[0] || null);
+  else if (el.classList.contains("g-src")) { const r = el.closest(".grow"); attachFile(r, null); setRowPrev(r, prevSrc(el.value.trim())); }
+});
+$id("admin").addEventListener("input", e => { if (e.target.id === "msearch") { adm.q = e.target.value; $id("mlist").innerHTML = modListHtml(); } });
+$id("admin").addEventListener("dragover", e => { const d = e.target.closest && e.target.closest(".drop"); if (d) { e.preventDefault(); d.classList.add("over"); } });
+$id("admin").addEventListener("dragleave", e => { const d = e.target.closest && e.target.closest(".drop"); if (d) d.classList.remove("over"); });
+$id("admin").addEventListener("drop", e => {
+  const d = e.target.closest && e.target.closest(".drop"); if (!d) return;
+  e.preventDefault(); d.classList.remove("over"); const fl = [...(e.dataTransfer ? e.dataTransfer.files : [])];
+  if (d.classList.contains("fdrop")) addModFiles(fl); else if (d.querySelector("#bimp")) { if (fl[0]) importBackup(fl[0]); } else addFiles(fl);
+});
+/* .md súbor sa dá pustiť na zónu aj priamo na pole popisu */
+const hasFiles = e => !!(e.dataTransfer && [...(e.dataTransfer.types || [])].includes("Files"));
+$id("admin").addEventListener("dragover", e => { const d = e.target.closest && e.target.closest(".mdrop, .mdta"); if (d && hasFiles(e)) { e.preventDefault(); if (d.classList) d.classList.add("over"); } });
+$id("admin").addEventListener("dragleave", e => { const d = e.target.closest && e.target.closest(".mdrop"); if (d) d.classList.remove("over"); });
+$id("admin").addEventListener("drop", e => {
+  const d = e.target.closest && e.target.closest(".mdrop, .mdta"); if (!d || !hasFiles(e)) return;
+  e.preventDefault(); if (d.classList) d.classList.remove("over");
+  const f = e.dataTransfer.files[0]; if (f) loadMdFile(f, d.dataset.l);
+});
+$id("admin").addEventListener("submit", e => {
+  e.preventDefault();
+  const user = ($id("admuser").value || "").trim(), pass = $id("admpass").value || ""; if (!user || !pass) return;
+  const remember = $id("admrem").checked;
+  adm.state = "checking"; adm.msg = ""; drawAdmin();
+  (async () => {
+    try {
+      if (!WORKER) throw new Error(t("admNoWorker"));
+      const r = await fetch(WORKER+"/login", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({user, pass, brand:BID || "tajiii"})});
+      if (r.status === 401 || r.status === 403) throw new Error(t("admBadLogin"));
+      if (!r.ok) throw new Error("Worker " + r.status);
+      const d = await r.json();
+      adm.token = d.session;
+      try { (remember ? localStorage : sessionStorage).setItem(TKEY, d.session); } catch(err){}
+    } catch(err){ adm.state = "out"; adm.msg = (err instanceof TypeError) ? t("admNetErr") : String((err && err.message) || err); drawAdmin(); return; }
+    verifyAdmin();
+  })();
+});
+
+/* ---------- admin: správa modov ----------
+   Zoznam modov žije v súbore mods.json v repozitári. Admin panel ho cez GitHub API upravuje
+   (commit), takže nový mod pridáš formulárom a index.html už meniť netreba. */
+const TXM = {
+  sk:{mTitle:"Mody na stránke",mP:"Pridaj, uprav alebo odstráň mod. Zmeny sa uložia do repozitára (mods.json) a stránka sa aktualizuje približne do minúty.",
+      mAdd:"+ Pridať mod",mEdit:"Upraviť",mDelQ:"Naozaj odstrániť mod",mEmpty:"Zatiaľ žiadne mody.",
+      mHowDl:"Samotný súbor modu (.jar) nahraj ako nový Release na GitHub. Stránka si ho nájde sama podľa začiatku názvu súboru.",
+      mFormNew:"Nový mod",mFormEdit:"Upraviť mod",mName:"Názov modu",mId:"ID (adresa #mod/…)",mIdH:"Nechaj prázdne, vyplní sa z názvu. Neskôr sa už nemení.",mGame:"Hra",
+      mMc:"Verzia hry / loader",mMcH:"Napr. Fabric 26.2 alebo ETS2 1.62",mPrefix:"Začiatok názvu súboru v Releases",mPrefixH:"Napr. tv-radio-mod pre súbor tv-radio-mod-6.3.0.jar. Nechaj prázdne = ID.",
+      mDsk:"Krátky popis (SK)",mDen:"Krátky popis (EN)",mReadme:"Dlhý popis (Markdown)",mReadmeH:"Zobrazí sa v detaile modu podľa zvoleného jazyka. Napíš ho do poľa alebo nahraj súbor .md. Ak necháš pole prázdne, existujúci popis sa nezmení. Ak chýba SK popis, zobrazí sa EN.",
+      mGal:"Galéria",mGalH:"Prvý obrázok je náhľad na karte. Zadaj URL, alebo nahraj súbor (uloží sa do repozitára).",mGalAdd:"+ Pridať obrázok",
+      mUrl:"URL obrázka (alebo nahraj súbor nižšie)",mCapSk:"Popisok SK",mCapEn:"Popisok EN",mSave:"Uložiť",mCancel:"Zrušiť",mSaving:"Ukladám…",
+      mSaved:"✅ Uložené. Stránka sa aktualizuje približne do minúty.",mNeed:"Vyplň názov, hru a aspoň krátky popis.",mDup:"Mod s týmto ID už existuje.",
+      mFail:"Uloženie zlyhalo",mFail403:"Token nemá oprávnenie Contents: Read and write pre tento repozitár."},
+  en:{mTitle:"Mods on the site",mP:"Add, edit or remove a mod. Changes are committed to the repository (mods.json) and the site updates within about a minute.",
+      mAdd:"+ Add mod",mEdit:"Edit",mDelQ:"Really delete the mod",mEmpty:"No mods yet.",
+      mHowDl:"Upload the mod file (.jar) as a new GitHub Release. The site finds it by the start of the file name.",
+      mFormNew:"New mod",mFormEdit:"Edit mod",mName:"Mod name",mId:"ID (address #mod/…)",mIdH:"Leave empty to derive it from the name. It cannot be changed later.",mGame:"Game",
+      mMc:"Game version / loader",mMcH:"E.g. Fabric 26.2 or ETS2 1.62",mPrefix:"File name prefix in Releases",mPrefixH:"E.g. tv-radio-mod for tv-radio-mod-6.3.0.jar. Empty = the ID.",
+      mDsk:"Short description (SK)",mDen:"Short description (EN)",mReadme:"Long description (Markdown)",mReadmeH:"Shown on the mod's detail page in the selected language. Type it into the field or upload an .md file. If a field is left empty, the existing description is not changed. If the SK description is missing, the EN one is shown.",
+      mGal:"Gallery",mGalH:"The first image is the card thumbnail. Enter a URL or upload a file (it is stored in the repository).",mGalAdd:"+ Add image",
+      mUrl:"Image URL (or upload a file below)",mCapSk:"Caption SK",mCapEn:"Caption EN",mSave:"Save",mCancel:"Cancel",mSaving:"Saving…",
+      mSaved:"✅ Saved. The site updates within about a minute.",mNeed:"Fill in the name, the game and at least a short description.",mDup:"A mod with this ID already exists.",
+      mFail:"Saving failed",mFail403:"The token lacks Contents: Read and write on this repository."}
+};
+const tm = k => TXM[lang][k];
+Object.assign(TXM.sk,{mGame:"Kategória",cT:"Kategórie",cP:"Kategórie, v ktorých sú tvoje mody (napr. hra). Zobrazia sa ako filtre a skupiny na stránke.",cName:"Nová kategória (môže začínať emoji)",cSm:"Sťahovanie cez ShareMods (namiesto GitHub Releases)",cAdd:"+ Pridať kategóriu",cUsed:"Kategória sa používa alebo je posledná",cSaved:"✅ Kategórie uložené.",cExists:"Takáto kategória už existuje.",cDelQ:"Naozaj zmazať kategóriu"});
+Object.assign(TXM.en,{mGame:"Category",cT:"Categories",cP:"The categories your mods belong to (e.g. a game). They appear as filters and groups on the site.",cName:"New category (may start with an emoji)",cSm:"Download via ShareMods (instead of GitHub Releases)",cAdd:"+ Add category",cUsed:"The category is in use or is the last one",cSaved:"✅ Categories saved.",cExists:"This category already exists.",cDelQ:"Really delete the category"});
+Object.assign(TXM.sk,{mSm:"Stiahnutie cez ShareMods (ETS2)",mSmH:"Pridaj odkazy na ShareMods pre každú verziu. Najnovšia je na karte, staršie idú do archívu.",mSmV:"Verzia (napr. 1.2)",mSmU:"ShareMods odkaz (https://sharemods.com/…)",mSmD:"Dátum (voliteľné, RRRR-MM-DD)",mSmAdd:"+ Pridať odkaz",mSmBad:"Pri každom ShareMods odkaze vyplň verziu a odkaz začínajúci https://",mGalH:"Obrázky môžeš presunúť do rámika, alebo vybrať z disku (aj viac naraz). Poradie meníš šípkami. Veľké obrázky sa pred nahratím zmenšia na max. 1920 px.",
+  mUrl:"URL obrázka (alebo nahraj súbor nižšie)",mDrop:"📷 Presuň sem obrázky alebo klikni a vyber",mWill:"nahrá sa pri uložení",
+  mIcon:"Ikona na karte modu",mIconH:"Náhľad na úvodnej stránke. Ak ju necháš prázdnu, použije sa prvý obrázok galérie.",mIconUrl:"URL ikony (alebo nahraj súbor)"});
+Object.assign(TXM.en,{mSm:"Download via ShareMods (ETS2)",mSmH:"Add a ShareMods link for each version. The newest is on the card, older ones go to the archive.",mSmV:"Version (e.g. 1.2)",mSmU:"ShareMods link (https://sharemods.com/…)",mSmD:"Date (optional, YYYY-MM-DD)",mSmAdd:"+ Add link",mSmBad:"Each ShareMods link needs a version and a URL starting with https://",mGalH:"Drop images into the box or pick them from your disk (several at once). Reorder with the arrows. Large images are downscaled to 1920 px before uploading.",
+  mUrl:"Image URL (or upload a file below)",mDrop:"📷 Drop images here or click to choose",mWill:"uploads on save",
+  mIcon:"Mod card icon",mIconH:"The thumbnail on the home page. If left empty, the first gallery image is used.",mIconUrl:"Icon URL (or upload a file)"});
+Object.assign(TX.sk,{admTestP:"Pošle skúšobný oznam do Discordu (s označením TEST), aby si videl, že webhook vo Workeri funguje.",admQueued:"Posielam…",
+  admNote:"Stránka je verejná, ale bez správneho mena a hesla sa nikto nedostane dnu ani nič neodošle. Heslá a webhooky sú uložené vo Workeri, nie na stránke."});
+Object.assign(TX.en,{admTestP:"Sends a trial announcement to Discord (marked TEST) so you can check that the webhook in the Worker works.",admQueued:"Sending…",
+  admNote:"The page is public, but nobody gets in or sends anything without the right username and password. Passwords and webhooks are kept in the Worker, not on the page."});
+Object.assign(TX.sk,{admTestP:"Pošle do Discordu presne taký oznam, aký príde pri novej verzii vybraného modu (s označením TEST).",admTestMod:"Mod",admSend:"Poslať test na Discord"});
+Object.assign(TX.sk,{admFail:"Odoslanie zlyhalo",admAllT:"Hromadný oznam na Discord",admAllP:"Pošle normálny oznam (bez označenia TEST) o najnovšej verzii každého modu, jeden po druhom. Hodí sa, keď v Discorde zmažeš staré oznamy a chceš ich nahradiť novými.",
+  admAllBtn:"Poslať oznam o všetkých modoch",admAllQ:"Naozaj poslať na Discord oznam o všetkých týchto modoch?",admAllWait:"Posielam… potrvá to asi {s} s, nezatváraj stránku.",admAllSent:"Odoslané",admAllFail:"Nepodarilo sa",admAllSkip:"Bez verzie (vynechané)"});Object.assign(TX.en,{admFail:"Sending failed",admAllT:"Bulk Discord announcement",admAllP:"Sends a normal announcement (not marked TEST) about the latest version of every mod, one after another. Useful after deleting the old announcements in Discord.",
+  admAllBtn:"Announce all mods",admAllQ:"Really post an announcement about all of these mods to Discord?",admAllWait:"Sending… this takes about {s} s, keep the page open.",admAllSent:"Sent",admAllFail:"Failed",admAllSkip:"No version (skipped)"});
+Object.assign(TX.en,{admTestP:"Sends exactly the announcement a new version of the chosen mod would get (marked TEST).",admTestMod:"Mod",admSend:"Send test to Discord"});
+const TXA = {
+  sk:{t_dash:"Prehľad",t_mods:"Mody",t_cats:"Kategórie",t_discord:"Discord",t_site:"Stránka",t_stats:"Štatistiky",t_backup:"Záloha",openSite:"Otvoriť stránku",
+    p_dash:"Rýchly prehľad o tvojich modoch a stiahnutiach.",p_mods:"Pridávaj, upravuj, skrývaj a zoraďuj mody. Poradie tu je aj poradie na stránke.",
+    p_cats:"Kategórie sú filtre a skupiny modov na stránke.",p_discord:"Oznamy o nových verziách do Discordu.",
+    p_site:"Texty a odkazy na stránke – bez úpravy kódu. Prázdne pole = predvolený text.",p_stats:"Koľkokrát sa stiahol každý súbor uložený vo Workeri.",
+    p_backup:"Stiahni si zálohu dát alebo celej stránky, prípadne obnov dáta zo zálohy.",
+    sMods:"Mody",sHidden:"skrytých",sAllVisible:"všetky viditeľné",sDl:"Stiahnutia",sDlNote:"súbory vo Workeri (bez ShareMods)",sVers:"Verzie",sFiles:"súbory",
+    quick:"Rýchle akcie",topDl:"Najsťahovanejšie",recent:"Naposledy upravené",noData:"Zatiaľ žiadne stiahnutia.",noRecent:"Zatiaľ nič – dátum sa zapíše pri ďalšom uložení modu.",
+    search:"Hľadať mod…",noMatch:"Žiadny mod nevyhovuje hľadaniu.",hidden:"skrytý",edited:"upravené",up:"Posunúť vyššie",down:"Posunúť nižšie",hide:"Skryť zo stránky",show:"Zobraziť na stránke",view:"Otvoriť na stránke",
+    autoT:"Automatické oznamy",autoP:"Keď v úprave modu pridáš nový ShareMods odkaz alebo nahráš nový súbor a uložíš, oznam ide na Discord sám. Skryté mody sa neoznamujú.",
+    stBanner:"Oznam navrchu stránky",stBannerP:"Pruh pod hornou lištou, napr. o novej verzii alebo údržbe.",stBannerOn:"Zobraziť oznam",stText:"Text",stLink:"Odkaz (nepovinné)",
+    stHero:"Úvod stránky",stHeroP:"Veľký nadpis a text pod ním. Slovo v *hviezdičkách* bude farebné, nový riadok = zalomenie.",stTitle:"Nadpis",stSub:"Text pod nadpisom",
+    stContact:"Kontakt a pätička",stDiscord:"Odkaz na Discord server",stNick:"Discord nick",stFoot:"Text v pätičke",stSaved:"✅ Uložené. Stránka sa aktualizuje približne do minúty.",
+    stInWorker:"uložené vo Workeri",colMod:"Mod",colFile:"Súbor",ext:"ShareMods (počty nevidíme)",stNote:"Stiahnutia cez ShareMods počíta ShareMods, stránka ich nevidí.",
+    bExpT:"Záloha dát",bExpP:"Súbor .json so zoznamom modov, kategóriami a nastaveniami stránky (bez obrázkov a súborov). Malý, hodí sa pred väčšími zmenami.",bExp:"Stiahnuť zálohu (.json)",
+    bAllT:"Všetko v jednom ZIP",bAllP:"Všetky mody – popisy, ikony a fotky – plus záloha dát v jednom ZIP. Súbory .jar v ňom nie sú.",bAll:"Stiahnuť všetko (ZIP)",bZipping:"Balím",
+    bImpT:"Obnova zo zálohy",bImpP:"Nahraj .json zálohu. Prepíše zoznam modov, kategórie a nastavenia tejto značky. Obrázky a súbory musia byť stále vo Workeri.",
+    bImp:"♻️ Presuň sem zálohu .json alebo klikni a vyber",bBad:"Toto nie je záloha z admin panelu.",bOtherBrand:"Záloha je z inej značky. Naozaj ju nahrať sem?",
+    bImpQ:"Naozaj prepísať dáta touto zálohou?",bWorking:"Obnovujem…",bDone:"✅ Dáta obnovené zo zálohy."},
+  en:{t_dash:"Overview",t_mods:"Mods",t_cats:"Categories",t_discord:"Discord",t_site:"Site",t_stats:"Statistics",t_backup:"Backup",openSite:"Open the site",
+    p_dash:"A quick overview of your mods and downloads.",p_mods:"Add, edit, hide and reorder mods. The order here is the order on the site.",
+    p_cats:"Categories are the filters and groups of mods on the site.",p_discord:"Announcements of new versions to Discord.",
+    p_site:"Texts and links on the site – no code editing. Empty field = default text.",p_stats:"How many times each file stored in the Worker was downloaded.",
+    p_backup:"Download a backup of the data or the whole site, or restore data from a backup.",
+    sMods:"Mods",sHidden:"hidden",sAllVisible:"all visible",sDl:"Downloads",sDlNote:"files in the Worker (not ShareMods)",sVers:"Versions",sFiles:"files",
+    quick:"Quick actions",topDl:"Most downloaded",recent:"Recently edited",noData:"No downloads yet.",noRecent:"Nothing yet – the date is recorded the next time a mod is saved.",
+    search:"Search mods…",noMatch:"No mod matches the search.",hidden:"hidden",edited:"edited",up:"Move up",down:"Move down",hide:"Hide from the site",show:"Show on the site",view:"Open on the site",
+    autoT:"Automatic announcements",autoP:"When you add a new ShareMods link or upload a new file in a mod and save, the announcement goes to Discord by itself. Hidden mods are not announced.",
+    stBanner:"Notice at the top of the site",stBannerP:"A bar under the top menu, e.g. about a new version or maintenance.",stBannerOn:"Show the notice",stText:"Text",stLink:"Link (optional)",
+    stHero:"Site intro",stHeroP:"The big title and the text under it. A word in *asterisks* is coloured, a new line breaks the line.",stTitle:"Title",stSub:"Text under the title",
+    stContact:"Contact and footer",stDiscord:"Discord server link",stNick:"Discord nick",stFoot:"Footer text",stSaved:"✅ Saved. The site updates within about a minute.",
+    stInWorker:"stored in the Worker",colMod:"Mod",colFile:"File",ext:"ShareMods (counts not visible)",stNote:"Downloads through ShareMods are counted by ShareMods; the site can't see them.",
+    bExpT:"Data backup",bExpP:"A .json file with the mod list, categories and site settings (no images or files). Small – handy before bigger changes.",bExp:"Download backup (.json)",
+    bAllT:"Everything in one ZIP",bAllP:"All mods – descriptions, icons and photos – plus the data backup in one ZIP. No .jar files.",bAll:"Download everything (ZIP)",bZipping:"Packing",
+    bImpT:"Restore from backup",bImpP:"Upload a .json backup. It overwrites this brand's mod list, categories and settings. Images and files must still be in the Worker.",
+    bImp:"♻️ Drop a .json backup here or click to choose",bBad:"This is not a backup from the admin panel.",bOtherBrand:"The backup is from another brand. Really load it here?",
+    bImpQ:"Really overwrite the data with this backup?",bWorking:"Restoring…",bDone:"✅ Data restored from the backup."}
+};
+Object.assign(TXM.sk,{mHidden:"🙈 Skryť zo stránky (koncept – nezobrazí sa a neoznamuje sa na Discord)"});
+Object.assign(TXM.en,{mHidden:"🙈 Hide from the site (draft – not shown and not announced on Discord)"});
+Object.assign(TXM.sk,{pkBtn:"Pack",pkH:"Stiahnuť ZIP so všetkými popismi a fotkami modu",pkFiles:"súborov v ZIP",pkMiss:"nepodarilo sa stiahnuť"});
+Object.assign(TXM.en,{pkBtn:"Pack",pkH:"Download a ZIP with all descriptions and photos of the mod",pkFiles:"files in the ZIP",pkMiss:"could not download"});
+Object.assign(TXM.sk,{mNotes:"Čo je nové (do Discord oznamu)",mNotesPh:"- opravené …\n- pridané …",mNotesH:"Nepovinné. Zobrazí sa v Discord oznamoch pri ďalšej verzii. Pred nahratím novej verzie ho prepíš."});
+Object.assign(TXM.en,{mNotes:"What's new (for the Discord announcement)",mNotesPh:"- fixed …\n- added …",mNotesH:"Optional. Shown in the Discord announcement of the next version. Update it before uploading a new version."});
+Object.assign(TXM.sk,{mP:"Pridaj, uprav alebo odstráň mod. Zmeny sa uložia do Cloudflare Workera a stránka sa aktualizuje približne do minúty.",
+  mHowDl:"Nový súbor modu (.jar) nahraj cez Upraviť → Súbory modu. Po uložení sa hneď objaví na stránke a na Discord ide oznam.",
+  mGalH:"Obrázky môžeš presunúť do rámika, alebo vybrať z disku (aj viac naraz). Poradie meníš šípkami. Veľké obrázky sa pred nahratím zmenšia na max. 1920 px. Ukladajú sa do Workera.",
+  kNoKv:"Worker nemá pripojené úložisko KV. V Cloudflare otvor Worker > Settings > Bindings > Add > KV namespace a ako Variable name zadaj DATA.",
+  kT:"Prenos z GitHubu do Cloudflare",kP:"Úložisko vo Workeri je pre túto značku zatiaľ prázdne a stránka ešte číta súbory z repozitára. Tlačidlo skopíruje do Workera zoznam modov, kategórie, popisy a obrázky. V repozitári sa nič nezmení, staré súbory zmažeš až potom.",
+  kJar:"Skopírovať aj súbory .jar / .zip z GitHub Releases (počty stiahnutí sa zachovajú)",kBtn:"Preniesť do Workera",kLoad:"Načítavam dáta z GitHubu…",kCopy:"Kopírujem súbory",
+  kOk:"✅ Prenos hotový. Stránka teraz číta všetko z Workera. Keď prenesieš obe značky, môžeš z repozitára zmazať priečinok mods/, mods.json, mods-firiii.json a categories*.json.",
+  kPart:"⚠️ Prenos dokončený, ale tieto súbory sa nepodarilo skopírovať:",
+  fT:"Súbory modu (.jar, .zip, .scs)",fH:"Súbory na stiahnutie sa uložia vo Workeri (max. 25 MB na súbor). Verziu a loader stránka zistí z názvu, napr. tv-radio-neoforge-6.3.8.jar. Nový súbor pošle oznam na Discord.",
+  fDrop:"📦 Presuň sem súbory modu alebo klikni a vyber",fBig:"Súbor je väčší ako 25 MB, Worker ho neuloží:",fWill:"nahrá sa pri uložení"});
+Object.assign(TXM.en,{mP:"Add, edit or remove a mod. Changes are saved to the Cloudflare Worker and the site updates within about a minute.",
+  mHowDl:"Upload a new mod file (.jar) via Edit → Mod files. After saving it appears on the site right away and an announcement goes to Discord.",
+  mGalH:"Drop images into the box or pick them from your disk (several at once). Reorder with the arrows. Large images are downscaled to 1920 px before uploading. They are stored in the Worker.",
+  kNoKv:"The Worker has no KV storage bound. In Cloudflare open the Worker > Settings > Bindings > Add > KV namespace and use DATA as the variable name.",
+  kT:"Move from GitHub to Cloudflare",kP:"The Worker storage is still empty for this brand and the site still reads files from the repository. The button copies the mod list, categories, descriptions and images to the Worker. Nothing in the repository changes; delete the old files afterwards.",
+  kJar:"Also copy .jar / .zip files from GitHub Releases (download counts are kept)",kBtn:"Move to the Worker",kLoad:"Loading data from GitHub…",kCopy:"Copying files",
+  kOk:"✅ Done. The site now reads everything from the Worker. Once both brands are moved, you can delete the mods/ folder, mods.json, mods-firiii.json and categories*.json from the repository.",
+  kPart:"⚠️ Done, but these files could not be copied:",
+  fT:"Mod files (.jar, .zip, .scs)",fH:"Download files are stored in the Worker (max 25 MB each). The version and loader come from the file name, e.g. tv-radio-neoforge-6.3.8.jar. A new file posts an announcement to Discord.",
+  fDrop:"📦 Drop mod files here or click to choose",fBig:"The file is larger than 25 MB, the Worker cannot store it:",fWill:"uploads on save"});
+Object.assign(TXM.sk,{mRdSk:"Dlhý popis – slovenčina (Markdown)",mRdEn:"Dlhý popis – angličtina (Markdown)"});
+Object.assign(TXM.en,{mRdSk:"Long description – Slovak (Markdown)",mRdEn:"Long description – English (Markdown)"});
+Object.assign(TXM.sk,{mMdDrop:"📄 Presuň sem súbor .md s popisom alebo klikni a vyber",mMdLoaded:"načítané do poľa, uloží sa po kliknutí na Uložiť",mMdBad:"Vyber súbor .md (Markdown) alebo .txt.",mMdBig:"Súbor je príliš veľký (max 1 MB).",mMdOver:"Prepísať text v poli dlhého popisu obsahom súboru?"});
+Object.assign(TXM.en,{mMdDrop:"📄 Drop an .md description file here or click to choose",mMdLoaded:"loaded into the field, saved when you press Save",mMdBad:"Choose an .md (Markdown) or .txt file.",mMdBig:"The file is too large (max 1 MB).",mMdOver:"Replace the text in the long description field with the file contents?"});
+const prevSrc = u => (u && adm.prev && adm.prev[u]) || asset(u) || "";
+
+const cleanMod = m => ({id:m.id, game:m.game, name:m.name,
+  desc:{sk:(m.desc&&m.desc.sk)||(m.desc&&m.desc.en)||"", en:(m.desc&&m.desc.en)||(m.desc&&m.desc.sk)||""},
+  icon:m.icon||"", notes:m.notes||"", hidden:!!m.hidden, updated:m.updated||"", prefixes:(m.prefixes||[]).filter(x=>x&&x.p).map(x=>({p:String(x.p).toLowerCase(),loader:x.loader||""})), mc:m.mc||"", prefix:(m.prefix||m.id||"").toLowerCase(), zaloha:m.zaloha||[],
+  files:(m.files||[]).filter(x=>x&&x.path).map(x=>({name:String(x.name||baseName(x.path)), path:String(x.path), date:x.date||"", size:+x.size||0, dc0:+x.dc0||0, ...(x.legacy ? {legacy:true} : {}), ...(x.hidden ? {hidden:true} : {})})), sharemods:(m.sharemods||[]).filter(x=>x&&x.url).map(x=>({v:String(x.v||""),url:String(x.url),date:x.date||"", ...(x.hidden ? {hidden:true} : {})})), readme:m.readme||{},
+  gallery:(m.gallery||[]).filter(g=>g&&g.src).map(g=>({src:g.src, cap:{sk:(g.cap&&g.cap.sk)||"", en:(g.cap&&g.cap.en)||""}}))});
+
+const b64 = s => { let bin=""; new TextEncoder().encode(s).forEach(c => bin += String.fromCharCode(c)); return btoa(bin); };
+const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,"")), c => c.charCodeAt(0)));
+const fileB64 = f => new Promise((res,rej) => { const r=new FileReader(); r.onload=()=>res(String(r.result).split(",")[1]); r.onerror=()=>rej(r.error); r.readAsDataURL(f); });
+
+/* zápis do Workera (KV). Chyba nesie status, aby sa dala ukázať zrozumiteľná správa. */
+async function wApi(path, opt){
+  opt = opt || {};
+  const r = await fetch(WORKER + path, Object.assign({}, opt, {headers: Object.assign({"Authorization":"Bearer "+adm.token}, opt.headers || {})}));
+  let j = null; try { j = await r.json(); } catch(e){}
+  if (!r.ok) { const e = new Error(`${r.status} ${(j && j.error) || ""}`.trim()); e.status = r.status; throw e; }
+  return j;
+}
+const putData = (kind, list, silent) => wApi(`/api/data/${kind}${silent ? "?silent=" + (silent === true ? 1 : silent) : ""}`, {method:"PUT", headers:{"Content-Type":"application/json"}, body: JSON.stringify(list)});
+const putBlob = (path, blob) => wApi(`/api/file?path=${encodeURIComponent(path)}`, {method:"PUT", headers:{"Content-Type": blob.type || "application/octet-stream"}, body: blob});
+const delBlob = path => wApi(`/api/file?path=${encodeURIComponent(path)}`, {method:"DELETE"});
+const importFile = (src, path) => wApi("/api/import", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({src, path})});
+const failMsg = e => (e && e.status === 401) ? t("admBadToken") : `${tm("mFail")}: ${String((e && e.message) || e)}`;
+function mStatus(kind, text){ const el = $id("mstat"); if (!el) return; el.className = "astat show " + (kind||""); el.textContent = text; }
+
+async function loadAdminMods(){
+  adm.mods = null; adm.edit = null; adm.needMig = false;
+  try {
+    const d = await fetchSite(true, true);
+    if (Array.isArray(d.cats) && d.cats.length) { setCats(d.cats); applyBrandUI(); }
+    if (Array.isArray(d.mods)) { adm.mods = goodMods(d.mods); COUNTS = d.counts || {}; SETTINGS = d.settings || {}; }
+  } catch(e){ clearToken(); adm.state = "out"; adm.msg = failMsg(e); drawAdmin(); return; }
+  if (!adm.mods) { adm.needMig = true; adm.mods = []; }   // vo Workeri ešte nič nie je: najprv prenos z GitHubu
+  applyMerge(adm.mods);
+  drawAdmin();
+  if (!adm.needMig) refreshLive();   // po prihlásení ukáž aj skryté verzie
+}
+async function refreshLive(){
+  SRC = "kv";
+  setLive(adm.mods.map(cleanMod));
+  await loadVersions(); render(filter);
+}
+
+function galRow(g){
+  g = g||{};
+  return `<div class="grow">
+    <div class="gprev"><img alt=""${g.src?` src="${esc(prevSrc(g.src))}"`:" hidden"}></div>
+    <div class="gform">
+      <input type="text" class="g-src" placeholder="${tm("mUrl")}" value="${esc(g.src||"")}">
+      <span class="gtag" hidden></span>
+      <input type="file" class="g-file" accept="image/*">
+      <input type="text" class="g-csk" placeholder="${tm("mCapSk")}" value="${esc((g.cap&&g.cap.sk)||"")}">
+      <input type="text" class="g-cen" placeholder="${tm("mCapEn")}" value="${esc((g.cap&&g.cap.en)||"")}">
+    </div>
+    <div class="gbtn"><button type="button" class="abtn ghost" data-a="mgup" aria-label="Up">↑</button><button type="button" class="abtn ghost" data-a="mgdn" aria-label="Down">↓</button><button type="button" class="abtn ghost" data-a="mgdel" aria-label="Delete">✕</button></div></div>`;
+}
+function iconRow(src){
+  return `<div class="grow" id="m_iconrow">
+    <div class="gprev"><img alt=""${src?` src="${esc(prevSrc(src))}"`:" hidden"}></div>
+    <div class="gform">
+      <input type="text" class="g-src" placeholder="${tm("mIconUrl")}" value="${esc(src||"")}">
+      <span class="gtag" hidden></span>
+      <input type="file" class="g-file" accept="image/*">
+    </div>
+    <div class="gbtn"><button type="button" class="abtn ghost" data-a="micdel" aria-label="Clear">✕</button></div></div>`;
+}
+function setRowPrev(row, url){
+  const im = row.querySelector(".gprev img"); if (!im) return;
+  if (url) { im.src = url; im.hidden = false; } else { im.removeAttribute("src"); im.hidden = true; }
+}
+function attachFile(row, f){
+  if (row._url) { try { URL.revokeObjectURL(row._url); } catch(e){} row._url = null; }
+  row._file = f || null;
+  const tag = row.querySelector(".gtag"), inp = row.querySelector(".g-src");
+  if (f) {
+    row._url = URL.createObjectURL(f); setRowPrev(row, row._url);
+    tag.textContent = `⬆ ${f.name} – ${tm("mWill")}`; tag.hidden = false; inp.value = "";
+  } else { tag.hidden = true; tag.textContent = ""; }
+}
+function addFiles(files){
+  const box = $id("m_gal"); if (!box) return;
+  for (const f of files) {
+    if (!/^image\//i.test(f.type || "")) continue;
+    box.insertAdjacentHTML("beforeend", galRow({}));
+    attachFile(box.lastElementChild, f);
+  }
+}
+/* veľké obrázky sa zmenšia (max 1920 px), aby repozitár nenarastal a stránka sa rýchlo načítala */
+async function prepImage(file){
+  const extOf = f => ((f.name.match(/\.(png|jpe?g|gif|webp|svg)$/i)||[])[1] || "png").toLowerCase().replace("jpeg","jpg");
+  const keep = {blob:file, ext:extOf(file)};
+  const m = (file.type||"").match(/^image\/(png|jpeg|webp)$/);
+  if (!m || !window.createImageBitmap) return keep;
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1920 / bmp.width);
+    if (k === 1 && file.size <= 1.5*1024*1024) { bmp.close && bmp.close(); return keep; }
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width*k); c.height = Math.round(bmp.height*k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height); bmp.close && bmp.close();
+    const blob = await new Promise(r => c.toBlob(r, m[0], .86));
+    if (blob && blob.size < file.size) return {blob, ext: m[1]==="jpeg" ? "jpg" : m[1]};
+  } catch(e){}
+  return keep;
+}
+async function uploadImg(file, id, prefix){
+  mStatus("", `${tm("mSaving")} ${file.name}`);
+  const p = await prepImage(file);
+  const base = (slug(file.name.replace(/\.[^.]+$/,"")) || "img").slice(0,40);
+  const path = `mods/${id}/${prefix||""}${base}-${Math.random().toString(36).slice(2,6)}.${p.ext}`;
+  await putBlob(path, p.blob);
+  try { adm.prev[path] = URL.createObjectURL(p.blob); } catch(e){}   // náhľad hneď z prehliadača
+  return path;
+}
+function smRow(x){
+  x = x||{};
+  return `<div class="grow smrow" style="grid-template-columns:minmax(0,1fr) auto">
+    <div class="gform">
+      <input type="text" class="sm-v" placeholder="${tm("mSmV")}" value="${esc(x.v||"")}">
+      <input type="text" class="sm-u" placeholder="${tm("mSmU")}" value="${esc(x.url||"")}">
+      <label class="chk"><input type="checkbox" class="sm-h"${x.hidden?" checked":""}> ${lang==="sk"?"🙈 Skryť (vidím len ja)":"🙈 Hide (only I see it)"}</label>
+      <input type="text" class="sm-d" placeholder="${tm("mSmD")}" value="${esc(x.date||"")}">
+    </div>
+    <div class="gbtn"><button type="button" class="abtn ghost" data-a="smdel" aria-label="Delete">✕</button></div></div>`;
+}
+function formHtml(m, isNew){
+  const games = Object.keys(GAMES).map(k => `<option value="${k}"${m.game===k?" selected":""}>${esc(GAMES[k])}</option>`).join("");
+  return `<div class="acard"><h3>${tm(isNew?"mFormNew":"mFormEdit")}</h3>
+    <label class="chk" style="margin:.2rem 0 .4rem"><input type="checkbox" id="m_hidden"${m.hidden?" checked":""}> ${tm("mHidden")}</label>
+    <label for="m_name">${tm("mName")}</label><input type="text" id="m_name" value="${esc(m.name)}" maxlength="80">
+    <label for="m_id">${tm("mId")}</label><input type="text" id="m_id" value="${esc(m.id)}" ${isNew?"":"readonly"} maxlength="60">${isNew?`<p class="hint">${tm("mIdH")}</p>`:""}
+    <label for="m_game">${tm("mGame")}</label><select id="m_game">${games}</select>
+    <label for="m_mc">${tm("mMc")}</label><input type="text" id="m_mc" value="${esc(m.mc)}" maxlength="60"><p class="hint">${tm("mMcH")}</p>
+    <div id="m_filebox"${CATSM.has(m.game)?" hidden":""}><label>${tm("fT")}</label><p class="hint" style="margin:0 0 .6rem">${tm("fH")}</p>
+      <label class="drop fdrop">${tm("fDrop")}<input type="file" id="m_files" multiple hidden></label><div id="m_flist">${filesHtml()}</div></div>
+    <div id="m_smbox"${CATSM.has(m.game)?"":" hidden"}><label>${tm("mSm")}</label><p class="hint" style="margin:0 0 .6rem">${tm("mSmH")}</p>
+      <div id="m_sm">${(m.sharemods||[]).map(smRow).join("")}</div>
+      <button type="button" class="abtn ghost" data-a="smadd">${tm("mSmAdd")}</button></div>
+    <label for="m_dsk">${tm("mDsk")}</label><textarea id="m_dsk" maxlength="400">${esc(m.desc.sk)}</textarea>
+    <label for="m_den">${tm("mDen")}</label><textarea id="m_den" maxlength="400">${esc(m.desc.en)}</textarea>
+    <label for="m_notes">${tm("mNotes")}</label><textarea id="m_notes" maxlength="1000" placeholder="${esc(tm("mNotesPh"))}">${esc(m.notes||"")}</textarea><p class="hint">${tm("mNotesH")}</p>
+    ${["sk","en"].map(l => `<label for="m_readme_${l}">${tm(l==="sk"?"mRdSk":"mRdEn")}</label>
+    <label class="mdrop" data-l="${l}">${tm("mMdDrop")}<input type="file" class="m_mdfile" data-l="${l}" accept=".md,.markdown,.txt,text/markdown,text/plain" hidden></label><span class="gtag" id="m_mdtag_${l}" hidden></span>
+    <textarea id="m_readme_${l}" class="tall mdta" data-l="${l}" spellcheck="false"></textarea>`).join("")}<p class="hint">${tm("mReadmeH")}</p>
+    <label>${tm("mIcon")}</label><p class="hint" style="margin:0 0 .6rem">${tm("mIconH")}</p>
+    ${iconRow(m.icon)}
+    <label>${tm("mGal")}</label><p class="hint" style="margin:0 0 .6rem">${tm("mGalH")}</p>
+    <label class="drop">${tm("mDrop")}<input type="file" id="m_multi" accept="image/*" multiple hidden></label>
+    <div id="m_gal">${m.gallery.map(galRow).join("")}</div>
+    <button type="button" class="abtn ghost" data-a="mgadd">${tm("mGalAdd")}</button>
+    <div class="arow"><button class="abtn" id="msave" data-a="msave">${tm("mSave")}</button><button class="abtn ghost" data-a="mcancel">${tm("mCancel")}</button></div>
+    <div class="astat" id="mstat"></div></div>`;
+}
+/* ---------- súbory modu (.jar …) vo Workeri ---------- */
+const safeName = n => String(n).normalize("NFC").replace(/[^\p{L}\p{N}._-]+/gu, "-").replace(/^-+|-+$/g, "").slice(0, 120) || "file";
+const fmtSize = n => n ? (n >= 1048576 ? (n/1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n/1024)) + " kB") : "";
+function filesHtml(){
+  const e = adm.edit; if (!e) return "";
+  const row = (name, info, btn) => `<div class="grow" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><div class="gform"><span class="gtag" style="color:var(--ink)">📦 ${esc(name)}</span><small class="hint" style="margin:0">${esc(info)}</small></div><div class="gbtn">${btn}</div></div>`;
+  return (e.files||[]).map(f => row(f.name + (f.legacy ? " · LEGACY" : "") + (f.hidden ? " · 🙈" : ""), [fmtSize(f.size), f.date].filter(Boolean).join(" · "), `<button type="button" class="abtn ghost" data-a="fhide" data-p="${esc(f.path)}">${f.hidden ? (lang==="sk"?"👁️ Zverejniť":"👁️ Show") : (lang==="sk"?"🙈 Skryť":"🙈 Hide")}</button><button type="button" class="abtn ghost" data-a="fleg" data-p="${esc(f.path)}">${f.legacy ? "↩ Legacy" : "Legacy"}</button><button type="button" class="abtn ghost" data-a="fdel" data-p="${esc(f.path)}" aria-label="Delete">✕</button>`)).join("")
+    + (e.newFiles||[]).map((f,i) => row(safeName(f.name), `${fmtSize(f.size)} · ⬆ ${tm("fWill")}`, `<button type="button" class="abtn ghost" data-a="fhidenew" data-i="${i}">${f._hidden ? (lang==="sk"?"👁️ Zverejniť":"👁️ Show") : (lang==="sk"?"🙈 Skryť":"🙈 Hide")}</button><button type="button" class="abtn ghost" data-a="fdelnew" data-i="${i}" aria-label="Delete">✕</button>`)).join("");
+}
+function addModFiles(files){
+  const e = adm.edit; if (!e) return;
+  for (const f of files) {
+    if (f.size > 25 * 1024 * 1024) { mStatus("err", `${tm("fBig")} ${f.name}`); continue; }
+    e.newFiles = e.newFiles.filter(x => safeName(x.name) !== safeName(f.name)).concat([f]);
+  }
+  const l = $id("m_flist"); if (l) l.innerHTML = filesHtml();
+}
+
+/* ---------- jednorazový prenos z GitHubu do Workera ---------- */
+function migHtml(){
+  return `<div class="acard"><h3>${tm("kT")}</h3><p>${tm("kP")}</p>
+    <label class="chk"><input type="checkbox" id="mig_jar" checked> ${tm("kJar")}</label>
+    <div class="arow"><button class="abtn" data-a="migrate" id="migbtn">${tm("kBtn")}</button></div>
+    <div class="astat" id="migstat" style="white-space:pre-line"></div></div>`;
+}
+async function migrate(){
+  const btn = $id("migbtn"); if (btn) btn.disabled = true;
+  const st = (k, tx) => { const el = $id("migstat"); if (el) { el.className = "astat show " + (k||""); el.textContent = tx; } };
+  try {
+    st("", tm("kLoad"));
+    const getJ = async f => { try { const r = await fetch(f, {cache:"no-cache"}); return r.ok ? await r.json() : null; } catch(e){ return null; } };
+    let cats = await getJ(B.cats);
+    if (!Array.isArray(cats) || !cats.length) cats = CATS.map(c => ({id:c.id, label:c.label, sm:c.sm}));
+    const list = applyMerge(goodMods(await getJ(B.file)) || (SRC === "gh" ? MODS.map(cleanMod) : []));
+    const sm = new Set(cats.filter(c => c.sm).map(c => c.id));
+    const jobs = [], seen = new Set();
+    for (const m of list)
+      for (const p of [m.icon, ...m.gallery.map(g => g.src), ...Object.values(m.readme||{})])
+        if (isRel(p) && !seen.has(p)) { seen.add(p); jobs.push({src:`https://raw.githubusercontent.com/${REPO}/${adm.branch}/${cpath(p)}`, path:p}); }
+    if ($id("mig_jar") && $id("mig_jar").checked) {
+      const rel = await getReleases();
+      for (const m of list) {
+        if (sm.has(m.game) || (m.sharemods||[]).length) continue;
+        for (const a of rel) if (relMatch(m, a)) {
+          const name = safeName(a.name), path = `mods/${m.id}/files/${name}`;
+          if (m.files.some(f => f.path === path)) continue;
+          const f = {name, path, date:a.date, size:0, dc0:a.dc}; m.files.push(f); jobs.push({src:a.url, path, file:f});
+        }
+      }
+    }
+    const total = jobs.length, fails = []; let done = 0;
+    const run = async () => { while (jobs.length) { const j = jobs.shift();
+      try { const r = await importFile(j.src, j.path); if (j.file) j.file.size = r.size || 0; }
+      catch(e){ if (e.status === 401) throw e; fails.push(`${j.path} (${e.message})`); if (j.file) j.file.bad = true; }
+      st("", `${tm("kCopy")} ${++done}/${total}`); } };
+    await Promise.all([run(), run(), run(), run()]);
+    for (const m of list) { m.files = m.files.filter(f => !f.bad); m.zaloha = []; }
+    await putData("cats", cats);
+    await putData("mods", list.map(cleanMod), true);   // bez Discord oznamu
+    await loadAdminMods();
+    mStatus(fails.length ? "err" : "ok", fails.length ? tm("kPart") + "\n" + fails.join("\n") : tm("kOk"));
+    const ms = $id("mstat"); if (ms) ms.style.whiteSpace = "pre-line";
+    await loadMods(); await loadVersions(); applyBrandUI(); render(filter);
+  } catch(e){ st("err", failMsg(e)); if (btn) btn.disabled = false; }
+}
+
+function drawMods(){
+  const box = $id("admmods"); if (!box || !adm.mods) return;
+  if (adm.needMig) { box.innerHTML = migHtml(); return; }
+  if (adm.edit) { box.innerHTML = formHtml(adm.edit.mod, adm.edit.isNew); return; }
+  box.innerHTML = `<div class="acard"><div class="mtool">
+      <input type="search" id="msearch" placeholder="🔍 ${esc(ta("search"))}" value="${esc(adm.q||"")}">
+      <select id="mcat"><option value="">${t("all")}</option>${CATS.map(c => `<option value="${esc(c.id)}"${adm.qc===c.id?" selected":""}>${esc(plain(c.label))}</option>`).join("")}</select>
+      <button class="abtn" data-a="madd">${tm("mAdd")}</button></div>
+      <div id="mlist">${modListHtml()}</div>
+      <p class="anote">${tm("mHowDl")}</p><div class="astat" id="mstat"></div></div>`;
+}
+function modListHtml(){
+  const q = (adm.q||"").toLowerCase().trim(), c = adm.qc || "";
+  const rows = adm.mods.map((m, i) => [m, i]).filter(([m]) => (!c || m.game === c) && (!q || (m.name + " " + m.id).toLowerCase().includes(q)));
+  if (!adm.mods.length) return `<p>${tm("mEmpty")}</p>`;
+  if (!rows.length) return `<p>${ta("noMatch")}</p>`;
+  const last = adm.mods.length - 1;
+  return rows.map(([m, i]) => { const src = m.icon || (m.gallery[0]||{}).src, v = modLatest(m), dl = modDl(m);
+    return `<div class="mrow${m.hidden?" off":""}">
+      <div class="mimg">${src ? `<img loading="lazy" src="${esc(prevSrc(src))}" alt="">` : "⬡"}</div>
+      <div class="minfo"><b>${esc(m.name)}</b>${m.hidden ? `<span class="tag">🙈 ${ta("hidden")}</span>` : ""}
+        <small>${esc(plain(GAMES[m.game]||m.game))}${m.mc ? " · " + esc(m.mc) : ""}${v ? " · v" + esc(v) : ""}${dl ? " · ⬇ " + nf(dl) : ""}${m.updated ? " · " + ta("edited") + " " + esc(m.updated) : ""}</small></div>
+      <div class="mact">
+        <button class="abtn ghost" data-a="mup" data-i="${i}" title="${esc(ta("up"))}"${i===0?" disabled":""}>↑</button>
+        <button class="abtn ghost" data-a="mdown" data-i="${i}" title="${esc(ta("down"))}"${i===last?" disabled":""}>↓</button>
+        <button class="abtn ghost" data-a="mhide" data-i="${i}" title="${esc(ta(m.hidden?"show":"hide"))}">${m.hidden ? "👁️" : "🙈"}</button>
+        <a class="abtn ghost" href="?brand=${BID||"tajiii"}#mod/${esc(m.id)}" target="_blank" rel="noopener" title="${esc(ta("view"))}" style="text-decoration:none">↗</a>
+        <button class="abtn ghost" data-a="mpack" data-i="${i}" title="${esc(tm("pkH"))}">📦</button>
+        <button class="abtn ghost" data-a="medit" data-i="${i}">✏️ ${tm("mEdit")}</button>
+        <button class="abtn ghost" data-a="mdel" data-i="${i}" aria-label="Delete">✕</button></div></div>`; }).join("");
+}
+function drawCats(){ const b = $id("admcats"); if (b) b.innerHTML = catsHtml(); }
+async function modsPut(list){
+  try { await putData("mods", list.map(cleanMod)); adm.mods = list; drawMods(); refreshLive(); }
+  catch(e){ mStatus("err", failMsg(e)); }
+}
+/* nahratie .md súboru do poľa "Dlhý popis": text sa načíta do textarey, uloží sa až tlačidlom Uložiť (rovnako ako ručne napísaný) */
+async function loadMdFile(f, l){
+  const ta = $id("m_readme_" + l); if (!ta || !f) return;
+  const st = $id("mstat"); if (st) { st.className = "astat"; st.textContent = ""; }
+  if (!/\.(md|markdown|txt)$/i.test(f.name || "")) { mStatus("err", tm("mMdBad")); return; }
+  if (f.size > 1048576) { mStatus("err", tm("mMdBig")); return; }
+  if (ta.value.trim() && !confirm(tm("mMdOver"))) return;
+  try {
+    ta.value = (await f.text()).replace(/^\uFEFF/, "");
+    const tag = $id("m_mdtag_" + l); if (tag) { tag.textContent = `📄 ${f.name} – ${tm("mMdLoaded")}`; tag.hidden = false; }
+  } catch(e){ mStatus("err", tm("mMdBad")); }
+}
+async function startEdit(i){
+  const m = adm.mods[i]; adm.edit = {isNew:false, index:i, mod:m, files:(m.files||[]).slice(), newFiles:[], delFiles:[]}; drawMods();
+  for (const l of ["sk","en"]) {
+    const p = m.readme && m.readme[l];
+    if (isRel(p)) { try { const r = await fetch(asset(p), {cache:"no-store"}); const ta = $id("m_readme_" + l);
+      if (r.ok && ta && adm.edit && adm.edit.mod === m && !ta.value) ta.value = await r.text(); } catch(e){} }
+  }
+}
+async function saveMod(){
+  const e = adm.edit; if (!e) return;
+  const v = id => $id(id).value.trim();
+  const name = v("m_name"), game = $id("m_game").value, dsk = v("m_dsk"), den = v("m_den");
+  const id = e.isNew ? slug(v("m_id") || name) : e.mod.id;
+  if (!name || !id || !game || !(dsk || den)) { mStatus("err", tm("mNeed")); return; }
+  if (e.isNew && adm.mods.some(x => x.id === id)) { mStatus("err", tm("mDup")); return; }
+  let sharemods = [];
+  if (CATSM.has(game)) {
+    for (const r of document.querySelectorAll("#m_sm .smrow")) {
+      const x = {v:r.querySelector(".sm-v").value.trim(), url:r.querySelector(".sm-u").value.trim(), date:r.querySelector(".sm-d").value.trim(), ...(r.querySelector(".sm-h").checked ? {hidden:true} : {})};
+      if (!x.v && !x.url) continue;
+      if (!x.v || !/^https:\/\/\S+$/i.test(x.url)) { mStatus("err", tm("mSmBad")); return; }
+      sharemods.push(x);
+    }
+  }
+  const btn = $id("msave"); btn.disabled = true; mStatus("", tm("mSaving"));
+  try {
+    const mod = {id, game, name, desc:{sk:dsk||den, en:den||dsk}, notes:$id("m_notes").value.trim(), hidden:$id("m_hidden").checked, updated:new Date().toISOString().slice(0,10), mc:v("m_mc"), prefix:(e.mod.prefix||id).toLowerCase(),
+                 zaloha:e.mod.zaloha||[], sharemods, readme:Object.assign({}, e.mod.readme||{}), icon:"", prefixes:e.mod.prefixes||[], gallery:[], files:[]};
+    /* súbory modu (.jar …) – len pri kategóriách bez ShareMods */
+    if (!CATSM.has(game)) {
+      mod.files = (e.files||[]).slice();
+      const today = new Date().toISOString().slice(0,10);
+      for (const f of e.newFiles||[]) {
+        const name = safeName(f.name), path = `mods/${id}/files/${name}`;
+        mStatus("", `${tm("mSaving")} ${name}`);
+        await putBlob(path, f);
+        const old = mod.files.find(x => x.path === path), hide = f._hidden || (old && old.hidden);
+        mod.files = mod.files.filter(x => x.path !== path).concat([{name, path, date:today, size:f.size, dc0:0, ...(hide ? {hidden:true} : {})}]);
+      }
+    }
+    const irow = $id("m_iconrow");
+    if (irow) mod.icon = irow._file ? await uploadImg(irow._file, id, "icon-") : irow.querySelector(".g-src").value.trim();
+    for (const row of document.querySelectorAll("#m_gal .grow")) {
+      let src = row.querySelector(".g-src").value.trim();
+      if (row._file) src = await uploadImg(row._file, id);
+      if (!src) continue;
+      mod.gallery.push({src, cap:{sk:row.querySelector(".g-csk").value.trim(), en:row.querySelector(".g-cen").value.trim()}});
+    }
+    for (const l of ["en","sk"]) {
+      const md = $id("m_readme_" + l).value;
+      if (!md.trim()) continue;
+      const other = mod.readme[l === "en" ? "sk" : "en"];
+      let path = mod.readme[l];
+      if (!isRel(path) || path === other) path = l === "en" ? `mods/${id}/README.md` : `mods/${id}/README.sk.md`;
+      await putBlob(path, new Blob([md], {type:"text/markdown"})); mod.readme[l] = path;
+    }
+    const list = adm.mods.slice(); if (e.isNew) list.push(mod); else list[e.index] = mod;
+    await putData("mods", list.map(cleanMod));
+    const keep = new Set(mod.files.map(x => x.path));
+    for (const p of (e.delFiles||[]).concat(CATSM.has(game) ? (e.files||[]).map(x=>x.path) : [])) if (!keep.has(p)) { try { await delBlob(p); } catch(err){} }
+    adm.mods = list; adm.edit = null; drawMods(); mStatus("ok", tm("mSaved"));
+    refreshLive();
+  } catch(err){ mStatus("err", failMsg(err)); const b = $id("msave"); if (b) b.disabled = false; }
+}
+async function delMod(i){
+  const m = adm.mods[i]; if (!m || !confirm(`${tm("mDelQ")} „${m.name}“?`)) return;
+  try {
+    const list = adm.mods.filter((_,k) => k !== i);
+    await putData("mods", list.map(cleanMod));
+    try { await wApi(`/api/file?prefix=${encodeURIComponent("mods/" + m.id + "/")}`, {method:"DELETE"}); } catch(err){}   // obrázky, popisy a súbory modu
+    adm.mods = list; drawMods(); mStatus("ok", tm("mSaved")); refreshLive();
+  } catch(err){ mStatus("err", failMsg(err)); }
+}
+
+Object.assign(TXA.sk, {stNews:"Oznam na úvodnej stránke", stNewsP:"Veľká karta na úvode, napr. o chystanom alebo vydanom update. Prázdne polia použijú predvolený text. Keď mod vyjde, zmeň stav na Vyšlo, a keď ho už nechceš, odškrtni Zobraziť oznam.", stNewsOn:"Zobraziť oznam", stNewsType:"Stav", stNewsSoon:"🔜 Pripravuje sa", stNewsRel:"🎉 Vyšlo", stNewsMod:"Mod", stNewsNone:"— žiadny —", stNewsTitle:"Vlastný nadpis (nepovinné)", stNewsText:"Vlastný text (nepovinné, podporuje Markdown)"});
+Object.assign(TXA.en, {stNews:"Notice on the home page", stNewsP:"A large card on the home page, e.g. about an upcoming or released update. Empty fields use the default text. When the mod is out, set the status to Released, and untick Show the notice when you no longer want it.", stNewsOn:"Show the notice", stNewsType:"Status", stNewsSoon:"🔜 Coming soon", stNewsRel:"🎉 Released", stNewsMod:"Mod", stNewsNone:"— none —", stNewsTitle:"Custom title (optional)", stNewsText:"Custom text (optional, supports Markdown)"});
+/* ---------- admin: Downloady (verejné súbory, napr. .exe) ---------- */
+Object.assign(TXA.sk, {t_dls:"Downloady", p_dls:"Súbory na stránke Downloady, ktoré si môže stiahnuť ktokoľvek. Max. 200 MB na súbor.", dName:"Názov (nepovinné, inak názov súboru)", dDesc:"Krátky popis (nepovinné)", dPick:"Vybrať súbor a nahrať", dEmpty:"Zatiaľ žiadne súbory.", dDel:"Zmazať", dLeg:"Legacy (zastarané, ostane na stiahnutie s upozornením)", dLegOn:"Do legacy", dLegOff:"Z legacy", dAsk:"Naozaj zmazať"});
+Object.assign(TXA.en, {t_dls:"Downloads", p_dls:"Files on the Downloads page that anyone can download. Max 200 MB per file.", dName:"Name (optional, defaults to the file name)", dDesc:"Short description (optional)", dPick:"Choose a file and upload", dEmpty:"No files yet.", dDel:"Delete", dLeg:"Legacy (outdated, stays downloadable with a warning)", dLegOn:"Make legacy", dLegOff:"Remove legacy", dAsk:"Really delete"});
+const dlsHtml = () => `<div class="acard"><label for="dtitle">${ta("dName")}</label><input type="text" id="dtitle" maxlength="80"><label for="ddesc">${ta("dDesc")}</label><input type="text" id="ddesc" maxlength="200"><label class="chk"><input type="checkbox" id="dleg"> ${ta("dLeg")}</label><div class="arow" style="margin-top:.8rem"><label class="abtn" style="cursor:pointer">📤 ${ta("dPick")}<input type="file" id="dfile" hidden></label></div><div class="astat" id="dstat"></div></div><div class="acard" id="dlist"></div>`;
+function dStat(kind, text){ const el = $id("dstat"); if (el) { el.className = "astat show " + kind; el.textContent = text; } }
+function drawDls(){
+  const el = $id("dlist"); if (!el) return;
+  el.innerHTML = DLS.length ? DLS.map(f => `<div class="arow" style="justify-content:space-between;align-items:center;margin-top:.6rem"><span style="overflow-wrap:anywhere;flex:1;min-width:10rem"><b>${esc(f.n)}</b>${f.l ? `<span class="lbadge">LEGACY</span>` : ""}<br><small>${esc([f.f, sizeTxt(f.s), f.d].join(" · "))}${f.x ? " · " + esc(f.x) : ""}</small></span><button class="abtn ghost" data-dg="${esc(f.id)}">${f.l ? ta("dLegOff") : ta("dLegOn")}</button><button class="abtn ghost" data-dd="${esc(f.id)}">🗑 ${ta("dDel")}</button></div>`).join("") : `<p>${ta("dEmpty")}</p>`;
+}
+async function dlUpload(f){
+  const parts = Math.max(1, Math.ceil(f.size / PART));
+  if (parts > MAXPARTS) return dStat("err", ta("sBig"));
+  const id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  const qs = `&parts=${parts}&size=${f.size}&name=${encodeURIComponent(f.name)}&title=${encodeURIComponent($id("dtitle").value.trim())}&desc=${encodeURIComponent($id("ddesc").value.trim())}${$id("dleg").checked ? "&legacy=1" : ""}`;
+  try {
+    for (let i = parts - 1; i >= 0; i--) {   /* časť 0 ide posledná, nedokončený súbor sa nezobrazí */
+      dStat("", `${ta("sUp")} ${f.name} (${parts - i}/${parts})…`);
+      await wApi(`/api/dl?id=${id}&part=${i}${qs}`, {method:"PUT", headers:{"Content-Type":"application/octet-stream"}, body: f.slice(i * PART, (i + 1) * PART)});
+    }
+    $id("dtitle").value = ""; $id("ddesc").value = ""; $id("dleg").checked = false;
+    dStat("ok", `${ta("sDone")}: ${f.name}`); await loadDls(true); drawDls();
+  } catch(e){ dStat("err", failMsg(e)); wApi(`/api/dl?id=${id}`, {method:"DELETE"}).catch(() => {}); }
+}
+$id("admin").addEventListener("change", e => { if (e.target.id === "dfile" && e.target.files[0]) { dlUpload(e.target.files[0]); e.target.value = ""; } });
+$id("admin").addEventListener("click", async e => {
+  const g = e.target.closest("button[data-dg]");
+  if (g) { const f = DLS.find(x => x.id === g.dataset.dg); if (!f) return; g.disabled = true;
+    try { await wApi(`/api/dl?id=${f.id}&legacy=${f.l ? 0 : 1}`, {method:"POST"}); await loadDls(true); drawDls(); }
+    catch(err){ dStat("err", failMsg(err)); g.disabled = false; }
+    return; }
+  const b = e.target.closest("button[data-dd]"); if (!b) return;
+  const f = DLS.find(x => x.id === b.dataset.dd); if (!f || !confirm(`${ta("dAsk")}: ${f.n}?`)) return;
+  try { await wApi(`/api/dl?id=${f.id}`, {method:"DELETE"}); DLS = DLS.filter(x => x !== f); renderDl(); drawDls(); }
+  catch(err){ dStat("err", failMsg(err)); }
+});
+
+/* ---------- admin: moje úložisko (súkromné, len pre prihláseného) ---------- */
+Object.assign(TXA.sk, {t_store:"Úložisko", p_store:"Tvoje súkromné súbory. Nie sú nikde zverejnené, stiahne ich len ten, komu pošleš odkaz.", sDrop:"Presuň sem súbory alebo klikni a vyber (max. 200 MB na súbor)", sEmpty:"Zatiaľ tu nič nie je. Nahraj prvý súbor.", sUp:"Nahrávam", sDown:"Sťahujem", sDone:"Hotovo", sBig:"Súbor je väčší ako 200 MB", sGet:"Stiahnuť", sDel:"Zmazať", sAsk:"Naozaj zmazať", sUsed:"Obsadené"});
+Object.assign(TXA.en, {t_store:"Storage", p_store:"Your private files. They are not listed anywhere; only people you send the link to can download them.", sDrop:"Drop files here or click to choose (max 200 MB per file)", sEmpty:"Nothing here yet. Upload your first file.", sUp:"Uploading", sDown:"Downloading", sDone:"Done", sBig:"File is larger than 200 MB", sGet:"Download", sDel:"Delete", sAsk:"Really delete", sUsed:"Used"});
+const PART = 20 * 1024 * 1024, MAXPARTS = 10;
+let storeFiles = [], storeBusy = false;
+const sizeTxt = n => n < 1048576 ? Math.ceil(n/1024) + " KB" : (n/1048576).toFixed(1) + " MB";
+const storeHtml = () => `<div class="acard"><label class="sdrop" style="display:block;border:2px dashed;border-radius:12px;padding:1.6rem;text-align:center;cursor:pointer">📤 ${ta("sDrop")}<input type="file" id="sfiles" multiple hidden></label><div class="astat" id="sstat"></div></div><div class="acard" id="slist">${t("load")}</div>`;
+function sStat(kind, text){ const el = $id("sstat"); if (el) { el.className = "astat show " + kind; el.textContent = text; } }
+const shareUrl = f => `${WORKER}/s/${f.share}`;
+function drawStore(){
+  const el = $id("slist"); if (!el) return;
+  el.innerHTML = storeFiles.length ? `<p>${ta("sUsed")}: ${sizeTxt(storeFiles.reduce((n, f) => n + f.size, 0))}</p>` + storeFiles.map(f => `<div class="arow" style="justify-content:space-between;align-items:center;margin-top:.6rem"><span style="overflow-wrap:anywhere;flex:1;min-width:10rem"><b>${esc(f.name)}</b><br><small>${sizeTxt(f.size)} · ${esc(f.date)}</small>${f.share ? `<br><small><a href="${esc(shareUrl(f))}" target="_blank" rel="noopener">${esc(shareUrl(f))}</a></small>` : ""}</span><button class="abtn" data-s="link" data-id="${esc(f.id)}">🔗 ${lang === "sk" ? "Kopírovať odkaz" : "Copy link"}</button>${f.share ? `<button class="abtn ghost" data-s="off" data-id="${esc(f.id)}">${lang === "sk" ? "Zrušiť odkaz" : "Disable link"}</button>` : ""}<button class="abtn ghost" data-s="get" data-id="${esc(f.id)}">⬇ ${ta("sGet")}</button><button class="abtn ghost" data-s="del" data-id="${esc(f.id)}">🗑 ${ta("sDel")}</button></div>`).join("") : `<p>${ta("sEmpty")}</p>`;
+}
+async function loadStore(){
+  try { const j = await wApi("/api/store"); const have = new Set(j.files.map(f => f.id));
+    storeFiles = j.files.concat(storeFiles.filter(f => f.fresh && !have.has(f.id))).sort((a, b) => b.date.localeCompare(a.date)); drawStore(); }
+  catch(e){ const el = $id("slist"); if (el) el.textContent = failMsg(e); }
+}
+async function storeUpload(files){
+  if (storeBusy) return; storeBusy = true;
+  for (const f of files){
+    const parts = Math.max(1, Math.ceil(f.size / PART));
+    if (parts > MAXPARTS) { sStat("err", `${ta("sBig")}: ${f.name}`); continue; }
+    const id = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+    try {
+      /* časť 0 sa nahráva posledná, aby sa nedokončený súbor neukázal v zozname */
+      for (let i = parts - 1; i >= 0; i--) {
+        sStat("", `${ta("sUp")} ${f.name} (${parts - i}/${parts})…`);
+        await wApi(`/api/store?id=${id}&part=${i}&parts=${parts}&size=${f.size}&name=${encodeURIComponent(f.name)}`, {method:"PUT", headers:{"Content-Type":"application/octet-stream"}, body: f.slice(i * PART, (i + 1) * PART)});
+      }
+      storeFiles.unshift({id, name: f.name, size: f.size, parts, date: new Date().toISOString().slice(0, 10), fresh: true});
+      sStat("ok", `${ta("sDone")}: ${f.name}`); drawStore();
+    } catch(e){ sStat("err", failMsg(e)); wApi(`/api/store?id=${id}`, {method:"DELETE"}).catch(() => {}); break; }
+  }
+  storeBusy = false;
+}
+async function storeGet(f){
+  const bufs = [];
+  try {
+    for (let i = 0; i < f.parts; i++) {
+      sStat("", `${ta("sDown")} ${f.name} (${i + 1}/${f.parts})…`);
+      const r = await fetch(`${WORKER}/api/store?id=${f.id}&part=${i}`, {headers:{"Authorization":"Bearer " + adm.token}, cache:"no-store"});
+      if (!r.ok) throw new Error(r.status);
+      bufs.push(await r.blob());
+    }
+    saveBlob(new Blob(bufs), f.name); sStat("ok", `${ta("sDone")}: ${f.name}`);
+  } catch(e){ sStat("err", failMsg(e)); }
+}
+$id("admin").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-s]"); if (!b) return;
+  const f = storeFiles.find(x => x.id === b.dataset.id); if (!f) return;
+  if (b.dataset.s === "get") return storeGet(f);
+  if (b.dataset.s === "link" || b.dataset.s === "off") {
+    const on = b.dataset.s === "link"; b.disabled = true;
+    try {
+      if (!on || !f.share) f.share = (await wApi(`/api/store?id=${f.id}&share=${on ? 1 : 0}`, {method:"POST"})).share || "";
+      drawStore();
+      if (on) try { await navigator.clipboard.writeText(shareUrl(f)); sStat("ok", lang === "sk" ? "✅ Odkaz skopírovaný" : "✅ Link copied"); }
+        catch(x){ prompt(lang === "sk" ? "Skopíruj odkaz:" : "Copy the link:", shareUrl(f)); }
+    } catch(err){ sStat("err", failMsg(err)); b.disabled = false; }
+    return;
+  }
+  if (!confirm(`${ta("sAsk")}: ${f.name}?`)) return;
+  try { await wApi(`/api/store?id=${f.id}`, {method:"DELETE"}); storeFiles = storeFiles.filter(x => x !== f); drawStore(); }
+  catch(err){ sStat("err", failMsg(err)); }
+});
+$id("admin").addEventListener("change", e => { if (e.target.id === "sfiles") { storeUpload([...e.target.files]); e.target.value = ""; } });
+$id("admin").addEventListener("dragover", e => { if (e.target.closest(".sdrop")) e.preventDefault(); });
+$id("admin").addEventListener("drop", e => { if (e.target.closest(".sdrop")) { e.preventDefault(); storeUpload([...e.dataTransfer.files]); } });
+
+/* ---------- admin: log (vidí iba tajiii, kontroluje to aj Worker) ---------- */
+Object.assign(TXA.sk, {t_log:"Log", p_log:"Prihlásenia a zmeny v admin paneli za posledných 90 dní.", lAll:"Všetko", lLogin:"Len prihlásenia", lReload:"Obnoviť", lEmpty:"Zatiaľ žiadne záznamy.", lName:"meno"});
+Object.assign(TXA.en, {t_log:"Log", p_log:"Sign-ins and admin changes from the last 90 days.", lAll:"Everything", lLogin:"Sign-ins only", lReload:"Refresh", lEmpty:"No entries yet.", lName:"user"});
+const isBoss = () => String(adm.user || "").toLowerCase() === "tajiii";
+let logList = [], logOnly = false;
+const logHtml = () => `<div class="acard"><div class="arow"><button class="abtn ghost" data-l="all">${ta("lAll")}</button><button class="abtn ghost" data-l="login">${ta("lLogin")}</button><button class="abtn ghost" data-l="reload">↻ ${ta("lReload")}</button></div></div><div class="acard" id="llist">${t("load")}</div>`;
+const devTxt = a => [(a.match(/Windows|Android|iPhone|iPad|Mac OS|Linux/) || [""])[0], (a.match(/Edg|OPR|Firefox|Chrome|Safari/) || [""])[0].replace("Edg", "Edge").replace("OPR", "Opera")].filter(Boolean).join(", ");
+function drawLog(){
+  const el = $id("llist"); if (!el) return;
+  const rows = logList.filter(e => !logOnly || /prihlásen/i.test(e.h));
+  el.innerHTML = rows.length ? rows.map(e => `<div style="padding:.55rem 0;border-bottom:1px solid rgba(128,128,128,.25);overflow-wrap:anywhere"><b>${esc(e.h)}</b> · ${esc(e.b)}<br>${e.d ? `<span>${esc(e.d)}</span><br>` : ""}<small>${esc(new Date(e.t).toLocaleString(lang === "sk" ? "sk-SK" : "en-GB"))}${e.u ? ` · ${ta("lName")}: ${esc(e.u)}` : ""} · ${esc([e.c, e.m, e.ip, devTxt(e.a || "")].filter(Boolean).join(" · "))}</small></div>`).join("") : `<p>${ta("lEmpty")}</p>`;
+}
+async function loadLog(){
+  try { logList = (await wApi("/api/log")).log; drawLog(); }
+  catch(e){ const el = $id("llist"); if (el) el.textContent = failMsg(e); }
+}
+$id("admin").addEventListener("click", e => {
+  const b = e.target.closest("button[data-l]"); if (!b) return;
+  if (b.dataset.l === "reload") return loadLog();
+  logOnly = b.dataset.l === "login"; drawLog();
+});
+
+/* ---------- smerovanie: #mod/<id> = detail, #admin = admin, inak zoznam ---------- */
+function setPage(h){
+  const p = h === "#mody" ? "mods" : h === "#downloady" ? "dl" : h === "#kontakt" ? "contact" : "home";
+  document.body.dataset.page = p;
+  document.querySelectorAll("header nav a[href^='#']").forEach(a => a.classList.toggle("on", (a.getAttribute("href") === "#top" ? "home" : a.getAttribute("href") === "#mody" ? "mods" : a.getAttribute("href") === "#downloady" ? "dl" : a.getAttribute("href") === "#kontakt" ? "contact" : "") === p));
+}
+function route(){
+  const h = location.hash;
+  if (!h.startsWith("#mod/") && h !== "#admin" && !h.startsWith("#admin/")) setPage(h);
+  if (h === "#admin" || h.startsWith("#admin/")) {
+    const tb = h.split("/")[1]; adm.tab = TABS.some(x => x[0] === tb) ? tb : "dash";
+    curMod = null;
+    document.body.classList.remove("detail-open"); document.body.classList.add("admin-open");
+    document.title = B.name + " – Admin";
+    drawAdmin(); window.scrollTo(0,0);
+    if (adm.token && adm.state === "out") verifyAdmin();
+    return;
+  }
+  const wasAdmin = document.body.classList.contains("admin-open");
+  document.body.classList.remove("admin-open");
+  if (h.startsWith("#mod/")) {
+    const m = MODS.find(x => x.id === decodeURIComponent(h.slice(5)));
+    if (m) {
+      if (curMod !== m) galIdx = 0;
+      curMod = m;
+      document.body.classList.add("detail-open");
+      renderDetail(m); window.scrollTo(0,0); return;
+    }
+    document.getElementById("dbody").innerHTML = `<p>${t("notFound")}</p>`;
+    document.body.classList.add("detail-open"); return;
+  }
+  const was = document.body.classList.contains("detail-open");
+  document.body.classList.remove("detail-open"); curMod = null; document.title = B.name;
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("active", x === b));
+  filter = b.dataset.f; render(filter);
+});
+document.querySelector(".lang").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  lang = b.dataset.l;
+  try { localStorage.setItem("lang", lang); } catch(e){}
+  applyLang(); render(filter);
+  if (curMod) { renderDetail(curMod); lbClose(); }
+  if (document.body.classList.contains("admin-open")) drawAdmin();
+});
+/* ---------- hodnotenia a komentáre (ukladá Worker, KV) ---------- */
+Object.assign(TX.sk,{revTitle:"Hodnotenia a komentáre",revNone:"Zatiaľ žiadne hodnotenia. Buď prvý!",revVotes:"hodnotení",revYour:"Tvoje hodnotenie",revName:"Meno (nepovinné)",revText:"Komentár (nepovinný, max. 300 znakov)",revSend:"Odoslať",revPickStar:"Najprv vyber počet hviezdičiek.",revThanks:"✅ Ďakujeme za hodnotenie!",revSlow:"Počkaj chvíľu pred ďalším hodnotením.",revFail:"Hodnotenie sa nepodarilo odoslať.",revErr:"Hodnotenia sa nepodarilo načítať.",revAnon:"Anonym",revChange:"Svoje hodnotenie môžeš kedykoľvek zmeniť."});
+Object.assign(TX.en,{revTitle:"Ratings and comments",revNone:"No ratings yet. Be the first!",revVotes:"ratings",revYour:"Your rating",revName:"Name (optional)",revText:"Comment (optional, max. 300 characters)",revSend:"Submit",revPickStar:"Pick the number of stars first.",revThanks:"✅ Thanks for your rating!",revSlow:"Please wait a moment before rating again.",revFail:"Could not send the rating.",revErr:"Could not load the ratings.",revAnon:"Anonymous",revChange:"You can change your rating at any time."});
+Object.assign(TXA.sk,{t_reviews:"Hodnotenia",p_reviews:"Hviezdičky a komentáre od návštevníkov. Nevhodné komentáre môžeš zmazať.",rvMods:"Priemer podľa modov",rvComments:"Najnovšie komentáre",rvEmpty:"Zatiaľ nikto nehodnotil.",rvNoCom:"Zatiaľ žiadne komentáre.",rvReset:"Vynulovať hodnotenia modu",rvDelQ:"Naozaj zmazať tento komentár?",rvResetQ:"Naozaj vynulovať všetky hodnotenia a komentáre tohto modu?"});
+Object.assign(TXA.en,{t_reviews:"Ratings",p_reviews:"Stars and comments from visitors. You can delete inappropriate comments.",rvMods:"Average per mod",rvComments:"Latest comments",rvEmpty:"Nobody has rated yet.",rvNoCom:"No comments yet.",rvReset:"Reset the ratings of this mod",rvDelQ:"Really delete this comment?",rvResetQ:"Really reset all ratings and comments of this mod?"});
+
+const rvDate = d => new Date(d).toLocaleDateString(lang === "sk" ? "sk-SK" : "en-US");
+const starStr = a => { const f = Math.max(0, Math.min(5, Math.round(a))); return "★".repeat(f) + "☆".repeat(5 - f); };
+const rvState = {rating: 0};
+const rvUrl = id => WORKER + "/rating/" + (BID || "tajiii") + (id ? "/" + encodeURIComponent(id) : "");
+
+async function loadRates(){
+  if (!WORKER) return;
+  try { const r = await fetch(rvUrl(""), {cache: "no-cache"}); if (r.ok) RATES = await r.json(); } catch(e){}
+}
+function revHtml(){
+  return `<div class="sec-title">${t("revTitle")}</div><div class="rev" id="revbox">
+    <div class="rev-sum" id="revsum"></div>
+    <div class="rev-form">
+      <div class="rev-in"><b>${t("revYour")}</b><span class="rev-stars" id="revstars">${[1,2,3,4,5].map(i => `<button type="button" data-star="${i}" aria-label="${i}">★</button>`).join("")}</span></div>
+      <input type="text" id="rvname" maxlength="20" placeholder="${esc(t("revName"))}" autocomplete="nickname">
+      <textarea id="rvtext" maxlength="300" placeholder="${esc(t("revText"))}"></textarea>
+      <input type="text" id="rvhp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <div class="rev-act"><button type="button" class="btn" data-rev="send">${t("revSend")}</button><small>${t("revChange")}</small></div>
+      <div class="rev-msg" id="revmsg"></div>
+    </div>
+    <div class="rev-list" id="revlist"></div></div>`;
+}
+function paintStars(n){ document.querySelectorAll("#revstars button").forEach(b => b.classList.toggle("on", +b.dataset.star <= n)); }
+function revFill(d){
+  const sum = $id("revsum"), list = $id("revlist"); if (!sum || !list) return;
+  sum.innerHTML = d.n ? `<span class="rev-big">★ ${Number(d.a).toFixed(1)}</span><span>${d.n} ${t("revVotes")}</span>` : esc(t("revNone"));
+  list.innerHTML = (d.comments || []).map(c => `<div class="rev-c"><div class="rev-h"><b>${esc(c.n || t("revAnon"))}</b><span class="rev-s">${starStr(c.r)}</span><small>${rvDate(c.d)}</small></div><p>${esc(c.t)}</p></div>`).join("");
+  if (d.mine) { rvState.rating = d.mine; paintStars(d.mine); }
+}
+async function loadReviews(m){
+  rvState.rating = 0;
+  try { const n = localStorage.getItem("rvname"); if (n && $id("rvname")) $id("rvname").value = n; } catch(e){}
+  if (!WORKER) { if ($id("revsum")) $id("revsum").textContent = t("revErr"); return; }
+  try {
+    const r = await fetch(rvUrl(m.id), {cache: "no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    if (!curMod || curMod.id !== m.id) return;
+    revFill(d);
+  } catch(e){ if ($id("revsum")) $id("revsum").textContent = t("revErr"); }
+}
+document.getElementById("detail").addEventListener("click", async e => {
+  const st = e.target.closest("[data-star]");
+  if (st) { rvState.rating = +st.dataset.star; paintStars(rvState.rating); return; }
+  const sb = e.target.closest("[data-rev=send]"); if (!sb || !curMod) return;
+  const msg = $id("revmsg"); msg.className = "rev-msg";
+  if (!rvState.rating) { msg.textContent = t("revPickStar"); msg.classList.add("err"); return; }
+  const name = $id("rvname").value.trim(), mod = curMod;
+  try { localStorage.setItem("rvname", name); } catch(e){}
+  sb.disabled = true;
+  try {
+    const r = await fetch(rvUrl(mod.id), {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({rating: rvState.rating, name, comment: $id("rvtext").value, website: $id("rvhp").value})});
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 429) { msg.textContent = t("revSlow"); msg.classList.add("err"); }
+    else if (!r.ok || !d.ok) { msg.textContent = t("revFail"); msg.classList.add("err"); }
+    else { msg.textContent = t("revThanks"); msg.classList.add("ok"); $id("rvtext").value = ""; revFill(d); RATES[mod.id] = {a: d.a, n: d.n}; render(filter); }
+  } catch(err){ msg.textContent = t("revFail"); msg.classList.add("err"); }
+  sb.disabled = false;
+});
+
+/* admin: záložka Hodnotenia */
+const rvAdmHtml = () => `<div id="admrev"><div class="acard"><p style="margin:0">${t("load")}</p></div></div>`;
+async function loadAdminReviews(){
+  const box = $id("admrev"); if (!box) return;
+  try {
+    const d = await wApi("/api/ratings"), per = d.mods || [], cs = d.comments || [];
+    box.innerHTML = `<div class="acard"><h3>${ta("rvMods")}</h3>`
+      + (per.length ? `<table class="runs">${per.map(m => `<tr><td><b>${esc(m.name)}</b></td><td>★ ${Number(m.a).toFixed(1)} · ${m.n}</td><td style="text-align:right"><button class="abtn ghost" data-a="rvreset" data-m="${esc(m.id)}" title="${esc(ta("rvReset"))}">♻️</button></td></tr>`).join("")}</table>` : `<p>${ta("rvEmpty")}</p>`)
+      + `</div><div class="acard"><h3>${ta("rvComments")}</h3>`
+      + (cs.length ? cs.map(c => `<div class="rev-c adm"><div class="rev-h"><b>${esc(c.n || t("revAnon"))}</b><span class="rev-s">${starStr(c.r)}</span><small>${esc(c.modName)} · ${rvDate(c.d)}</small><button class="abtn ghost" data-a="rvdel" data-m="${esc(c.mod)}" data-c="${esc(c.id)}" aria-label="Delete">✕</button></div><p>${esc(c.t)}</p></div>`).join("") : `<p>${ta("rvNoCom")}</p>`)
+      + `</div>`;
+  } catch(e){ box.innerHTML = `<div class="acard"><div class="astat show err">${esc(failMsg(e))}</div></div>`; }
+}
+async function rvDel(b){
+  if (!confirm(ta("rvDelQ"))) return;
+  try { await wApi("/api/ratings/" + encodeURIComponent(b.dataset.m) + "/" + encodeURIComponent(b.dataset.c), {method: "DELETE"}); } catch(e){ alert(failMsg(e)); }
+  loadAdminReviews();
+}
+async function rvReset(b){
+  if (!confirm(ta("rvResetQ"))) return;
+  try { await wApi("/api/ratings/" + encodeURIComponent(b.dataset.m), {method: "DELETE"}); await loadRates(); render(filter); } catch(e){ alert(failMsg(e)); }
+  loadAdminReviews();
+}
+
+applyLang();
+document.querySelector(".logo").innerHTML = esc(B.name).replace(/Mods$/, "<span>Mods</span>");
+document.title = B.name;
+document.querySelector(".dcbtn").href = B.discord;
+document.querySelector(".dcnick strong").textContent = B.nick;
+document.getElementById("gate").addEventListener("click", e => { const b = e.target.closest("[data-brand]"); if (!b) return;
+  try { sessionStorage.setItem("brand", b.dataset.brand); localStorage.removeItem("brand"); } catch(err){} location.reload(); });
+document.getElementById("switchB").addEventListener("click", e => { e.preventDefault();
+  try { sessionStorage.removeItem("brand"); localStorage.removeItem("brand"); } catch(err){} location.href = location.pathname; });
+document.getElementById("content").innerHTML = `<p>${t("load")}</p>`;
+if (B !== BRANDS.tajiii) MODS.splice(0, MODS.length);   // záložný zoznam patrí len TajiiiMods
+/* mods.json (ak existuje) má prednosť pred zoznamom MODS vyššie, ktorý slúži len ako záloha */
+const MERGED_BUILTIN = JSON.parse(JSON.stringify(MODS.find(m=>m.id==="tv-radio")||null));
+const isTvRadio = m => /tv-?radio/i.test(m.id+" "+m.name);
+/* Fabric a NeoForge verzia sú jeden mod s výberom loadera. Staré samostatné karty z mods.json sa zlúčia do jednej. */
+function applyMerge(list){
+  if (!MERGED_BUILTIN || !list) return list;
+  if (!list.some(m => (m.prefixes||[]).length > 1)) {
+    const old = list.filter(isTvRadio);
+    const fab = old.find(m => !/neoforge/i.test(m.id+" "+m.name));
+    const keep = fab || old[0] || {};
+    const merged = cleanMod(Object.assign({}, MERGED_BUILTIN, {
+      id: keep.id || MERGED_BUILTIN.id,
+      gallery: (keep.gallery && keep.gallery.length) ? keep.gallery : MERGED_BUILTIN.gallery,
+      readme: Object.assign({}, MERGED_BUILTIN.readme, keep.readme || {}),
+      zaloha: (keep.zaloha && keep.zaloha.length) ? keep.zaloha : MERGED_BUILTIN.zaloha
+    }));
+    const at = old.length ? list.indexOf(old[0]) : list.length;
+    for (let k = list.length-1; k >= 0; k--) if (isTvRadio(list[k])) list.splice(k,1);
+    list.splice(Math.min(at,list.length), 0, merged);
+  }
+  list.forEach(m => { if (!m.icon && (m.prefixes||[]).length > 1) m.icon = MERGED_BUILTIN.icon; });
+  /* už nie je rozdelenie na Fabric / NeoForge: všetko je jedna univerzálna verzia (aj keď to mods.json ešte uvádza inak) */
+  list.forEach(m => { if (isTvRadio(m)) {
+    m.prefixes = (m.prefixes||[]).map(x => Object.assign({}, x, {loader:"universal"}));
+    m.mc = String(m.mc||"").replace(/Fabric\s*\/\s*NeoForge/i, "Universal");
+    if (m.desc) for (const k of Object.keys(m.desc)) m.desc[k] = String(m.desc[k]).replace(/pre Fabric aj NeoForge/, "(univerzálna verzia)").replace(/for Fabric and NeoForge/, "(universal version)");
+  } });
+  /* anglický popis modu TV Radio je vždy súbor zo zoznamu vyššie (mods/tv-radio/README.md), aj keď mods.json ešte uvádza iný súbor */
+  list.forEach(m => { if (isTvRadio(m)) m.readme = Object.assign({}, m.readme, {en: MERGED_BUILTIN.readme.en}); });
+  return list;
+}
+/* dáta zo Workera: {mods, cats, counts}; mods = null znamená, že prenos z GitHubu ešte neprebehol */
+async function fetchSite(fresh, strict){
+  HKEYS = {};
+  if (adm.token) {   // prihlásený admin dostane aj skryté verzie
+    const a = await fetch(`${WORKER}/api/admin/site`, {headers:{"Authorization":"Bearer " + adm.token}, cache:"no-store"});
+    if (a.ok) { const d = await a.json(); HKEYS = d.keys || {}; return d; }
+    if (strict && a.status !== 404) { const e = new Error("Worker " + a.status); e.status = a.status; throw e; }
+  }
+  const r = await fetch(`${WORKER}/api/site?brand=${BID || "tajiii"}${fresh ? "&fresh=1&t=" + Date.now() : ""}`, fresh ? {cache:"no-store"} : {});
+  if (!r.ok) throw new Error("Worker " + r.status);
+  return r.json();
+}
+const goodMods = d => Array.isArray(d) ? d.filter(m=>m&&m.id&&m.name&&m.game).map(cleanMod) : null;
+function setLive(list){ MODS.splice(0, MODS.length, ...applyMerge(list).filter(m => !m.hidden).map(liveMod)); }   // skryté mody sa na stránke nezobrazia
+async function loadMods(){
+  try {
+    const d = await fetchSite(false);
+    if (Array.isArray(d.mods)) {
+      SRC = "kv"; COUNTS = d.counts || {}; SETTINGS = d.settings || {};
+      if (Array.isArray(d.cats) && d.cats.length) setCats(d.cats);
+      setLive(goodMods(d.mods)); return;
+    }
+  } catch(e){}
+  /* záloha: staré súbory v repozitári (kým neprebehne prenos do Workera) */
+  SRC = "gh";
+  try { const r2 = await fetch(B.cats, {cache:"no-cache"}); if (r2.ok) { const c = await r2.json(); if (Array.isArray(c) && c.length) setCats(c); } } catch(e){}
+  let list = MODS.map(cleanMod);
+  try {
+    const r = await fetch(B.file, {cache:"no-cache"});
+    if (r.ok) { const d = goodMods(await r.json()); if (d) list = d; }
+  } catch(e){}
+  setLive(list);
+}
+function applyBrandUI(){
+  const tabs = document.getElementById("tabs");
+  if (filter !== "all" && !GAMES[filter]) filter = "all";
+  tabs.innerHTML = `<button data-f="all" class="${filter==="all"?"active":""}" data-i="all"></button>`
+    + CATS.map(c => `<button data-f="${esc(c.id)}" class="${filter===c.id?"active":""}">${esc(plain(c.label))}</button>`).join("");
+  tabs.style.display = CATS.length < 2 ? "none" : "";
+  document.querySelector(".kick").textContent = CATS.map(c => plain(c.label)).join(" · ");
+  const c1 = document.querySelector(".c1"), c2 = document.querySelector(".c2");
+  c1.textContent = CATS[0] ? CATS[0].label : ""; c2.textContent = CATS[1] ? CATS[1].label : ""; c2.style.display = CATS[1] ? "" : "none";
+  document.querySelector(".c3").textContent = B.ext;
+  applySettings();
+  applyLang();
+}
+function applySettings(){
+  const S = SETTINGS || {}, hl = x => esc(x).replace(/\*([^*]+)\*/g, "<em>$1</em>").replace(/\n/g, "<br>");
+  for (const l of ["sk", "en"]) {
+    TX[l].hero = S["hero_" + l] ? hl(S["hero_" + l]) : HEROD[l];
+    TX[l].heroP = S["heroP_" + l] ? mdToHtml(S["heroP_" + l]).replace(/^<p>|<\/p>\s*$/g, "") : TXDEF[l].heroP;
+    TX[l].foot = S["foot_" + l] || TXDEF[l].foot;
+  }
+  document.querySelector(".dcbtn").href = /^https?:\/\//i.test(S.discord || "") ? S.discord : B.discord;
+  document.querySelector(".dcnick strong").textContent = S.nick || B.nick;
+}
+/* ---------- admin: správa kategórií ---------- */
+function catsHtml(){
+  const used = k => adm.mods.some(m => m.game === k);
+  return `<div class="acard"><h3>${tm("cT")}</h3><p>${tm("cP")}</p>
+    <table class="runs">${CATS.map((c,i) => `<tr><td><b>${esc(c.label)}</b><br><small>${esc(c.id)}${c.sm?" · ShareMods":""}</small></td>
+      <td style="text-align:right"><button class="abtn ghost" data-a="cdel" data-i="${i}"${(used(c.id)||CATS.length<2)?' disabled title="'+esc(tm("cUsed"))+'"':""} aria-label="Delete">✕</button></td></tr>`).join("")}</table>
+    <label for="c_name">${tm("cName")}</label><input type="text" id="c_name" maxlength="40" placeholder="🎮 Stardew Valley">
+    <label class="chk"><input type="checkbox" id="c_sm"> ${tm("cSm")}</label>
+    <div class="arow"><button class="abtn" data-a="cadd">${tm("cAdd")}</button></div><div class="astat" id="cstat"></div></div>`;
+}
+async function saveCats(list){
+  try { await putData("cats", list); setCats(list); applyBrandUI(); render(filter); drawCats();
+    const s = $id("cstat"); if (s) { s.className = "astat show ok"; s.textContent = tm("cSaved"); } }
+  catch(err){ const s = $id("cstat"); if (s) { s.className = "astat show err"; s.textContent = failMsg(err); } }
+}
+function addCat(){
+  const label = $id("c_name").value.trim(), id = slug(plain(label)); if (!label || !id) return;
+  if (CATS.some(c => c.id === id)) { const s = $id("cstat"); s.className = "astat show err"; s.textContent = tm("cExists"); return; }
+  saveCats(CATS.concat([{id, label, sm:$id("c_sm").checked}]));
+}
+function delCat(i){
+  const c = CATS[i]; if (!c || CATS.length < 2 || adm.mods.some(m => m.game === c.id)) return;
+  if (confirm(`${tm("cDelQ")} „${c.label}“?`)) saveCats(CATS.filter((_,k) => k !== i));
+}
+applyBrandUI();
+loadDls();
+loadMods().then(loadVersions).then(()=>{ applyBrandUI(); render(filter); route(); loadRates().then(() => { if (Object.keys(RATES).length) render(filter); }); });
 </script>
 </body>
 </html>

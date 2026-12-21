@@ -575,10 +575,15 @@ function renderDl(){
   const el = document.getElementById("dlcontent"); if (!el) return;
   const nf2 = n => n < 1048576 ? Math.ceil(n / 1024) + " KB" : (n / 1048576).toFixed(1) + " MB";
   const row = f => `<div class="dlrow${f.l ? " legacy" : ""}"><div class="dn"><b>${esc(f.n)}</b>${f.l ? `<span class="lbadge">LEGACY</span>` : ""}${f.x ? `<small>${esc(f.x)}</small>` : ""}<small>${esc([f.f, nf2(f.s), f.d].join(" · "))}</small></div>`
-    + `<a class="btn" href="${WORKER}/dl/${BID || "tajiii"}/${esc(f.id)}/${f.p > 1 ? "all" : "0"}" download="${esc(f.f)}">⬇ ${t("dlGet")}</a></div>`;
+    + `<a class="btn" href="${WORKER}/dl/${BID || "tajiii"}/${esc(f.id)}/${f.p > 1 ? "all" : "0"}" download="${esc(f.f)}">⬇ ${t("dlGet")}</a><button class="btn ghost" data-link="${WORKER}/dl/${BID || "tajiii"}/${esc(f.id)}/all">🔗 ${lang === "sk" ? "Kopírovať odkaz" : "Copy link"}</button></div>`;
   const cur = DLS.filter(f => !f.l), old = DLS.filter(f => f.l);
   el.innerHTML = DLS.length ? cur.map(row).join("") + (old.length ? `<div class="gh">${t("dlLegacy")}</div><p class="legnote">${t("dlLegacyNote")}</p>` + old.map(row).join("") : "") : `<p>${t("dlEmpty")}</p>`;
 }
+document.getElementById("downloady").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-link]"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.link); b.textContent = lang === "sk" ? "✅ Skopírované" : "✅ Copied"; setTimeout(renderDl, 1500); }
+  catch(err){ prompt(lang === "sk" ? "Skopíruj odkaz:" : "Copy the link:", b.dataset.link); }
+});
 function renderNews(){
   const box = document.getElementById("news"); if (!box) return;
   const S = SETTINGS || {}, rel = S.news_type === "release", m = MODS.find(x => x.id === S.news_mod);
